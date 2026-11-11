@@ -1,0 +1,59 @@
+# Live Inspector, Map & Timeline
+
+The right-hand **Live Inspector** (`LiveInspector.tsx`) exposes the underlying state graph driving your campaign so you never have to guess what the simulation knows—and lets you intervene directly when needed.
+
+---
+
+## 1. World Clock
+Displays the active branch's current in-world timestamp (`world_timestamp`) and Turn depth (`Turn #N`). Every turn advances time deterministically via Phase 5 Clerk estimates or explicit Narrator `/wait` durations.
+
+---
+
+## 2. Adjacent Map & Full Spatial Topology
+
+### 1-Hop Mini-Map
+Centered on your active location, the SVG mini-map renders immediate exits across 8 compass slots (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), marking locked/hidden passages with dashed lines and hubs cleanly. Clicking any adjacent node previews its description, passage label, and travel duration in minutes.
+
+### Full Interactive Spatial Map (**Expand Map**)
+Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas across all locations currently discovered on your active branch:
+
+* **Create & Link Rooms:** Manually add new connected locations or link existing rooms with custom directions and travel times.
+* **Edit Edges:** Tune edge travel minutes or remove redundant links (preserving graph connectivity).
+* **Campaign-Scoped Lore Overrides:** Edit a location's lore *inside this campaign* using Copy-on-Write (`campaign_location_lore_overrides`) without altering the reusable base World template.
+* **Override Location:** If the Clerk ever moves you to the wrong room—or if you want to reposition the scene before swiping/continuing—select a node and click **Override Location** to re-anchor the active leaf turn immediately (`POST /api/campaigns/{id}/location-override`).
+
+---
+
+## 3. Characters & Full Campaign Dossiers
+
+Each campaign participant appears in a collapsible row showing name, present/elsewhere location status, mood shift indicator, and quick gear badges. Clicking a character opens the **Campaign Character Modal** (`CampaignCharacterModal`) with live campaign state alongside character template tabs:
+
+* **Current State Tab:** Live mood label, CARE temperament & situational summary, active `<want>` and `<plan>`, dyadic stances toward the player and co-present characters, and discovered persona knowledge provenance.
+* **Inventory Tab:** Inspect, equip, unequip, add, edit notes, toggle `permanent`/`artifact` locks, or remove `ItemInstance` items for that character on the active leaf turn (applies cleanly to future turns and swipes).
+* **Memories Tab:** View or edit campaign-scoped `MemoryShard` entries for that character without overwriting other timelines or the base character card.
+
+---
+
+## 4. Story (Zone 2 Episodic Summaries)
+Displays compressed multi-turn narrative chunks once active history exceeds your `working_memory_turns` threshold (`12` turns by default, compressing slices of `episodic_chunk_size`, `6` turns by default). Summaries are branch-scoped—rewinding rolls them back automatically.
+
+---
+
+## 5. Timeline Branches (Turn Tree Checkout)
+Shows the full acyclic **Turn Tree** for the campaign, highlighting the currently checked-out branch and `Active Leaf` node, with a live search bar once a campaign grows past 4 turns.
+
+* Click **any turn node** (earlier on the active branch or on a sibling swipe branch) to check out that timeline instantaneously (`POST /api/campaigns/{id}/checkout`).
+* World Clock, room positions, improvised rooms, inventories, CARE emotional states, episodic summaries, and vector memories all switch atomically to match that node's branch.
+
+---
+
+## 6. Internals (Scene Flags, RAG Recall & Lore Index)
+For tuning and debugging campaigns:
+
+* **Scene Flags:** Displays active tactical/environmental scene flags (e.g., `"alarm tripped"`, `"vault door ajar"`), capped by `max_scene_flags` via sliding FIFO.
+* **Recalled Last Turn:** Lists every lore node, location lore entry, character memory shard, episodic chunk, and item lore record injected on the previous turn along with its hybrid retrieval score (click any item to expand full content).
+* **Browse Shards & Lore Index:** Opens `LoreIndexModal` to audit all indexed world/location lore and character memory shards across the active campaign.
+
+---
+
+**Next:** [Prompt Customization & Presets](Prompt-Customization-and-Presets)

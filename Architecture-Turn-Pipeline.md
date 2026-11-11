@@ -1,0 +1,85 @@
+# Architecture: 5-Phase Turn Pipeline
+
+Every user action in CyberCantina flows through a serialized, branch-aware **5-Phase Turn Execution Pipeline** orchestrated by `stream_campaign_turn` / `_execute_turn_stream_events` (`app/routers/campaigns.py`).
+
+Per-campaign concurrency is protected by `CampaignTurnGate` (`asyncio.Lock` per `campaign_id`), preventing interleaved turn writes, swipes, or deletions.
+
+```mermaid
+flowchart TD
+    User(["User Action / @Whispers / Director Choices / Narrator Command"]) --> P1["Phase 1: Pre-Processor & RNG Engine (phase1_pre.py)"]
+    P1 -->|"Speaker order, RAG queries, d20 rolls, disclosed persona keys"| P2["Phase 2: 4-Zone Context Assembler (phase2_context.py)"]
+    P2 -->|"Epistemically isolated prompts + CARE projections"| P3["Phase 3: Multi-Cognition Swarm (phase3_cognition.py)"]
+    P3 -->|"Structured CognitionBlock per present character"| P4["Phase 4: Prose Generation & SSE Stream (phase4_prose.py)"]
+    P4 -->|"Save Turn Node -> turn_saved SSE"| P5["Phase 5: Post-Turn Clerk & Character Agents (phase5_clerk.py)"]
+    P5 -->|"World Clock, Map Graph, Inventory Arbitration, CARE Update, Vectors"| DB[("Branch-Safe SQLite + VectorStore")]
+```
+
+---
+
+## Phase 1: Auxiliary Pre-Processor & Mechanics (`phase1_pre.py`)
+
+Before calling the narrative Actor:
+1. **Message Decomposition (`mentions.py`):** Splits raw input into `public_text`, local character whispers (`speech_parts` vs. private `sensory_parts`), and `remote_whispers` for off-site participants.
+2. **Pre-Turn LLM Analysis (`PreTurnLLMOutput`):** Clerk analyzes sentiment, subtext, mentioned entities, RAG search queries, spatial movement intent (`stay`, `move_known`, `explore_new`), active speaker & speaker order, and whether uncertain/risky actions need a d20 check (`MechanicsTrigger`, `CharacterCheckSpec`).
+3. **Persona Disclosure Detection:** Detects revealed secret player persona keys (`age`, secret items, secret lore) using word-boundary token matching and/or LLM intent—enforcing the **Solitary Action Guard** (no disclosures recorded when no NPCs are in the room).
+4. **Director Choice Resolution & d20 RNG:** Resolves `1d20 + modifier` rolls per character check (subject to `auto` / `forced` / `disabled` modes), classifies each roll into one of the **5 canonical tiers**, and locks `ChoiceResolution` gates deterministically before Phase 3.
+5. **Narrator Short-Circuit:** If the turn uses a Narrator Meta-Actor mode (`describe`, `advance`, `complication`, `custom`), Phase 1 bypasses LLM pre-analysis, forbids dice rolls, and routes directly to `__narrator__`.
+
+*Emitted SSE event:* `phase1_complete`.
+
+---
+
+## Phase 2: Scoped RAG & 4-Zone Context Assembly (`phase2_context.py`)
+
+* Resolves the active branch chain from `parent_turn_id` (`get_branch_turn_chain`) and computes `valid_turn_ids`.
+* Filters campaign participants to characters physically stationed at `active_location.id`.
+* Runs branch-isolated, room-scoped vector + lexical retrieval (`VectorStore.search_memories_for_characters`) producing shared scene lore/episodes plus private per-character memory shards.
+* Projects each character's CARE state forward to the current turn's `campaign_elapsed_minutes` and renders deterministic categorical/lexical summaries (never raw floats) into Zone 4.
+
+---
+
+## Phase 3: Per-Character Multi-Cognition Swarm (`phase3_cognition.py`)
+
+* Orders present characters (`cognition_dispatch_order`), putting the active speaker and choice-targeted characters cleanly in order.
+* Runs `run_character_cognition_agent` sequentially (default for single-GPU local servers) or concurrently via `asyncio.gather` (`agent_dispatch_mode="parallel"`, bounded by `asyncio.Semaphore(4)`).
+* Calls the Clerk model with explicit JSON Schema constraints (`build_directed_cognition_schema` / `build_undirected_cognition_schema`) to emit a structured `CognitionBlock`:
+  * `recall` (capped bullets)
+  * `feeling` + categorical CARE attributes (`tone`, `intensity`, `agency`, `threat`, `coping`)
+  * `want`
+  * `plan` (respecting the Physical Action & Object Interaction Hierarchy)
+  * optional `selected_choice` + `choice_compliance` verification (`coerce_choice_compliance`).
+* Sanitizes prompt leakage and caches outputs before prose generation starts.
+
+*Emitted SSE events:* `phase3_start`, `phase3_agent_start`, `phase3_agent_complete`, `phase3_complete`.
+
+---
+
+## Phase 4: Narrative Prose Generation & Streaming (`phase4_prose.py`)
+
+* Builds the complete 4-Zone messages array (`assemble_four_zone_messages`) incorporating established Phase 3 cognitions, ensemble cast sheets (sorted by character ID for prefix stability), and any resolved dice/choice directives.
+* Streams tokens from the **Actor** model while applying a leading-tag guard to strip accidental `<cognition>` or `<think>` tags before emitting prose deltas.
+* Persists the initial `TurnNodeRecord` with provisional CARE preview states and yields `turn_saved`.
+
+*Emitted SSE events:* `cognition_complete` (and `cognition_delta` in legacy single-pass mode), `prose_delta`, `actor_finished`, `turn_saved`.
+
+---
+
+## Phase 5: Post-Turn Clerk, State Agents & Arbitration (`phase5_clerk.py`, `character_agent.py`)
+
+Runs inside an `asyncio.shield`-protected worker so client disconnects never corrupt SQLite mid-commit:
+
+1. **World Clerk (`WorldPostTurnDelta`):** Estimates elapsed in-world minutes (`world_clock.py`), updates `scene_flags` via sliding FIFO, and detects room transitions—including **dynamically improvising and linking new `LocationNode` rooms** (`ImprovisedLocationSpec`) bound cleanly to `created_at_turn_id`.
+2. **Per-Character State Agents (`CharacterAgentDelta`):** Updates moods, relational events (`OrdinalImpact` & `GrievanceShift`), inventory gains/drops/equips, independent room movement (`stay_here`, `follow_player`, `move_to_neighbor`), and new ephemeral `MemoryShard`s. Completely unengaged bystanders take a deterministic math fast-path (`should_fast_path_passive_bystander`).
+3. **Two-Tier Inventory Arbitration:** Enforces `permanent` and `artifact` item locks (`enforce_permanent_item_locks`), resolves contested pickups or un-relinquished transfers via deterministic rules and LLM Clerk arbitration (`arbitrate_inventory_disputes_detailed`), and preserves provenance on `ItemInstance`.
+4. **CARE State Commit & Witness Coupling:** Computes deterministic CARE state updates and propagates public witness effects across co-present characters.
+5. **Prose-Verified Gossip & Persona State:** Verifies if any character revealed unlocked player secrets aloud in the generated prose and propagates provenanced knowledge to listeners (`verify_prose_gossip_exchanges`).
+6. **Episodic Compression & Memory Compaction:**
+   * When unsummarized turns exceed `working_memory_turns`, compresses the oldest `episodic_chunk_size` turns into a Zone 2 `EpisodicChunkRecord` (with private whispers scrubbed first).
+   * Compacts aged `clerk_ephemeral` memories (`>= ephemeral_memory_lifespan_turns`) into permanent `compacted` shards.
+   * Sequentially indexes new event vectors and chunks into `VectorStore`.
+
+*Emitted SSE events:* `phase4_start` / `phase4_agent_start` / `phase4_agent_complete` (with `phase5_*` compatibility aliases) and `phase5_complete` (`phase4_complete` alias) carrying the updated `CampaignStateBundle`.
+
+---
+
+**Next:** [Architecture: Context, Memory & State](Architecture-Context-Memory-and-State)

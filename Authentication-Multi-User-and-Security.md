@@ -1,0 +1,70 @@
+# Authentication, Multi-User & Security
+
+CyberCantina supports both frictionless single-user local play and isolated multi-user hosting, backed by Argon2id password hashing, WebAuthn passkeys, encrypted provider tokens, and SSRF outbound network controls.
+
+---
+
+## 1. Initial Admin Setup & Operating Modes
+
+When you open CyberCantina against an empty database, you are greeted by **Welcome to CyberCantina — Initial Admin Setup**.
+
+1. Enter an **Admin Username** (default `admin`) and **Display Name**.
+2. Choose one of two password behaviors:
+   * **Single-User Local Mode (Blank Password):** Leave the password blank and confirm the prompt. Multi-user registration stays disabled, no login gate blocks your local sessions, and all entities belong to your local admin profile. You can set an admin password later in **Profile → Account** to switch to Multi-User Mode at any time.
+   * **Multi-User Mode (Password Set):** Requires login for sessions, enables user account management (and account registration), and enforces strict per-user data tenancy across characters, worlds, personas, campaigns, notes, and personal providers.
+
+---
+
+## 2. Passwords, Sessions & WebAuthn Passkeys
+
+* **Password Hashing:** Passwords are hashed using **Argon2id** (`argon2-cffi`).
+* **Sessions:** Successful logins set an HTTP-only session cookie (`cantina_session`) backed by SHA-256 hashed tokens in SQLite (`user_sessions`) with a **24-hour sliding inactivity timeout**.
+* **Passkeys (WebAuthn):**
+  * Open **Profile → Account** to register one or more hardware/platform passkeys (Touch ID, Windows Hello, YubiKey, browser password managers) with friendly names, or to renew/delete existing passkeys.
+  * Once registered, you can sign in passwordlessly from the login screen using **Sign in with Passkey**.
+  * Note that WebAuthn requires matching `rp_id` / `origin` hostnames (e.g., `localhost` or an HTTPS domain).
+
+---
+
+## 3. Admin User Management & Policies
+
+Administrators have access to **Admin Settings** (via the top-right user menu):
+
+### Users Tab
+* Create new users (`user` or `admin` role).
+* Search users, rename usernames, reset user passwords (generates a random temporary password), or delete users and all their owned worlds/characters/campaigns. (CyberCantina blocks deleting the sole remaining administrator account.)
+
+### User Model & Provider Policies (**Admin Settings → Models → User policies**)
+* **Allow per-user model overrides (`allow_user_model_overrides`)**: Lets users pick their own Actor/Clerk models, sampling values, `agent_dispatch_mode`, memory limits, and disclosure preferences in **Profile → Preferences**.
+* **Allow users to add their own providers (`allow_user_providers` / BYOP)**: Enables users to register private OpenRouter/AI Horde/external endpoints in **Profile → Preferences → Providers**. Enabling BYOP automatically locks `allow_user_model_overrides` on, since personal providers require per-user model selection.
+
+---
+
+## 4. Profile & Data Management (**Profile → Identity / Account / Preferences**)
+
+* **Identity:** Edit display name and view account role.
+* **Account:** Change password (or set a password to exit Single-User Local Mode), manage WebAuthn passkeys, **Reset Data** (`POST /api/profile/reset-data` wipes your personal entities/campaigns while leaving your account intact), or **Delete Account**.
+* **Preferences:**
+  * **Behavior:** Tune personal `working_memory_turns`, `max_scene_flags`, `agent_dispatch_mode`, `delegate_cognition_to_clerk`, and **Persona Disclosure Detection Mode** (`llm_intent` vs. strict keyword matching).
+  * **Prompts:** Select or create personal Prompt Presets.
+  * **Models & Providers:** Configure personal model overrides and private BYOP endpoints (when permitted by the administrator).
+
+---
+
+## 5. Credential Encryption & SSRF Protections
+
+### Provider Token Encryption at Rest
+* All provider API keys and bearer tokens are encrypted with **Fernet** (`cryptography.fernet.Fernet`) before storage in SQLite (`providers.secret_enc`).
+* Keys are never serialized back in API responses (`has_bearer_token: bool` only).
+* By default, CyberCantina creates a `0600` file `.cantina_secret.key` beside `cybercantina.db` (or uses `CYBERCANTINA_SECRET_KEY` if supplied).
+
+### Outbound URL Policy (SSRF Defense)
+Every provider URL is normalized and DNS-resolved before probing or inference (`app/security/url_policy.py`):
+* Only `http://` and `https://` URLs are accepted; embedded URL credentials, query strings, and fragments are rejected.
+* Link-local (`169.254.x.x` cloud metadata), unspecified, multicast, and reserved IP ranges are **always blocked** for everyone.
+* Loopback (`127.0.0.1`, `::1`), RFC1918 private LAN IPs, and `.localhost` / `.local` / `.internal` / `.lan` / `.home.arpa` hostnames are **allowed for Admins** (for local Ollama/vLLM servers) and **blocked for regular BYOP users** (`network_restricted = 1`).
+* Non-admin users receive redacted settings responses with filesystem paths (`db_path`, `media_dir`) and system endpoint URLs stripped.
+
+---
+
+**Next:** [First Campaign & Interface Tour](First-Campaign-and-Interface-Tour)

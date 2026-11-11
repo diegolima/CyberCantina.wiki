@@ -1,0 +1,56 @@
+# First Campaign & Interface Tour
+
+On a fresh database, CyberCantina automatically sets up a built-in showcase campaign (**Midnight at the Neon Rust**) so you can test the full simulation pipeline immediately after connecting a model (or enabling Offline Heuristic Fallback).
+
+---
+
+## 1. The Home Deck
+
+After completing initial setup, you land on the **Home Deck** (`HomeScreen`):
+
+* **Worlds** — Browse, inspect, edit, or create interconnected worlds and maps.
+* **Characters** — Browse, edit, version, or create AI character agents (and upload emotional portraits or galleries).
+* **Personas** — Manage your player identities, personal equipment, and secret lore entries.
+* **Campaigns** — Resume any active story or launch a new campaign from the wizard.
+* **Import / Export Row** — Import SillyTavern cards (`.png` / `.json`) or CyberCantina bundles (`.zcc` / `.zip`), or export your creations. (You can also drag and drop files directly onto the Home window.)
+
+---
+
+## 2. The Built-In Campaign: Midnight at the Neon Rust
+
+Out of the box, CyberCantina creates:
+
+* **World (`Sector 9: The Neon Rust Undercity`):** Five interconnected locations — *The Neon Rust Main Floor* (starting hub), *Backroom Ripperdoc Bay*, *Rain-Slicked Cargo Alley*, *Shadowed VIP Mezzanine*, and a hidden/locked *Sub-Basement Cooling Tunnels* hatch — plus four world lore entries.
+* **Character (`Kira Vance`):** Ex-corporate trauma surgeon running The Neon Rust, pre-loaded with voice anchors, `stoic` CARE temperament, memory shards, equipment, and inventory.
+* **Campaign (`Midnight at the Neon Rust`):** Starts in The Neon Rust Main Floor at `2094-11-14 23:15` with Kira's opening scene.
+
+---
+
+## 3. Starting a New Campaign
+
+Clicking **New Campaign** opens the 3-step **New Campaign Wizard** (`NewCampaignModal`):
+
+1. **Step 1 — World, Persona & Name:** Select a World, pick an optional Player Persona, and customize the auto-generated campaign title.
+2. **Step 2 — Cast & Initial Placement:** Pick one or more participant characters for the campaign (multi-character ensembles or characters stationed at specific starting locations).
+3. **Step 3 — Opening Focus:**
+   * **Character Focus:** Opens with the focused character's greeting (`initial_message`).
+   * **World Focus:** Opens with the starting location's scene intro (`starting_message`), automatically staging co-present characters via the Clerk (`__narrator__` Turn 0).
+
+---
+
+## 4. The Campaign Workspace Layout
+
+Inside a campaign, the interface splits into two main panes plus floating tools:
+
+1. **Chat Stage (Left / Center):**
+   * **Message Stream:** Displays your turns, optional expandable **Cognition** panels (`<recall>`, `<feeling>`, `<want>`, `<plan>`), **Narrator** cards, **d20 Dice Roll** outcome badges, **Directed Whisper** indicators, and **Agent Changes** summaries.
+   * **Action Composer:** Text area with **Magic Wand** draft enhancement, `@Character:` mention picker, **Exits** quick-travel flyout, **Narrator** director menu, **Director Choices** tray, and **Auto / Forced / Disabled** d20 toggle.
+   * **Turn Actions:** Edit/re-branch from an earlier user message, swipe/regenerate responses, or delete the last turn.
+2. **Live Inspector (Right Sidebar):**
+   * Displays the live **World Clock**, **Adjacent Map** (1-hop SVG compass view + **Expand Map** full canvas), **Character Rows** (mood, location, gear, full dossier modal), **Story** episodic summaries, **Timeline Branches**, and **Internals** (active scene flags + RAG recall scores).
+3. **Notes Drawer (Global Scratchpad):**
+   * Accessible from the header/Home screen (`NotesDrawer`) for quick campaign notes, starred snippets, tag filtering, and one-click clipboard copy without polluting model context.
+
+---
+
+**Next:** [Authoring Worlds, Characters & Personas](Authoring-Worlds-Characters-and-Personas)

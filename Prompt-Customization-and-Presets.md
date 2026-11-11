@@ -1,0 +1,69 @@
+# Prompt Customization & Presets
+
+Every LLM step in CyberCantina is driven by an inspectable, editable prompt template bundled into **Prompt Presets** (`defaults.py`, `renderer.py`).
+
+---
+
+## 1. Built-In Prompt Presets
+
+CyberCantina ships with three built-in presets:
+
+| Preset | Focus |
+| :--- | :--- |
+| **`Default (Balanced)`** (`builtin-default`) | Calibrated for grounded roleplay, CARE psychological masking, physical action hierarchy, and stable Clerk extraction. |
+| **`Novelistic & Descriptive`** (`builtin-novelistic`) | Literary actor/summary prompts emphasizing multi-sensory prose and deeper psychological interiority. |
+| **`Fast & Concise (Low-Latency)`** (`builtin-fast-concise`) | Token-efficient Actor prefix tuned for smaller models (7B/8B/12B) and faster streaming turns. |
+
+---
+
+## 2. Inheritance & Override Precedence
+
+When any turn runs, `CantinaRepository.resolve_effective_prompts()` resolves prompt keys in strict priority order:
+
+1. **Campaign Override** (`campaigns.prompt_preset_id`, configurable per campaign via `PUT /api/campaigns/{campaign_id}/prompt-preset`)
+2. **User Active Preset** (`user_model_settings.active_prompt_preset_id`, configured in **Profile → Preferences → Prompts**)
+3. **Fallback Default** (`builtin-default` / `FACTORY_DEFAULT_PROMPTS`)
+
+Administrators manage system-wide presets under **Admin Settings → Prompts & Presets**, and users can select or duplicate custom presets in their Profile. Built-in presets can be reset back to factory defaults via `/api/prompts/presets/{id}/reset`.
+
+---
+
+## 3. The 4 Prompt Role Categories (16 Prompt Keys)
+
+Inside the Prompt Presets Manager, prompts are organized into four roles (`promptRoleDefinitions.ts`):
+
+### Storytelling
+* `actor_zone1_system` — Static system prefix for in-character narrative generation (Phase 2/4). Requires `<cognition>` / `</cognition>` structural guidance when legacy single-pass format is used.
+* `narrator_zone1_system` — Static system prefix for objective environmental Narrator turns.
+
+### Cognition
+* `character_cognition_system` — Phase 3 private 4-step cognitive agent (`<recall>`, `<feeling>`, `<want>`, `<plan>`).
+* `character_post_turn_system` — Phase 5 per-character state agent (mood, stances/relational events, inventory changes, independent room transitions, personal memories).
+
+### Auxiliary
+* `clerk_pre_turn_system` — Phase 1 pre-turn analyzer (sentiment, subtext, entity mentions, RAG queries, spatial intent, d20 check detection, speaker ordering).
+* `clerk_post_turn_system` — Phase 5 global World Clerk (elapsed minutes, world timestamp, scene flags, room transitions, improvised locations).
+* `clerk_episodic_summary_system` — Zone 2 episodic chunk compressor (`clerk_episodic_summary_system`).
+* `clerk_arbitration_system` — Two-tier inventory dispute referee when multiple characters claim the same item.
+* `clerk_world_start_placement_system` — Generates brief physical staging text when launching a `world`-focused campaign.
+
+### Wizard
+* `wizard_world_system` — 1.2 World & Spatial Graph Wizard.
+* `wizard_character_system` — 1.1 Character Wizard monolithic fallback.
+* `wizard_character_pass1_system` — Character Wizard Pass 1 (Identity, Anatomy, Gear).
+* `wizard_character_pass2_system` — Character Wizard Pass 2 (Psychology, Voice Anchors, Memory Shards).
+* `wizard_character_pass3_system` — Character Wizard Pass 3 (Turn 0 Scene & Greeting).
+* `wizard_map_reimagine_system` — Spatial Map Re-imagining Wizard.
+* `wizard_character_sillytavern_system` — SillyTavern Card Ingestion & Distillation Wizard.
+
+---
+
+## 4. Template Syntax & Validation
+
+* **Variables:** Templates support both `{variable_name}` and `{{ variable_name }}` placeholders (`render_template`). Unknown braces (such as JSON examples or regex patterns) are preserved safely without raising errors.
+* **Key Variables (Actor / Cognition):** `{character_name}`, `{world_name}`, `{genre}`, `{tone}`, `{setting_overview}`, `{tech_or_magic_rules}`, `{tagline}`, `{appearance_section}`, `{physical_appearance}`, `{core_persona}`, `{core_drive}`, `{core_fear}`, `{voice_lines}`.
+* **Structural Token Warnings:** `validate_prompt_template()` warns in the UI if recommended tokens (like `<cognition>` or schema tag names) are deleted from a custom template.
+
+---
+
+**Next:** [Architecture: 5-Phase Turn Pipeline](Architecture-Turn-Pipeline)

@@ -1,0 +1,65 @@
+# Authoring Worlds, Characters & Personas
+
+CyberCantina separates **Worlds** (places, maps, rules, lore), **Characters** (NPC agents with interior psychology, voice, gear, and memories), and **Personas** (player identities and secrets).
+
+---
+
+## 1. Character Creation & Editing
+
+### 1.1 Character Creation Wizard (`Seed → Expand → Shard into RAG`)
+You can launch the AI Character Wizard from a short seed (target world optional, name, archetype/high concept, and key relationships/notes) or build manually.
+
+Under the hood, the wizard uses a **multi-pass pipeline** (`wizard_character_pass1_system`, `pass2`, `pass3`) to avoid generic filler and synchronize all fields:
+1. **Pass 1 — Identity & Anatomy:** Species, demographics, metric height (`build_and_height`), concise `distinctive_features`, posture, visual aesthetic, and discrete single-item `equipped` & `inventory` entries (`ItemInstance`).
+2. **Pass 2 — Psychology & Voice:** `core_persona`, `moral_code`, `quirks_flaws`, `communication_style`, grounded `voice_anchors`, `core_drive`, `core_fear`, initial CARE `WorldviewProfile` & `TemperamentConfig`, and atomic `memory_shards` (indexed into `VectorStore` on commit).
+3. **Pass 3 — Opening Scene:** Generates an in-character Turn 0 `initial_message` anchored to the target world's starting location.
+
+### Character Editor Tabs
+Existing characters open in a 7-tab editor (with version snapshots stored on edits):
+
+* **Base:** Name, world binding, tagline, demographics (species, age, sex, pronouns), bio, tags, creator metadata. (Includes a **2-pass Bio Extractor** that pulls physical traits cleanly out of long bio prose into `distinctive_features`.)
+* **Appearance:** Height/build, distinctive features chips, posture, behavioral mannerisms, modifications, visual aesthetic.
+* **Personality:** `core_persona`, `moral_code`, `quirks_flaws`, `core_drive`, `core_fear`, default mood preset, and **CARE Temperament Archetype** (`balanced`, `stoic`, `volatile`, `confidant`, `paranoiac`, `proud_rival`) + Layer 1 **Worldview** sliders (`benevolence`, `belonging`, `agency`). (Includes a **2-pass Persona Extractor** separating moral rules & quirks from prose.)
+* **Voice & Dialogue:** `communication_style` tags, situational `voice_anchors`, and `initial_message`.
+* **Memories:** Author and weight backstory `MemoryShard` entries (`keywords`, `emotional_weight`) used by semantic RAG.
+* **Inventory:** Separate `equipped` and carried `inventory` `ItemInstance` lists, supporting player notes, linked World Artifact lore IDs, and **`permanent`** / **`artifact`** flags.
+* **Media (Emotional Portraits & Gallery):**
+  * Upload portraits for **8 CARE emotions**: `default`, `happy`, `sad`, `afraid`, `angry`, `disgusted`, `surprised`, `contempt`. During play, the UI swaps the active character portrait dynamically based on their computed live emotion (`getCharacterEmotionPortrait`).
+  * Upload additional gallery images.
+
+---
+
+## 2. World & Spatial Graph Creation
+
+### 1.2 World & Spatial Topology Wizard
+Give the wizard a world name, genre/tone, core premise, starting hub concept, and location count. It generates:
+* **Global Rules:** Genre, tone, `setting_overview`, `tech_or_magic_rules`, and `starting_timestamp`.
+* **Location Graph (`LocationNode` & `LocationEdge`):** Interconnected rooms with compass directions (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), travel times in minutes, lock/hidden flags, sensory `environmental_tags`, and a starting hub `starting_message`.
+* **Lore Nodes (`LoreNode`):** Categorized world lore (`history`, `culture`, `faction`, `rumor`, `artifact`) with search `entity_tags`.
+
+### World Editor Tabs (`Base`, `Map`, `Lore`)
+* **Map Tab & Reimagine Map:** Inspect and edit nodes, room descriptions, environmental tags, starting messages, **location-scoped lore** (including **`secret`** entries hidden until discovered), and graph connections—or invoke **Reimagine Map** (`POST /api/wizards/world/reimagine-map`) to regenerate topology around existing world rules.
+* **Lore Tab:** Manage world-level lore entries (`history`, `culture`, `faction`, `rumor`, `artifact`). Location-level `secret` lore stays gated until explored or recalled in-scene.
+
+---
+
+## 3. Player Personas & Secret Disclosure
+
+Personas let you play as specific protagonists across campaigns without rewriting prompts manually.
+
+In `PersonaEditorModal` (**Base**, **Appearance**, **Lore**, **Inventory** tabs):
+* **Public vs. Secret Identity:** Mark your **Age** (`age_is_secret`), specific **Equipped / Carried Items** (`is_secret`), or **Persona Lore Entries** (`is_secret`) as hidden, with optional `trigger_keywords`.
+* **How Secrets Work In-Play:** NPCs only learn secret persona details when:
+  1. You explicitly reveal them in a turn (`detect_persona_disclosures`, while **present in the same room** — solitary actions do not leak secrets to off-screen NPCs), OR
+  2. Another character witnesses a revelation and spreads it via **Prose-Verified Gossip** during Phase 5.
+* **Provenance Tracking:** Each NPC tracks *when* and *from whom* they learned a piece of persona knowledge (`PersonaKnowledgeProvenance`).
+
+---
+
+## 4. Magic Wand AI Enrichment (`Sparkles`)
+
+Throughout wizards, entity editors, and the chat composer, **Magic Wand** buttons (`POST /api/enrich`) send your partial draft plus surrounding world/character/campaign context to the Clerk model to expand, polish, or brainstorm text in place—preserving existing comments/tone without overwriting unrelated fields.
+
+---
+
+**Next:** [Importing & Exporting](Importing-and-Exporting)
