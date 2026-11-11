@@ -3,6 +3,7 @@
 **Getting Started & Hosting**
 * [Installation & Setup](Installation-and-Setup)
 * [Providers, Models & Embeddings](Providers-Models-and-Embeddings)
+* [Context Sizing & Performance](Context-Sizing-and-Performance)
 * [Authentication, Multi-User & Security](Authentication-Multi-User-and-Security)
 
 **Playing & Authoring**

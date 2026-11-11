@@ -1,0 +1,93 @@
+# Context Sizing & Performance
+
+CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native **Ollama** `/api/chat` requests for both the **Main (Actor)** and **Auxiliary Clerk** roles.
+
+> **Provider Scope:** `num_ctx` applies only to native **Ollama** endpoints. Cloud APIs and OpenAI-compatible servers (**OpenRouter**, **AI Horde**, `vLLM`, `LM Studio`, `llama.cpp` server) manage context limits server-side, so the Context size slider is hidden for those providers.
+>
+> **Automatic Overflow Protection (Actor Phase 4):** When running native Ollama, `assemble_four_zone_messages` enforces `context_size` (reserving `max_tokens` plus a framing margin) by trimming the **oldest Zone 3 working-memory turns** first—and oldest Zone 2 chunks only if Zone 1 + Zone 2 + Zone 4 still exceed the budget—so Ollama never silently truncates Zone 1 character identity from the front of the prompt.
+
+---
+
+## 1. Defaults & Recommended Deployment Profiles
+
+CyberCantina defaults to **`12k` (`12,288` tokens)** for the **Primary Actor** and **`8k` (`8,192` tokens)** for the **Auxiliary Clerk**. These defaults are calibrated for two common local hardware layouts:
+
+| Deployment Profile | Main (Actor) | Clerk | Why It Works |
+| :--- | :---: | :---: | :--- |
+| **GPU Main + 3B CPU Clerk** *(Default local split)* | **`12k`** (`12,288`) | **`8k`** (`8,192`) | Keeps an 8B–12B Q4 Actor + KV cache comfortably inside 8–12 GB GPU VRAM while capping the CPU-offloaded Clerk at 8k to keep RAM usage and prompt-processing latency fast. |
+| **Single Shared GPU Model** *(Clerk Mirrors Actor or same model)* | **`12k`** (`12,288`) | *Inherits Actor (`12k`)* | When Clerk mirrors Actor (or picks the exact same Ollama model on the same host), Clerk automatically uses Actor's `num_ctx` so Ollama never restarts the runner or wipes KV cache between phases. |
+| **High-VRAM / Long-Memory Local** *(16–24+ GB VRAM)* | **`16k`–`32k`** | **`16k`** | Ideal for `Novelistic` prose (`max_tokens=2048`), `N=24–32` working memory, large SillyTavern card imports, or 200+ turn campaigns. |
+| **Cloud / API** *(OpenRouter, etc.)* | *Provider max* | *Provider max* | Model context limits are enforced by the provider; tune `N`, `K`, and `max_tokens` for cost and pacing rather than VRAM. |
+
+> **CPU Clerk Model Size Tip:** While `1.5B` models fit in minimal RAM, **`3B` models** (`qwen2.5:3b`, `llama3.2:3b`) are strongly recommended over `1.5B` for the Clerk role. Phase 3 cognition and Phase 5 Character State Agents send ~3,000–4,500 token prompts with nested JSON schemas—`3B` models avoid frequent schema retries that double CPU latency.
+>
+> **Remember `OLLAMA_MAX_LOADED_MODELS=2`:** Even when Clerk has **Run on CPU (`num_gpu=0`)** enabled, Ollama still treats it as a second loaded model slot. Launch Ollama with `OLLAMA_MAX_LOADED_MODELS=2 ollama serve` when using separate Actor and Clerk models.
+
+---
+
+## 2. How Each Setting Affects Context Usage
+
+### A. Single-Character vs. Multi-Character Ensembles
+
+* **Main (Actor):**
+  * **Single character:** Zone 1 uses the single-character template (~2,200–2,600 tokens with `Balanced`/`Novelistic`, or ~900 tokens with `Fast & Concise`), and Zone 4 omits co-present NPC listings (~1,000–1,200 tokens). With standard 1-on-1 turns (~200–350 tokens/turn) and default `N=12`, total Actor usage is typically **~6,000–8,000 tokens**.
+  * **Multi-character ensembles (2–4+ NPCs):** Zone 1 switches to the compact ensemble cast sheet (~1,800–2,800 tokens for 3–4 characters), while Zone 4 grows with per-character cognition blocks, co-present room summaries, and richer multi-speaker prose. Default `N=12` fits cleanly in **`12k`**, while verbose ensembles or 4+ NPCs benefit from **`16k`–`32k`**.
+* **Clerk:**
+  * Running with 1 character reduces the *number* of Clerk calls per turn (and disables Inventory Arbitration completely), **but per-call Clerk context size barely shrinks** (~100–350 tokens less than multi-character).
+  * Phase 3 Cognition (~3,000–4,000 tokens typical) and Phase 5 Character State Agent (~3,500–5,000 tokens typical) remain nearly the same size—which is why **`8k`** is recommended for the Clerk even in 1-on-1 play.
+
+---
+
+### B. Prompt Presets (`Zone 1` Overhead)
+
+| Prompt Preset | Typical Zone 1 Size | Best Context Fit |
+| :--- | :---: | :--- |
+| **Fast & Concise (Low-Latency)** | **~800–1,100 tokens** | Ideal if you must run a tight **`8k`** (or even **`4k`–`8k`** on short 1-on-1 scenes) Actor context. |
+| **Default (Balanced)** | **~2,200–2,600 tokens** | Designed for **`12k`** default Actor context (`16k` for long campaigns). |
+| **Novelistic & Descriptive** | **~2,200–2,600 tokens** + longer Zone 3 turns | Usually needs **`16k`–`32k`** once paired with `max_tokens=2048`. |
+
+---
+
+### C. `max_tokens` & Hidden Pipeline Output Floors
+
+`context_size` (`num_ctx`) must hold **both the input prompt AND the generated response** (`input_tokens + output_tokens <= num_ctx`). Keep at least **2,048–3,072 tokens** of headroom above `max_tokens`:
+
+* **Actor `max_tokens` (`1024` default):** Raising this to `2048` (`Novelistic`) or `4096` (`Extended`) increases both the space reserved for output and the length of every historical turn stored in Zone 3—which also feeds longer prose into Phase 5 Clerk agents!
+* **Wizards & SillyTavern Card Imports run on the Actor with `max_tokens=4096`:**
+  * World & 3-pass Character Wizards typically need **~5k–8.6k tokens**.
+  * **SillyTavern card distillation** sends the full raw card (`description`, `personality`, `scenario`, `first_mes`, `mes_example`) plus up to `~3.8k` of system/retry schema and `4,096` output—verbose V2/V3 cards can require **`16k`–`32k`**.
+* **Clerk structured JSON calls floor `max_tokens` to `2048` (`4096` on retry):**
+  * Even though the Clerk slider defaults to `768`, structured schema calls (`PreTurnLLMOutput`, `CognitionBlock`, `WorldPostTurnDelta`, `CharacterAgentDelta`) enforce a minimum of `2,048` output tokens.
+  * If native JSON grammar fails and retries in fallback mode, CyberCantina appends the JSON schema (`+2,169` tokens for `CharacterAgentDelta`) and allows up to `4,096` output tokens—which is why **`4k` Clerk context is unsafe** and **`8k`** is the minimum recommended Clerk default.
+
+---
+
+### D. 3-Tier Memory Settings (`N`, `K`, `rag_top_k`) & Campaign Length
+
+* **Working Memory Turns (`N`, default `12`, max `64`) → scales Actor Zone 3:**
+  * `N=12` (default): ~2.5k–6k tokens (12k Actor fits comfortably).
+  * `N=24–32`: ~6k–15k tokens → raise Actor to **`16k`–`32k`**.
+  * `N=48–64`: ~15k–45k+ tokens → raise Actor to **`32k`–`64k+`**.
+* **Episodic Chunk Size (`K`, default `6`, max `16` in UI / `32` backend) → scales Clerk Summarization:**
+  * `summarize_turn_chunk` feeds `K` full turns into the **Clerk**.
+  * `K=6`: ~1.5k–4.6k tokens (fits **`8k`** Clerk).
+  * `K=12–16`: ~4k–12k tokens → raise Clerk to **`16k`–`32k`** (or keep `K <= 8` on an 8k CPU Clerk).
+* **Zone 2 Episodic History (long campaigns):**
+  * All compressed episodic summaries along the active branch are kept in Zone 2 (~60–120 tokens per chunk). Over **200–500 turns**, Zone 2 alone grows by **~2,200–9,500 tokens**, eventually warranting bumping a long-running campaign's Actor from `12k` to `16k–32k`.
+
+---
+
+## 3. Quick Sizing Cheat Sheet
+
+* **1-on-1 or 2–3 NPCs, Balanced preset, `N=12`, `K=6`, `max_tokens=1024`:**
+  * Actor **`12k`** (`12,288`) · Clerk **`8k`** (`8,192`) *(or `12k` shared if mirroring)*
+* **Novelistic prose (`max_tokens=2048`), big SillyTavern imports, or 200+ turn campaigns:**
+  * Actor **`16k`–`32k`** · Clerk **`8k`–`16k`**
+* **Large working window (`N=32–64`) or large ensemble casts:**
+  * Actor **`32k`–`64k`** · Clerk **`16k`**
+* **Tight VRAM (4–6 GB) with `Fast & Concise` preset & short turns:**
+  * Actor **`8k`** · Clerk **`8k`** (or mirror Actor at `8k`)
+
+---
+
+**See also:** [Providers, Models & Embeddings](Providers-Models-and-Embeddings) · [Architecture: Context, Memory & State](Architecture-Context-Memory-and-State)

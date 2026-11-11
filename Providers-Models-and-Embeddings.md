@@ -40,7 +40,8 @@ CyberCantina divides turn work across two LLM roles:
 
 ### Role Configuration Options
 
-* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders. Ideal when using a cloud API or a single shared GPU model.
+* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders (and automatically shares Actor's Ollama `num_ctx` to avoid runner reloads). Ideal when using a cloud API or a single shared GPU model.
+* **Context size (`num_ctx`, Ollama only)**: Configures the context window passed in Ollama `options` (defaults: **`12k`** Actor / **`8k`** Clerk). When Clerk mirrors or shares the same Ollama model as Actor, Clerk inherits Actor's `num_ctx`. See [Context Sizing & Performance](Context-Sizing-and-Performance) for detailed VRAM and preset recommendations.
 * **Run Clerk on CPU (`run_on_cpu`, Ollama only)**: Injects `num_gpu=0` on Ollama calls so a lightweight Clerk model runs on system RAM/CPU instead of evicting your Actor model from GPU VRAM.
 * **Keep Alive (`keep_alive_minutes`)**: Controls Ollama's model retention (`-1` indefinite, `0` unload immediately, default `30` minutes).
 * **Character Agent Dispatch Mode (`agent_dispatch_mode`)**:
@@ -98,6 +99,8 @@ Under the **Semantic Vectors & Memory** card in **Admin Settings → Models**:
 | **Max Scene Flags** | `10` | `1–50` | Maximum active tactical/environmental flags retained in world snapshots via sliding FIFO. |
 | **Ephemeral Memory Lifespan** | `40` | `4–200` | Turns before unpromoted Clerk-extracted ephemeral character memories compact into a single permanent memory shard. |
 | **RAG Top-K** (`memory_config.rag_top_k`) | `4` | `1–15` | Maximum recalled vector shards/lore entries injected into Zone 4 per character. |
+
+For guidance on matching `N`, `K`, prompt presets, and `max_tokens` to your Ollama `num_ctx`, see [Context Sizing & Performance](Context-Sizing-and-Performance).
 
 ---
 

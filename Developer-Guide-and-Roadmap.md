@@ -80,6 +80,9 @@ Planned work consolidated from [TODO.md](https://github.com/diegolima/CyberCanti
 ### Simulation Integrity & Affordances
 * **Structured Affordance Verification & Plan Linter (Phase 3 → Phase 4 Gate):** Deterministic validation scanning `<plan>` bullets for mechanical asset references absent from `equipped`, `inventory`, or active room `environmental_tags` to prevent phantom items from reaching narrative canon.
 
+### Context Budget & Inference Telemetry
+* **Exact Model-Native Token Calibration (`prompt_eval_count` & Usage Telemetry):** Capture ground-truth token counts from Ollama (`prompt_eval_count` / `eval_count`) and OpenAI-compatible `usage` payloads in `LLMClient`, calibrate `assemble_four_zone_messages` trimming ratios per model/language without external tokenizers, and expose prompt-utilization diagnostics.
+
 ### Autonomous World & Memory Evolution
 * **Off-Screen NPC Routines & Rumor Propagation:** Background character movement schedules and rumor spreading across spatial graph edges while the player is away.
 * **Graph-RAG & Reflection Cycles:** Graph linking between character relations, lore, and episodic clusters, plus sleep/reflection consolidation and memory decay.
