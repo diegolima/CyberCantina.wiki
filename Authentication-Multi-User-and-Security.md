@@ -47,7 +47,7 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
 * **Preferences:**
   * **Behavior:** Tune personal `working_memory_turns`, `max_scene_flags`, `agent_dispatch_mode`, `delegate_cognition_to_clerk`, and **Persona Disclosure Detection Mode** (`llm_intent` vs. strict keyword matching).
   * **Prompts:** Select or create personal Prompt Presets.
-  * **Models & Providers:** Configure personal model overrides and private BYOP endpoints (when permitted by the administrator).
+  * **Models & Providers:** Configure personal model overrides (including per-role Ollama `context_size` / `num_ctx`, see [Context Sizing & Performance](Context-Sizing-and-Performance)) and private BYOP endpoints (when permitted by the administrator).
 
 ---
 

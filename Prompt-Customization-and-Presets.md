@@ -14,6 +14,8 @@ CyberCantina ships with three built-in presets:
 | **`Novelistic & Descriptive`** (`builtin-novelistic`) | Literary actor/summary prompts emphasizing multi-sensory prose and deeper psychological interiority. |
 | **`Fast & Concise (Low-Latency)`** (`builtin-fast-concise`) | Token-efficient Actor prefix tuned for smaller models (7B/8B/12B) and faster streaming turns. |
 
+> **Context Impact:** `Default (Balanced)` and `Novelistic & Descriptive` use a ~2.2k–2.6k token Zone 1 static prefix (single-character), whereas `Fast & Concise` trims Zone 1 down to ~0.9k tokens. See [Context Sizing & Performance](Context-Sizing-and-Performance) for pairing presets with Ollama `num_ctx`.
+
 ---
 
 ## 2. Inheritance & Override Precedence

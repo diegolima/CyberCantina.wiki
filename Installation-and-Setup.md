@@ -38,7 +38,7 @@ docker compose pull && docker compose up -d
 OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MAX_LOADED_MODELS=2 ollama serve
 ```
 
-See [Crucial Tip for Local Ollama Setups](Providers-Models-and-Embeddings#crucial-tip-for-local-ollama-setups) for more details on pairing local models.
+See [Crucial Tip for Local Ollama Setups](Providers-Models-and-Embeddings#crucial-tip-for-local-ollama-setups) and [Context Sizing & Performance](Context-Sizing-and-Performance) for pairing local models and tuning `num_ctx` (`12k` Actor / `8k` Clerk defaults).
 
 > If you expose Ollama beyond localhost, place it behind a firewall or reverse proxy rather than exposing port `11434` to untrusted networks.
 

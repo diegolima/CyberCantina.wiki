@@ -35,6 +35,9 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 
 Because **Zone 1** and **Zone 2** remain byte-identical across consecutive turns until an episodic summary appends, local engines avoid recomputing early prompt layers.
 
+### Overflow Protection (`resolve_actor_context_ceiling`)
+For native **Ollama** endpoints (where `num_ctx` is enforced locally), `assemble_four_zone_messages` prevents Ollama from silently front-truncating **Zone 1** when a prompt + `max_tokens` exceeds the configured `context_size` (plus a framing safety margin). It trims the **oldest Zone 3 turns** first—keeping Zone 1 and Zone 2 prefixes intact—and falls back to dropping oldest Zone 2 chunks (which remain searchable via Zone 4 RAG) only if Zone 1 + Zone 2 + Zone 4 still exceed the budget. Server-managed endpoints (OpenRouter, AI Horde, `openai_compat`) bypass this local ceiling. See [Context Sizing & Performance](Context-Sizing-and-Performance).
+
 ---
 
 ## 2. 3-Tier Memory & Hybrid Vector Search (`vector_store.py`)

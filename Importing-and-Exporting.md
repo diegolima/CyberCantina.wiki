@@ -16,7 +16,8 @@ CyberCantina can ingest **SillyTavern V1 and V2** character specs from either JS
    * Normalizes macros like `{{char}}`, `<CHAR>`, `{{user}}`, and `<USER>`, and cleans hashtags/tags.
    * Preserves embedded PNG artwork automatically as the character's `default` portrait.
 2. **Cognitive Distillation (`sillytavern_distiller.py`):**
-   * Uses the Clerk model (or deterministic heuristic fallback if offline fallback is enabled) to transform unstructured card blobs into CyberCantina's structured fields: `core_persona`, `physical_appearance`, `voice_anchors`, `baseline_psyche` (including inferred CARE temperament & worldview), `equipped`/`inventory`, and `memory_shards`.
+   * Uses the **Actor** model (`max_tokens=4096`, or deterministic heuristic fallback if offline fallback is enabled) to transform unstructured card blobs into CyberCantina's structured fields: `core_persona`, `physical_appearance`, `voice_anchors`, `baseline_psyche` (including inferred CARE temperament & worldview), `equipped`/`inventory`, and `memory_shards`.
+   * *Tip:* Verbose V2/V3 cards with large `character_book` lorebooks can require **`16k–32k`** Actor `context_size` on local Ollama; see [Context Sizing & Performance](Context-Sizing-and-Performance).
 3. **Auto-Generated World Synthesis:**
    * Optionally synthesizes a starter World & starting location from the card's `scenario` and `character_book` lorebook entries, then drops you directly into the **Character Wizard Preview** so you can inspect and tweak every field before saving.
 

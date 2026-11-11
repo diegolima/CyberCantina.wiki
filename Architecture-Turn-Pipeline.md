@@ -57,7 +57,8 @@ Before calling the narrative Actor:
 ## Phase 4: Narrative Prose Generation & Streaming (`phase4_prose.py`)
 
 * Builds the complete 4-Zone messages array (`assemble_four_zone_messages`) incorporating established Phase 3 cognitions, ensemble cast sheets (sorted by character ID for prefix stability), and any resolved dice/choice directives.
-* Streams tokens from the **Actor** model while applying a leading-tag guard to strip accidental `<cognition>` or `<think>` tags before emitting prose deltas.
+* For native **Ollama** Actor endpoints, applies `resolve_actor_context_ceiling` to trim oldest Zone 3 turns (and oldest Zone 2 chunks only if still needed) if estimated tokens + `max_tokens` exceed `context_size`, protecting Zone 1 from silent front-truncation.
+* Streams tokens from the **Actor** model (`options.num_ctx` injected on native Ollama) while applying a leading-tag guard to strip accidental `<cognition>` or `<think>` tags before emitting prose deltas.
 * Persists the initial `TurnNodeRecord` with provisional CARE preview states and yields `turn_saved`.
 
 *Emitted SSE events:* `cognition_complete` (and `cognition_delta` in legacy single-pass mode), `prose_delta`, `actor_finished`, `turn_saved`.

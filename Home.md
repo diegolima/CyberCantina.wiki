@@ -12,6 +12,7 @@
 | :--- | :--- |
 | **Deploy with Docker or run from source** | [Installation & Setup](Installation-and-Setup) |
 | **Connect Ollama, OpenRouter, AI Horde, or OpenAI-compatible servers** | [Providers, Models & Embeddings](Providers-Models-and-Embeddings) |
+| **Tune Ollama context windows (`12k`/`8k`), VRAM, and memory limits** | [Context Sizing & Performance](Context-Sizing-and-Performance) |
 | **Configure passkeys, user accounts, and BYOP permissions** | [Authentication, Multi-User & Security](Authentication-Multi-User-and-Security) |
 | **Launch the built-in campaign and learn the UI** | [First Campaign & Interface Tour](First-Campaign-and-Interface-Tour) |
 | **Build characters, worlds, and player personas** | [Authoring Worlds, Characters & Personas](Authoring-Worlds-Characters-and-Personas) |

@@ -31,17 +31,17 @@ Open **Admin Settings → Models** (or **Profile → Preferences → Models** wh
 CyberCantina divides turn work across two LLM roles:
 
 1. **Actor**
-   * Generates in-character narrative prose (Phase 4) and Narrator responses, plus character bio/persona trait extraction.
-   * Typically uses a creative 7B–70B+ prose model with moderate-to-high temperature (default `0.8`, `max_tokens: 1024`).
+   * Generates in-character narrative prose (Phase 4) and Narrator responses, plus character/world wizards, SillyTavern distillation, and bio/persona trait extraction.
+   * Typically uses a creative 7B–70B+ prose model with moderate-to-high temperature (default `0.8`, `max_tokens: 1024`, Ollama `num_ctx: 12k`).
 2. **Clerk**
-   * Handles Phase 1 pre-turn analysis (intent, spatial checks, entity queries, dice triggers, speaker selection), Phase 3 character `<cognition>`, Phase 5 post-turn world clock/state updates, inventory arbitration, episodic summarization, Magic Wand enrichment, and wizard structured generation.
-   * Uses low temperature (default `0.2`, `max_tokens: 768`) and structured JSON Schema output (`format` on Ollama, `response_format` on OpenAI-compatible endpoints).
+   * Handles Phase 1 pre-turn analysis (intent, spatial checks, entity queries, dice triggers, speaker selection), Phase 3 character `<cognition>`, Phase 5 post-turn world clock/state updates, inventory arbitration, episodic summarization, and Magic Wand enrichment.
+   * Uses low temperature (default `0.2`, `max_tokens: 768`, Ollama `num_ctx: 8k`) and structured JSON Schema output (`format` on Ollama, `response_format` on OpenAI-compatible endpoints).
    * Can run on a fast small language model (e.g., `qwen2.5:3b` or `llama3.2:3b`), optionally **offloaded entirely to CPU** so your GPU VRAM stays dedicated to the Actor!
 
 ### Role Configuration Options
 
-* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders (and automatically shares Actor's Ollama `num_ctx` to avoid runner reloads). Ideal when using a cloud API or a single shared GPU model.
-* **Context size (`num_ctx`, Ollama only)**: Configures the context window passed in Ollama `options` (defaults: **`12k`** Actor / **`8k`** Clerk). When Clerk mirrors or shares the same Ollama model as Actor, Clerk inherits Actor's `num_ctx`. See [Context Sizing & Performance](Context-Sizing-and-Performance) for detailed VRAM and preset recommendations.
+* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders (and automatically shares Actor's Ollama `num_ctx`—as does selecting the same Ollama model on the same host—to avoid runner reloads). Ideal when using a cloud API or a single shared GPU model.
+* **Context size (`num_ctx`, Ollama only)**: Configures the context window passed in Ollama `options` (defaults: **`12k`** Actor / **`8k`** Clerk). When Clerk mirrors or shares the same Ollama model as Actor, Clerk inherits Actor's `num_ctx`. Native Ollama Actor calls also enforce this ceiling by trimming oldest Zone 3 turns before Zone 1 can clip. See [Context Sizing & Performance](Context-Sizing-and-Performance) for detailed VRAM and preset recommendations.
 * **Run Clerk on CPU (`run_on_cpu`, Ollama only)**: Injects `num_gpu=0` on Ollama calls so a lightweight Clerk model runs on system RAM/CPU instead of evicting your Actor model from GPU VRAM.
 * **Keep Alive (`keep_alive_minutes`)**: Controls Ollama's model retention (`-1` indefinite, `0` unload immediately, default `30` minutes).
 * **Character Agent Dispatch Mode (`agent_dispatch_mode`)**:
