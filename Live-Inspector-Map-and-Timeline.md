@@ -15,11 +15,13 @@ Displays the active branch's current in-world timestamp (`world_timestamp`) and 
 Centered on your active location, the SVG mini-map renders immediate exits across 8 compass slots (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), marking locked/hidden passages with dashed lines and hubs cleanly. Clicking any adjacent node previews its description, passage label, and travel duration in minutes.
 
 ### Full Interactive Spatial Map (**Expand Map**)
-Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas across all locations currently discovered on your active branch:
+Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas across all locations and nested containers (`Levels 1–4`) currently discovered on your active branch:
 
-* **Create & Link Rooms:** Manually add new connected locations or link existing rooms with custom directions and travel times.
+* **Hierarchical Drill-Down & Breadcrumbs:** Traverse **World Root → Level 4–1 Containers** via top clickable breadcrumbs, double-click collapsed **Container Supernodes** to drill inward, or single-click a supernode to inspect its atmospheric metadata and active party indicators.
+* **Entry/Exit Portals & Cross-Boundary Prompts:** Interior Level 0 threshold rooms linked outside their Level 1 building render `[Entry/Exit Portal]` badges and external destination pills; linking non-portal interior rooms across boundaries prompts to promote them as portals.
+* **Create & Link Rooms:** Manually add new connected locations (with Clerk `is_exterior` container-climbing when exiting via an active portal) or link existing rooms/supernodes with custom directions and travel times.
 * **Edit Edges:** Tune edge travel minutes or remove redundant links (preserving graph connectivity).
-* **Campaign-Scoped Lore Overrides:** Edit a location's lore *inside this campaign* using Copy-on-Write (`campaign_location_lore_overrides`) without altering the reusable base World template.
+* **Campaign-Scoped Lore Overrides (CoW):** Edit a location's lore (`campaign_location_lore_overrides`) or a Level 1 container's lore (`campaign_container_lore_overrides`) *inside this campaign* using Copy-on-Write without altering the reusable base World template.
 * **Override Location:** If the Clerk ever moves you to the wrong room—or if you want to reposition the scene before swiping/continuing—select a node and click **Override Location** to re-anchor the active leaf turn immediately (`POST /api/campaigns/{id}/location-override`).
 
 ---
@@ -51,8 +53,8 @@ Shows the full acyclic **Turn Tree** for the campaign, highlighting the currentl
 For tuning and debugging campaigns:
 
 * **Scene Flags:** Displays active tactical/environmental scene flags (e.g., `"alarm tripped"`, `"vault door ajar"`), capped by `max_scene_flags` via sliding FIFO.
-* **Recalled Last Turn:** Lists every lore node, location lore entry, character memory shard, episodic chunk, and item lore record injected on the previous turn along with its hybrid retrieval score (click any item to expand full content).
-* **Browse Shards & Lore Index:** Opens `LoreIndexModal` to audit all indexed world/location lore and character memory shards across the active campaign.
+* **Recalled Last Turn:** Lists every lore node, location lore entry, Level 1 container lore entry, character memory shard, episodic chunk, and item lore record injected on the previous turn along with its hybrid retrieval score (click any item to expand full content).
+* **Browse Shards & Lore Index:** Opens `LoreIndexModal` to audit all indexed world, container (`container_lore`), and location lore alongside character memory shards across the active campaign.
 
 ---
 

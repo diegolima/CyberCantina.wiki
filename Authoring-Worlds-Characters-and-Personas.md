@@ -37,9 +37,10 @@ Give the wizard a world name, genre/tone, core premise, starting hub concept, an
 * **Location Graph (`LocationNode` & `LocationEdge`):** Interconnected rooms with compass directions (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), travel times in minutes, lock/hidden flags, sensory `environmental_tags`, and a starting hub `starting_message`.
 * **Lore Nodes (`LoreNode`):** Categorized world lore (`history`, `culture`, `faction`, `rumor`, `artifact`) with search `entity_tags`.
 
-### World Editor Tabs (`Base`, `Map`, `Lore`)
-* **Map Tab & Reimagine Map:** Inspect and edit nodes, room descriptions, environmental tags, starting messages, **location-scoped lore** (including **`secret`** entries hidden until discovered), and graph connections—or invoke **Reimagine Map** (`POST /api/wizards/world/reimagine-map`) to regenerate topology around existing world rules.
-* **Lore Tab:** Manage world-level lore entries (`history`, `culture`, `faction`, `rumor`, `artifact`). Location-level `secret` lore stays gated until explored or recalled in-scene.
+### World Editor Tabs (`Base`, `Map`, `Containers`, `Lore`)
+* **Map Tab & Reimagine Map:** Inspect and edit nodes, room descriptions, environmental tags, starting messages, **location-scoped lore** (including **`secret`** entries hidden until discovered), `[Entry/Exit Portal]` flags & cross-boundary portal promotion prompts, zoomable container breadcrumbs, and graph connections—or invoke **Reimagine Map** (`POST /api/wizards/world/reimagine-map`) to regenerate Level 0 topology around existing world rules and containers. You can also **Convert to Container** to wrap an existing Level 0 room into a hierarchical container while preserving connectivity via an entrance portal node.
+* **Containers Tab:** Organize locations under nested `LocationContainer` layers (**Levels 1–4**: Level 1 Buildings/Landmarks, Level 2 Districts/Zones, Level 3 Cities/Settlements, Level 4 Regions/Planets/Realms) with cycle-safe hierarchy editing, elastic containment (Level 0 rooms may sit directly in Levels 2–4 or at World Root), and **Level 1 container lore & secrets** (strictly restricted to Level 1 landmarks so Levels 2–4 remain concise structural breadcrumbs).
+* **Lore Tab:** Manage world-level lore entries (`history`, `culture`, `faction`, `rumor`, `artifact`). Location-level and Level 1 container `secret` lore stays gated until explored or recalled in-scene.
 
 ---
 

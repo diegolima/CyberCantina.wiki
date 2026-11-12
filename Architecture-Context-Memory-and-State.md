@@ -27,10 +27,11 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 │   protected), spatially & whisper-filtered (<cognition> stripped)       │
 ├─────────────────────────────────────────────────────────────────────────┤
 │ Zone 4: Ephemeral Tail Frame                                            │
-│   World Clock, active room & 1-hop exits, scene flags, budget-packed    │
-│   two-form RAG recalls (full + short) & elevated episode turns, CARE    │
-│   lexical affect & relational stances, d20 outcome, Phase 3 cognition   │
-│   directives, and the current User Message                              │
+│   World Clock, active room & 1-hop exits, hierarchical container        │
+│   breadcrumbs (<spatial_hierarchy>), L1 ambiance & LCA transition cues, │
+│   scene flags, budget-packed two-form RAG recalls (full + short) &      │
+│   elevated episode turns, CARE lexical affect & relational stances, d20  │
+│   outcome, Phase 3 cognition directives, and the current User Message   │
 │   -> Volatile per-turn payload kept strictly at the tail                │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -90,8 +91,8 @@ When you swipe, edit an earlier message, or check out any turn node (`POST /api/
 
 CyberCantina uses SQLite in **WAL mode** (`PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;`) across tables organized around:
 * **Identity & Config:** `users`, `user_passkeys`, `user_sessions`, `webauthn_challenges`, `providers`, `user_model_settings`, `prompt_presets`, `user_notes`, `app_meta`.
-* **Catalog Entities:** `worlds`, `location_nodes`, `location_edges`, `lore_nodes`, `characters`, `character_versions`, `personas`.
-* **Campaign State & Tree:** `campaigns`, `campaign_characters`, `campaign_character_memories`, `campaign_location_lore_overrides`, `turn_nodes`, `world_state_snapshots`, `character_states`, `persona_turn_states`, `episodic_chunks`, `vector_entries`.
+* **Catalog Entities:** `worlds`, `location_containers`, `location_nodes`, `location_edges`, `lore_nodes`, `characters`, `character_versions`, `personas`.
+* **Campaign State & Tree:** `campaigns`, `campaign_characters`, `campaign_character_memories`, `campaign_location_lore_overrides`, `campaign_container_lore_overrides`, `turn_nodes`, `world_state_snapshots`, `character_states`, `persona_turn_states`, `episodic_chunks`, `vector_entries`.
 
 ---
 
