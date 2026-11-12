@@ -19,7 +19,7 @@ CyberCantina defaults to **`12k` (`12,288` tokens)** for the **Primary Actor** a
 | **GPU Main + 3B CPU Clerk** *(Default local split)* | **`12k`** (`12,288`) | **`8k`** (`8,192`) | Keeps an 8B–12B Q4 Actor + KV cache comfortably inside 8–12 GB GPU VRAM while capping the CPU-offloaded Clerk at 8k to keep RAM usage and prompt-processing latency fast. |
 | **Single Shared GPU Model** *(Clerk Mirrors Actor or same model)* | **`12k`** (`12,288`) | *Inherits Actor (`12k`)* | When Clerk mirrors Actor (or picks the exact same Ollama model on the same host), Clerk automatically uses Actor's `num_ctx` so Ollama never restarts the runner or wipes KV cache between phases. |
 | **High-VRAM / Long-Memory Local** *(16–24+ GB VRAM)* | **`16k`–`32k`** | **`16k`** | Ideal for `Novelistic` prose (`max_tokens=2048`), `N=24–32` working memory, large SillyTavern card imports, or 200+ turn campaigns. |
-| **Cloud / API** *(OpenRouter, etc.)* | *Provider max* | *Provider max* | Model context limits are enforced by the provider; tune `N`, `K`, and `max_tokens` for cost and pacing rather than VRAM. |
+| **Cloud / API** *(OpenRouter, etc.)* | *Provider max (128k–1M+)* | *Provider max* | Cloud APIs enforce context server-side (slider is hidden). You can safely relax `N=24–36`, `K=10–14`, and `max_tokens=2048+` without VRAM limits. See [Connecting Cloud Models via OpenRouter](Connecting-Cloud-Models-via-OpenRouter#4-context-sizing--relaxing-memory-constraints-for-frontier-models) for recommended relaxed settings. |
 
 > **CPU Clerk Model Size Tip:** While `1.5B` models fit in minimal RAM, **`3B` models** (`qwen2.5:3b`, `llama3.2:3b`) are strongly recommended over `1.5B` for the Clerk role. Phase 3 cognition and Phase 5 Character State Agents send ~3,000–4,500 token prompts with nested JSON schemas—`3B` models avoid frequent schema retries that double CPU latency.
 >
@@ -93,6 +93,8 @@ CyberCantina defaults to **`12k` (`12,288` tokens)** for the **Primary Actor** a
   * Actor **`32k`–`64k`** · Clerk **`16k`**
 * **Tight VRAM (4–6 GB) with `Fast & Concise` preset & short turns:**
   * Actor **`8k`** · Clerk **`8k`** (or mirror Actor at `8k`)
+* **Cloud Frontier Models (Claude 3.7/3.5, GPT-4o, Gemini 2.5/3.8 via OpenRouter):**
+  * Local sliders hidden; relax `N=24–36`, `K=10–14`, `recall_budget=800–1200`, and Actor `max_tokens=2048+` for deep continuity backed by prompt caching. See [Connecting Cloud Models via OpenRouter](Connecting-Cloud-Models-via-OpenRouter#4-context-sizing--relaxing-memory-constraints-for-frontier-models).
 
 ---
 

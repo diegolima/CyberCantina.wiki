@@ -2,11 +2,11 @@
 
 CyberCantina is designed local-first, but it can also harness the world's most powerful frontier models—including **Anthropic Claude**, **OpenAI GPT-4o**, and **Google Gemini**—using **OpenRouter**.
 
-This guide explains why OpenRouter is the optimal cost/benefit architecture for CyberCantina, how to set it up step-by-step, and our curated model pairings for maximum narrative immersion at minimal cost.
+This guide explains why OpenRouter is the optimal cost/benefit architecture for CyberCantina, how to set it up step-by-step, updated model recommendations, and how to relax memory and context constraints for frontier models.
 
 ---
 
-## Why OpenRouter is the Best Cost/Benefit Choice
+## 1. Why OpenRouter is the Best Cost/Benefit Choice
 
 If you want to run frontier commercial models in CyberCantina, OpenRouter is substantially more cost-effective and simpler to maintain than opening individual developer accounts with Anthropic, OpenAI, and Google:
 
@@ -19,13 +19,13 @@ If you want to run frontier commercial models in CyberCantina, OpenRouter is sub
    * Full SSE token streaming, automated retries, and reasoning-effort suppression (`reasoning: {"effort": "none"}`) are handled automatically so structured background tasks don't waste tokens on unwanted chain-of-thought blocks.
 3. **Prompt Caching Support (Massive Cost Reductions)**
    * CyberCantina's **4-Zone KV-Cache architecture** keeps static world definitions, character sheets, and lorebook entries in Zone 1.
-   * OpenRouter supports automatic prompt caching for Anthropic Claude and compatible models, yielding **up to 75–90% discounts** on input context tokens after turn 1 in active campaigns!
+   * OpenRouter supports automatic prompt caching for Anthropic Claude, Google Gemini, and compatible models, yielding **up to 75–90% discounts** on input context tokens after turn 1 in active campaigns!
 4. **Zero Protocol Drift**
    * Direct Anthropic APIs require non-standard `/v1/messages` payloads, custom headers (`x-api-key`), and distinct streaming events. OpenRouter normalizes everything into standard OpenAI-compatible endpoints, ensuring 100% compatibility with CyberCantina's turn pipeline.
 
 ---
 
-## Step-by-Step Setup Guide
+## 2. Step-by-Step Setup Guide
 
 ### Step 1: Obtain an OpenRouter API Key
 
@@ -67,19 +67,21 @@ To configure OpenRouter for these roles:
 
 1. **Actor Role:**
    * **Provider:** Select your saved `OpenRouter` provider.
-   * **Model:** Choose your desired creative frontier model (e.g., `anthropic/claude-3.7-sonnet`, `anthropic/claude-3.5-sonnet`, or `openai/gpt-4o`).
+   * **Model:** Choose your desired creative frontier model (e.g., `anthropic/claude-3.7-sonnet`, `anthropic/claude-3.5-sonnet`, `openai/gpt-4o`, or `google/gemini-2.5-pro`).
    * **Temperature:** `0.7` – `0.85` (recommended for vivid prose).
-   * **Max Tokens:** `1024` – `1536`.
+   * **Max Tokens:** `1024` – `2048`.
 2. **Clerk Role:**
-   * To maximize cost efficiency, do **not** use an expensive frontier model for the Clerk!
-   * Use an ultra-fast, low-cost structured JSON model (such as `google/gemini-2.0-flash-001` or `openai/gpt-4o-mini`).
+   * To maximize cost efficiency, do **not** use an expensive flagship model for the Clerk!
+   * Use an ultra-fast, low-cost structured JSON model (such as `google/gemini-2.5-flash`, `google/gemini-3.8-flash`, or `openai/gpt-4o-mini`).
    * **Temperature:** `0.1` – `0.3` (low temperature ensures strict JSON schema obedience).
    * **Max Tokens:** `768` – `1024`.
 3. Click **Save Changes**.
 
 ---
 
-## Curated Model Pairings & Recommendations
+## 3. Curated Model Pairings & Recommendations
+
+The table below reflects current frontier models available on OpenRouter:
 
 ### Tier 1: Maximum Narrative Fidelity ("The Master Storyteller")
 *Best for: Unmatched character psychology, natural dialogue cadence, and emotional subtext.*
@@ -87,9 +89,9 @@ To configure OpenRouter for these roles:
 | Role | Model | OpenRouter Model ID | Estimated Cost per Turn |
 | :--- | :--- | :--- | :---: |
 | **Actor** | **Claude 3.7 Sonnet** or **Claude 3.5 Sonnet** | `anthropic/claude-3.7-sonnet`<br>`anthropic/claude-3.5-sonnet` | ~$0.015 – $0.03 |
-| **Clerk** | **Gemini 2.0 Flash** | `google/gemini-2.0-flash-001` | ~$0.0003 |
+| **Clerk** | **Gemini 2.5 Flash** or **Gemini 3.8 Flash** | `google/gemini-2.5-flash`<br>`google/gemini-3.8-flash` | ~$0.0003 |
 
-* **Why it shines:** Claude 3.5/3.7 Sonnet is widely considered the gold standard for creative roleplay, adhering strictly to moral codes, quirks, and nuanced character tone without melodrama or clichés. Pairing it with Gemini 2.0 Flash for background cognition keeps turn latency under 3 seconds and Clerk costs near zero.
+* **Why it shines:** Claude 3.5 and 3.7 Sonnet remain the gold standard for creative roleplay, adhering strictly to moral codes, quirks, and nuanced character tone without melodrama or clichés. Pairing it with Gemini 2.5/3.8 Flash for background cognition keeps turn latency under 3 seconds and Clerk costs near zero.
 
 ---
 
@@ -98,10 +100,10 @@ To configure OpenRouter for these roles:
 
 | Role | Model | OpenRouter Model ID | Estimated Cost per Turn |
 | :--- | :--- | :--- | :---: |
-| **Actor** | **Gemini 2.0 Flash** or **Llama 3.3 70B** | `google/gemini-2.0-flash-001`<br>`meta-llama/llama-3.3-70b-instruct` | ~$0.001 – $0.003 |
-| **Clerk** | **Gemini 2.0 Flash** | `google/gemini-2.0-flash-001` | ~$0.0003 |
+| **Actor** | **Gemini 2.5 Flash** / **Gemini 3.8 Flash** or **Llama 3.3 70B** | `google/gemini-2.5-flash`<br>`google/gemini-3.8-flash`<br>`meta-llama/llama-3.3-70b-instruct` | ~$0.001 – $0.003 |
+| **Clerk** | **Gemini 2.5 Flash** or **Gemini 3.8 Flash** | `google/gemini-2.5-flash`<br>`google/gemini-3.8-flash` | ~$0.0003 |
 
-* **Why it shines:** Google's Gemini 2.0 Flash offers massive context capacity and near-instant time-to-first-token at a fraction of the cost of other frontier models. Entire 100-turn campaigns can cost under $0.25 total!
+* **Why it shines:** Modern Gemini Flash models provide massive context capacity (1M+ tokens), extraordinary speed, and rock-bottom pricing. Entire 100-turn campaigns can run for under $0.25 total!
 
 ---
 
@@ -113,7 +115,7 @@ To configure OpenRouter for these roles:
 | **Actor** | **GPT-4o** or **GPT-4o-mini** | `openai/gpt-4o`<br>`openai/gpt-4o-mini` | ~$0.005 – $0.02 |
 | **Clerk** | **GPT-4o-mini** | `openai/gpt-4o-mini` | ~$0.0005 |
 
-* **Why it shines:** GPT-4o delivers robust instruction following and sharp action pacing. For low-latency casual roleplay, running `openai/gpt-4o-mini` across both Actor and Clerk is exceptionally economical.
+* **Why it shines:** GPT-4o delivers robust instruction following and sharp action pacing. For casual or low-latency roleplay, running `openai/gpt-4o-mini` across both Actor and Clerk is exceptionally economical.
 
 ---
 
@@ -122,23 +124,56 @@ To configure OpenRouter for these roles:
 
 | Role | Provider | Model | Cost per Turn |
 | :--- | :--- | :--- | :---: |
-| **Actor** | **OpenRouter** | `anthropic/claude-3.7-sonnet` or `openai/gpt-4o` | Pay-per-turn prose only (~$0.015) |
+| **Actor** | **OpenRouter** | `anthropic/claude-3.7-sonnet`, `openai/gpt-4o`, or `google/gemini-2.5-pro` | Pay-per-turn prose only (~$0.015) |
 | **Clerk** | **Local Ollama** or **Browser WebGPU** | `qwen2.5:3b` / `llama3.2:3b` | **$0.00 (Completely Free)** |
 
 * **Why it shines:** The Clerk executes multiple background calls per turn (intent analysis, multiple character private thoughts in Phase 3, post-turn inventory checks, and periodic summary updates). Offloading all background chores to your local machine leaves 100% of your OpenRouter budget dedicated to character prose.
 
 ---
 
-## Best Practices & Optimization Tips
+## 4. Context Sizing & Relaxing Memory Constraints for Frontier Models
+
+When running on local hardware (Ollama / WebGPU), CyberCantina strictly enforces small context bounds—defaulting to **`12k` (`12,288`)** for Actor and **`8k` (`8,192`)** for Clerk—to avoid exceeding GPU VRAM or thrashing CPU RAM (as detailed in [Context Sizing & Performance](Context-Sizing-and-Performance)).
+
+### Why Frontier Models Allow Much More Relaxed Settings
+
+Cloud frontier models (Claude 3.7/3.5, GPT-4o, Gemini 2.5/3.8) have native context windows of **128k to 1,000,000+ tokens**. You do **not** need to artificially choke memory turns or summary sizes to fit inside a tight 8k/12k VRAM budget:
+
+1. **The Context Slider is Automatically Hidden:**
+   * OpenRouter manages context limits server-side; CyberCantina does not clamp requests with `options.num_ctx` on OpenRouter calls.
+2. **Larger Working Memory Windows:**
+   * You can dramatically expand the number of recent verbatim turns (`working_memory_turns` / `N`) without risking prompt clipping or memory exhaustion.
+3. **Prompt Caching Economics:**
+   * Because Zone 1 (character sheets, world lore, rules) is static, Anthropic and OpenRouter cache it turn-over-turn at a **75–90% discount**.
+   * Expanding your history or lore recall budgets adds minimal cost while dramatically improving narrative continuity!
+
+### Recommended Setting Adjustments: Local vs. Relaxed Frontier
+
+You can tune these settings globally in **Admin Settings → Models → Semantic Vectors & Memory** or personally in **Profile → Preferences → Behavior**:
+
+| Setting & Parameter | Local Ollama / WebGPU (8k/12k) | Relaxed Frontier / OpenRouter | What It Unlocks |
+| :--- | :---: | :---: | :--- |
+| **Working Memory Turns (`N`)**<br>`working_memory_turns` | `12` turns | **`24` – `36` turns** | Characters maintain perfect verbatim recall of the last 25–35 dialogue exchanges—remembering exact quotes, scene banter, and physical positions without relying on summarized Zone 2 loss. |
+| **Episodic Chunk Size (`K`)**<br>`episodic_chunk_size` | `6` turns *(max `8` on CPU)* | **`10` – `14` turns** | Summaries compress larger narrative arcs into richer, more cohesive "chapter" chronicles rather than fragmented 6-turn snippets. |
+| **Actor Max Tokens**<br>`actor_profile.max_tokens` | `1024` tokens | **`2048` – `3072` tokens** | Allows long-form, descriptive prose, multi-character dialogue exchanges, and atmospheric room transitions without cutting off mid-sentence. |
+| **Prose Recall Budget**<br>`recall_budget_prose_tokens` | `450` tokens | **`800` – `1,200` tokens** | Injects complete, detailed lorebook entries and multiple character memory shards simultaneously into Zone 4 without degrading them into 1-line synopses. |
+| **Cognition Recall Budget**<br>`recall_budget_cognition_tokens` | `220` tokens | **`400` – `600` tokens** | NPCs can evaluate up to 4–6 personal memory shards during private Phase 3 thoughts, creating deeper psychological continuity. |
+| **Prompt Preset**<br>*Admin Settings → Prompts* | `Balanced` / `Concise` | **`Novelistic & Descriptive`** | Activates CyberCantina's richest narrative prompt template, expanding evocative sensory descriptions and interior NPC monologue. |
+
+> [!TIP]
+> **Sweet Spot for Cost & Coherence:** Setting `N=24` working memory turns with `K=10` chunk size provides roughly **double the working memory** of default local setups while keeping your per-turn token spend under 2 cents on Claude 3.7 Sonnet (and under a tenth of a cent on Gemini Flash).
+
+---
+
+## 5. Best Practices & Optimization Tips
 
 1. **Disable Reasoning Overhead on Clerk Calls:**
    * CyberCantina automatically passes `reasoning: {"effort": "none"}` for OpenRouter Clerk requests when using reasoning-capable models. This prevents models from spending hundreds of invisible thinking tokens on straightforward JSON schema extractions.
 2. **Context Window Sizing (`max_tokens` vs. `context_size`):**
-   * Cloud models via OpenRouter handle huge context windows (often 128k–1M tokens). However, to keep billing efficient, CyberCantina's dynamic LOD system (Zone 2 episodic summaries + Zone 4 RAG retrieval) automatically bounds working prompts.
-   * You do **not** need to manually configure Ollama `num_ctx` when using OpenRouter; context bounds are managed by CyberCantina's turn settings.
+   * Cloud models via OpenRouter handle huge context windows (often 128k–1M tokens). You do **not** need to manually configure Ollama `num_ctx` when using OpenRouter; context bounds are managed by CyberCantina's turn settings.
 3. **Prompt Presets for Cloud Models:**
    * In **Admin Settings → Prompts**, choose presets tailored for smart models:
-     * For Claude: The default **CyberCantina Balanced** or **Rich Prose & Subtext** presets produce exceptional prose without hand-holding.
+     * For Claude: The default **CyberCantina Balanced** or **Novelistic & Descriptive** presets produce exceptional prose without hand-holding.
      * Keep system context concise: Claude and GPT-4o don't need repetitive reminders about format; CyberCantina's 4-Zone prompt layout handles tone enforcement deterministically.
 4. **Vector Embeddings with Cloud Models:**
    * In **Admin Settings → Models → Semantic Vectors & Memory**, you can leave the embedding mode on **`local_hash`** (instant, 0 external dependencies, completely free).
@@ -146,14 +181,14 @@ To configure OpenRouter for these roles:
 
 ---
 
-## Troubleshooting
+## 6. Troubleshooting
 
 | Problem | Cause | Solution |
 | :--- | :--- | :--- |
 | **Probe fails with `HTTP 401 Unauthorized`** | Expired, invalid, or truncated OpenRouter API key. | Re-generate an API key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and ensure the entire string is pasted with no leading/trailing whitespace. |
 | **Error: `Insufficient credits` (HTTP 402)** | Your OpenRouter account balance is empty. | Check [openrouter.ai/credits](https://openrouter.ai/credits) and top up your account balance. |
-| **Desired model not appearing in the dropdown** | Model catalog cache hasn't refreshed or model is newly released. | Type or paste the full OpenRouter model string (e.g. `anthropic/claude-3.7-sonnet`) directly into the model field; CyberCantina will accept and persist any valid OpenRouter model identifier. |
-| **Slow responses on turn generation** | High network latency or busy upstream provider queue. | Switch the Clerk to a fast model (`google/gemini-2.0-flash-001` or local Ollama), or enable sequential character agent dispatch in **Admin Settings → Models**. |
+| **Desired model not appearing in the dropdown** | Model catalog cache hasn't refreshed or model is newly released. | Type or paste the full OpenRouter model string (e.g. `anthropic/claude-3.7-sonnet` or `google/gemini-2.5-flash`) directly into the model field; CyberCantina will accept and persist any valid OpenRouter model identifier. |
+| **Slow responses on turn generation** | High network latency or busy upstream provider queue. | Switch the Clerk to a fast model (`google/gemini-2.5-flash` or local Ollama), or enable sequential character agent dispatch in **Admin Settings → Models**. |
 
 ---
 
