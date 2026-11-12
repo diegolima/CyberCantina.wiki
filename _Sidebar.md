@@ -3,6 +3,7 @@
 **Getting Started & Hosting**
 * [Installation & Setup](Installation-and-Setup)
 * [Providers, Models & Embeddings](Providers-Models-and-Embeddings)
+* [Connecting Cloud Models (Claude, OpenAI, Gemini)](Connecting-Cloud-Models-via-OpenRouter)
 * [Context Sizing & Performance](Context-Sizing-and-Performance)
 * [Authentication, Multi-User & Security](Authentication-Multi-User-and-Security)
 

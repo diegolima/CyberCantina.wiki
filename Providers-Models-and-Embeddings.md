@@ -15,7 +15,7 @@ Navigate to **Admin Settings → Providers** (admins manage system-wide provider
 | **`ollama`** | Host-reachable **Ollama** OR any **OpenAI-compatible server** (`llama.cpp` server, `vLLM`, `LM Studio`, `Aphrodite`, etc.) | Backend server connects directly. Probes native `/api/tags` first; if that returns `404`, automatically probes `/v1/models` and marks the endpoint as `openai_compat`. |
 | **`browser_ollama`** | **Local Ollama on the user's own PC** (`http://localhost:11434` / `127.0.0.1`) via Browser Relay | The user's browser connects to their local Ollama and streams tokens back to the backend over `/api/local-relay/ws`. Requires `OLLAMA_ORIGINS` and allowing the browser's Local Network Access prompt. |
 | **`webgpu`** | **In-Browser WebGPU** (`@mlc-ai/web-llm` in a Web Worker) | Zero-install local inference directly on the visitor's GPU. Runs curated 1.7B–8B `q4f16_1-MLC` models (~1.8–5.7 GB browser cache download) with automatic `4k`/`8k` context clamping. |
-| **`openrouter`** | **OpenRouter** (`https://openrouter.ai/api/v1`) | Requires an OpenRouter API key. Syncs model catalog metadata and supports disabling reasoning overhead (`reasoning: {"effort": "none"}`) on Clerk/prose calls where needed. |
+| **`openrouter`** | **OpenRouter** (`https://openrouter.ai/api/v1`) | Requires an OpenRouter API key. Grants instant access to **Anthropic Claude**, **OpenAI**, and **Google Gemini** models. Syncs model catalog metadata and supports disabling reasoning overhead (`reasoning: {"effort": "none"}`) on Clerk/prose calls. See [Connecting Cloud Models via OpenRouter](Connecting-Cloud-Models-via-OpenRouter) for the dedicated setup and model pairing guide. |
 | **`aihorde`** | **AI Horde** OpenAI gateway (`https://oai.stablehorde.net/v1`) | Optional API key (defaults to anonymous key `0000000000`, serialized via an internal request semaphore). Probes active workers/queue depth and automatically falls back if a selected worker goes offline. |
 
 ### Probing, First-Boot Defaults & Auto-Provisioning
@@ -80,7 +80,7 @@ Otherwise Ollama defaults to loading one model at a time on some setups and thra
 
 Even if you connect a cloud provider (such as OpenRouter) for creative **Actor** prose, you can still point the **Clerk** role to a local Ollama instance running a compact `3B–8B` model (for example `qwen2.5:3b`, `qwen2.5:7b`, or `llama3.2:3b`).
 
-Because the Clerk handles all background structured work—intent analysis, character cognition, world clock/state tracking, inventory arbitration, and story summaries—offloading it to a modest local GPU can substantially reduce cloud API token usage while reserving cloud inference for final narrative prose. *(When Actor runs in the cloud and only Clerk runs in Ollama, you only need `1` model loaded locally.)*
+Because the Clerk handles all background structured work—intent analysis, character cognition, world clock/state tracking, inventory arbitration, and story summaries—offloading it to a modest local GPU can substantially reduce cloud API token usage while reserving cloud inference for final narrative prose. *(When Actor runs in the cloud and only Clerk runs in Ollama, you only need `1` model loaded locally. See [Connecting Cloud Models via OpenRouter](Connecting-Cloud-Models-via-OpenRouter) for recommended pairings and setup steps.)*
 
 ---
 
