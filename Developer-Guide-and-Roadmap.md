@@ -24,7 +24,7 @@ cybercantina/
 │   │   ├── db/                 # schema.sql, repository.py, vector_store.py, provider_store.py, seed.py
 │   │   ├── engine/             # phases 1-5, affective_engine.py, choices.py, mentions.py, world_clock.py, llm_client.py
 │   │   ├── prompts/            # defaults.py, renderer.py
-│   │   ├── providers/          # probe.py, resolver.py, seeder.py, settings_service.py, openrouter_catalog.py
+│   │   ├── providers/          # probe.py, resolver.py, seeder.py, settings_service.py, openrouter_catalog.py, local_relay.py, webgpu_catalog.py
 │   │   ├── routers/            # Modular FastAPI endpoints
 │   │   ├── schemas/            # Pydantic v2 models & validators
 │   │   ├── security/           # secret_box.py, url_policy.py
@@ -40,6 +40,8 @@ cybercantina/
         ├── types.ts            # Frontend TypeScript contracts
         ├── components/         # HomeScreen, ChatStage, LiveInspector, SpatialTopologyView, Modals
         ├── hooks/              # useMagicWand.ts
+        ├── local/              # ollamaDriver, webgpuDriver, webgpu.worker, webgpuCatalog
+        ├── providers/          # LocalRelayContext (WebSocket browser inference relay)
         └── utils/              # choiceCommand, entityImages, mentions, noteSearch, unit tests
 ```
 

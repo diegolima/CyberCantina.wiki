@@ -1,6 +1,6 @@
 # First Campaign & Interface Tour
 
-On a fresh database, CyberCantina automatically sets up a built-in showcase campaign (**Midnight at the Neon Rust**) so you can test the full simulation pipeline immediately after connecting a model (or enabling Offline Heuristic Fallback).
+On a fresh database, CyberCantina automatically sets up a built-in showcase campaign (**Midnight at the Neon Rust**) so you can test the full simulation pipeline immediately. If no local Ollama server is detected at startup, CyberCantina pre-configures **In-Browser WebGPU** out of the box (no separate install required in WebGPU-capable browsers).
 
 ---
 
@@ -8,6 +8,7 @@ On a fresh database, CyberCantina automatically sets up a built-in showcase camp
 
 After completing initial setup, you land on the **Home Deck** (`HomeScreen`):
 
+* **WebGPU Onboarding Notice (when active):** If Browser WebGPU is pre-configured as your Actor provider, a dismissible notice appears at the top of the Home Deck explaining the ~2.5 GB first-turn browser cache download (with a **Preload Browser Model** button) and recommending **Local Ollama** or **OpenRouter** for larger models and longer context—or alerting you immediately if your current browser/GPU lacks WebGPU support.
 * **Worlds** — Browse, inspect, edit, or create interconnected worlds and maps.
 * **Characters** — Browse, edit, version, or create AI character agents (and upload emotional portraits or galleries).
 * **Personas** — Manage your player identities, personal equipment, and secret lore entries.

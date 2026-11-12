@@ -1,10 +1,12 @@
 # Context Sizing & Performance
 
-CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native **Ollama** `/api/chat` requests for both the **Main (Actor)** and **Auxiliary Clerk** roles.
+CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native **Ollama** (`ollama` and `browser_ollama`) `/api/chat` requests and applies a per-model `context_window_size` ceiling on **In-Browser WebGPU** (`webgpu`) for both the **Main (Actor)** and **Auxiliary Clerk** roles.
 
-> **Provider Scope:** `num_ctx` applies only to native **Ollama** endpoints. Cloud APIs and OpenAI-compatible servers (**OpenRouter**, **AI Horde**, `vLLM`, `LM Studio`, `llama.cpp` server) manage context limits server-side, so the Context size slider is hidden for those providers.
+> **Provider Scope:** `context_size` applies to native **Ollama** (`ollama`, `browser_ollama`) and **WebGPU** (`webgpu`) endpoints. Cloud APIs and OpenAI-compatible servers (**OpenRouter**, **AI Horde**, `vLLM`, `LM Studio`, `llama.cpp` server) manage context limits server-side, so the Context size slider is hidden for those providers.
 >
-> **Automatic Overflow Protection (Actor Phase 4):** When running native Ollama, `assemble_four_zone_messages` enforces `context_size` (reserving `max_tokens` plus a framing margin). Zone 2 is capped at `zone2_budget_share_pct` (`45%` default) of the remaining history budget via LOD degradation (`summary` → 1-line `synopsis` → `dropped`), and at least `min_working_memory_turns` (`4` default) recent Zone 3 turns are protected before Zone 2 LOD chunks are demoted or dropped—so Ollama never silently truncates Zone 1 character identity from the front of the prompt.
+> **WebGPU Context Clamping:** Browser WebGPU tabs have tighter VRAM limits than native Ollama. Curated WebGPU models automatically clamp `context_size` to **`4k` (`4096`)** for 1.7B–3B models or **`8k` (`8192`)** for 4B–8B models, notifying the user in the UI while trimming prompts to match.
+>
+> **Automatic Overflow Protection (Actor Phase 4):** When running native Ollama, `browser_ollama`, or `webgpu`, `assemble_four_zone_messages` enforces the effective `context_size` (reserving `max_tokens` plus a framing margin). Zone 2 is capped at `zone2_budget_share_pct` (`45%` default) of the remaining history budget via LOD degradation (`summary` → 1-line `synopsis` → `dropped`), and at least `min_working_memory_turns` (`4` default) recent Zone 3 turns are protected before Zone 2 LOD chunks are demoted or dropped—so the runner never silently truncates Zone 1 character identity from the front of the prompt.
 
 ---
 

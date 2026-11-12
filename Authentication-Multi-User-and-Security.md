@@ -36,7 +36,7 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
 
 ### User Model & Provider Policies (**Admin Settings → Models → User policies**)
 * **Allow per-user model overrides (`allow_user_model_overrides`)**: Lets users pick their own Actor/Clerk models, sampling values, `agent_dispatch_mode`, memory limits, and disclosure preferences in **Profile → Preferences**.
-* **Allow users to add their own providers (`allow_user_providers` / BYOP)**: Enables users to register private OpenRouter/AI Horde/external endpoints in **Profile → Preferences → Providers**. Enabling BYOP automatically locks `allow_user_model_overrides` on, since personal providers require per-user model selection.
+* **Allow users to add their own providers (`allow_user_providers` / BYOP)**: Enables users to register private OpenRouter, AI Horde, external HTTPS endpoints, **Local Ollama (Browser)**, or **In-Browser WebGPU** providers in **Profile → Preferences → Providers**. Enabling BYOP automatically locks `allow_user_model_overrides` on, since personal providers require per-user model selection.
 
 ---
 
@@ -62,7 +62,8 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
 Every provider URL is normalized and DNS-resolved before probing or inference (`app/security/url_policy.py`):
 * Only `http://` and `https://` URLs are accepted; embedded URL credentials, query strings, and fragments are rejected.
 * Link-local (`169.254.x.x` cloud metadata), unspecified, multicast, and reserved IP ranges are **always blocked** for everyone.
-* Loopback (`127.0.0.1`, `::1`), RFC1918 private LAN IPs, and `.localhost` / `.local` / `.internal` / `.lan` / `.home.arpa` hostnames are **allowed for Admins** (for local Ollama/vLLM servers) and **blocked for regular BYOP users** (`network_restricted = 1`).
+* Loopback (`127.0.0.1`, `::1`), RFC1918 private LAN IPs, and `.localhost` / `.local` / `.internal` / `.lan` / `.home.arpa` hostnames are **allowed for Admins** (for local Ollama/vLLM servers) and **blocked for regular BYOP `ollama` users** (`network_restricted = 1`).
+* **`browser_ollama` & `webgpu` Isolation:** Browser-local providers never trigger outbound HTTP requests from the backend server—requests are dispatched over the authenticated `/api/local-relay/ws` WebSocket (protected by `Origin` allowlist checks and `cantina_session` / `relay.auth` authentication) to the **calling user's** own browser tab (`X-Cantina-Tab-Id`). `browser_ollama` is strictly limited to loopback addresses (`localhost`, `127.0.0.1`, `::1`), and non-admin users cannot persist client probe updates onto shared system providers (`403`).
 * Non-admin users receive redacted settings responses with filesystem paths (`db_path`, `media_dir`) and system endpoint URLs stripped.
 
 ---

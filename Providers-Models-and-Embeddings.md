@@ -12,15 +12,33 @@ Navigate to **Admin Settings → Providers** (admins manage system-wide provider
 
 | Provider Type | Intended Backends | Notes |
 | :--- | :--- | :--- |
-| **`ollama`** | Local/remote **Ollama** OR any **OpenAI-compatible server** (`llama.cpp` server, `vLLM`, `LM Studio`, `Aphrodite`, etc.) | Probes native `/api/tags` first. If that returns `404`, automatically probes `/v1/models` and marks the endpoint as `openai_compat`. |
+| **`ollama`** | Host-reachable **Ollama** OR any **OpenAI-compatible server** (`llama.cpp` server, `vLLM`, `LM Studio`, `Aphrodite`, etc.) | Backend server connects directly. Probes native `/api/tags` first; if that returns `404`, automatically probes `/v1/models` and marks the endpoint as `openai_compat`. |
+| **`browser_ollama`** | **Local Ollama on the user's own PC** (`http://localhost:11434` / `127.0.0.1`) via Browser Relay | The user's browser connects to their local Ollama and streams tokens back to the backend over `/api/local-relay/ws`. Requires `OLLAMA_ORIGINS` and allowing the browser's Local Network Access prompt. |
+| **`webgpu`** | **In-Browser WebGPU** (`@mlc-ai/web-llm` in a Web Worker) | Zero-install local inference directly on the visitor's GPU. Runs curated 1.7B–8B `q4f16_1-MLC` models (~1.8–5.7 GB browser cache download) with automatic `4k`/`8k` context clamping. |
 | **`openrouter`** | **OpenRouter** (`https://openrouter.ai/api/v1`) | Requires an OpenRouter API key. Syncs model catalog metadata and supports disabling reasoning overhead (`reasoning: {"effort": "none"}`) on Clerk/prose calls where needed. |
 | **`aihorde`** | **AI Horde** OpenAI gateway (`https://oai.stablehorde.net/v1`) | Optional API key (defaults to anonymous key `0000000000`, serialized via an internal request semaphore). Probes active workers/queue depth and automatically falls back if a selected worker goes offline. |
 
-### Probing & Startup Auto-Configuration
+### Probing, First-Boot Defaults & Auto-Provisioning
 
 * Click **Test / Probe** on any draft or saved provider to verify connectivity, protocol (`ollama_native` vs. `openai_compat`), and available chat/embedding models.
-* A background task re-probes system providers every **5 minutes**.
-* On backend startup, `auto_configure_ollama_models()` checks configured Ollama endpoints and switches missing default Actor/Clerk model names to an installed chat model if available (without touching per-user overrides).
+* A background task re-probes server-reachable system providers every **5 minutes** (skipping `browser_ollama` and `webgpu`, which are probed directly in each user's browser).
+* On **first boot** of a fresh database (when no `ACTOR_BASE_URL` / `CLERK_BASE_URL` env override is set), CyberCantina checks `http://localhost:11434/api/tags`. If no server Ollama is running, it automatically pre-configures **Browser WebGPU** (`Qwen2.5-3B-Instruct-q4f16_1-MLC`, `4k` context, `clerk_mirrors_actor = true`, `allow_user_providers = true`) so CyberCantina works out of the box.
+* Whenever BYOP is enabled and **no enabled global/system providers** exist, newly registered accounts automatically receive a personal **Browser WebGPU** provider and mirrored model profile.
+* On backend startup, `auto_configure_ollama_models()` checks configured `ollama` endpoints and switches missing default Actor/Clerk model names to an installed chat model if available (without touching per-user overrides).
+
+### Browser-Hosted Inference (`browser_ollama` & `webgpu`)
+
+Both browser providers keep CyberCantina's full 5-phase turn pipeline, KV-cache prompt assembly, Pydantic JSON-schema validation/retries, and SQLite state commits on the backend while delegating only model execution to the user's active browser tab over `/api/local-relay/ws` (tagged per tab via `X-Cantina-Tab-Id`):
+
+* **Using `browser_ollama` (Local GPU via Browser):**
+  * Restricted to loopback URLs (`localhost`, `127.0.0.1`, `[::1]`) because public `https://` pages block plain-HTTP LAN IPs as mixed content.
+  * Users must start Ollama with CORS allowed for the CyberCantina origin (e.g., `OLLAMA_ORIGINS="https://your-host.example"`) and click **Allow** on Chrome/Firefox's Local Network Access prompt.
+  * Supports full 8B–32B+ local models and `12k+` context windows, and can be paired per role with cloud providers (e.g., local Ollama Actor + OpenRouter Clerk).
+* **Using `webgpu` (Zero-Install In-Browser GPU):**
+  * Lazy-loads `@mlc-ai/web-llm` inside a Web Worker (`webgpu.worker.ts`) only when a `webgpu` provider is active, keeping the main bundle lightweight.
+  * Supported out of the box in Chrome (Windows/macOS/Linux) and Firefox on Windows/macOS; Linux Firefox requires enabling `dom.webgpu.enabled` in `about:config`.
+  * Enforces single-model VRAM safety by serializing concurrent requests in a queue and clamping `context_size` per model (`4096` for 1.7B–3B models, `8192` for 4B–8B models) with a UI notification whenever a higher profile context is capped.
+  * Displays a sidebar status pill with a one-click **Unload** button to free browser VRAM, plus a `beforeunload` warning if closing the tab mid-generation.
 
 ---
 
@@ -40,10 +58,10 @@ CyberCantina divides turn work across two LLM roles:
 
 ### Role Configuration Options
 
-* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders (and automatically shares Actor's Ollama `num_ctx`—as does selecting the same Ollama model on the same host—to avoid runner reloads). Ideal when using a cloud API or a single shared GPU model.
-* **Context size (`num_ctx`, Ollama only)**: Configures the context window passed in Ollama `options` (defaults: **`12k`** Actor / **`8k`** Clerk). When Clerk mirrors or shares the same Ollama model as Actor, Clerk inherits Actor's `num_ctx`. Native Ollama Actor calls also enforce this ceiling by trimming oldest Zone 3 turns before Zone 1 can clip. See [Context Sizing & Performance](Context-Sizing-and-Performance) for detailed VRAM and preset recommendations.
-* **Run Clerk on CPU (`run_on_cpu`, Ollama only)**: Injects `num_gpu=0` on Ollama calls so a lightweight Clerk model runs on system RAM/CPU instead of evicting your Actor model from GPU VRAM.
-* **Keep Alive (`keep_alive_minutes`)**: Controls Ollama's model retention (`-1` indefinite, `0` unload immediately, default `30` minutes).
+* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders (and automatically shares Actor's `num_ctx`—as does selecting the same Ollama model on the same host—to avoid runner reloads). Ideal when using a cloud API, a single shared GPU model, or **Browser WebGPU** (so only one model loads into browser VRAM).
+* **Context size (`num_ctx`, Ollama / Local Ollama / WebGPU)**: Configures the context window passed in Ollama `options` (defaults: **`12k`** Actor / **`8k`** Clerk) or WebGPU `context_window_size` (automatically clamped to `4k` or `8k` per model). When Clerk mirrors or shares the same Ollama model as Actor, Clerk inherits Actor's `num_ctx`. Native Ollama, `browser_ollama`, and `webgpu` Actor calls enforce this ceiling by trimming oldest Zone 3 turns before Zone 1 can clip. See [Context Sizing & Performance](Context-Sizing-and-Performance) for detailed VRAM and preset recommendations.
+* **Run Clerk on CPU (`run_on_cpu`, Ollama / Local Ollama)**: Injects `num_gpu=0` on Ollama calls so a lightweight Clerk model runs on system RAM/CPU instead of evicting your Actor model from GPU VRAM.
+* **Keep Alive (`keep_alive_minutes`, Ollama / Local Ollama)**: Controls Ollama's model retention (`-1` indefinite, `0` unload immediately, default `30` minutes).
 * **Character Agent Dispatch Mode (`agent_dispatch_mode`)**:
   * **`sequential`** (default): Runs multi-character cognition and post-turn state agents one by one. Best for single-GPU local servers (like Ollama) to avoid queue timeouts.
   * **`parallel`**: Dispatches character agents concurrently via `asyncio.gather`. Best for cloud APIs or multi-slot vLLM/llama.cpp servers.

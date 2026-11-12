@@ -58,8 +58,8 @@ Before calling the narrative Actor:
 ## Phase 4: Narrative Prose Generation & Streaming (`phase4_prose.py`)
 
 * Builds the complete 4-Zone messages array (`assemble_four_zone_messages`) incorporating Zone 2 sealed-episode LOD tiers (`summary` vs. 1-line `synopsis` with `lod_importance_bonus`), Zone 4 mixed `full`/`short` recall packing (`recall_budget_prose_tokens`, `450` default), established Phase 3 cognitions, ensemble cast sheets (sorted by character ID for prefix stability), and any resolved dice/choice directives.
-* For native **Ollama** Actor endpoints, applies `resolve_actor_context_ceiling` to enforce Zone 2's `zone2_budget_share_pct` (`45%`) share cap and protect `min_working_memory_turns` (`4`) in Zone 3 before cascading/dropping Zone 2 LOD chunks, protecting Zone 1 from silent front-truncation.
-* Streams tokens from the **Actor** model (`options.num_ctx` injected on native Ollama) while applying a leading-tag guard to strip accidental `<cognition>` or `<think>` tags before emitting prose deltas.
+* For native **Ollama** (`ollama`, `browser_ollama`) and **WebGPU** (`webgpu`) Actor endpoints, applies `resolve_actor_context_ceiling` to enforce Zone 2's `zone2_budget_share_pct` (`45%`) share cap and protect `min_working_memory_turns` (`4`) in Zone 3 before cascading/dropping Zone 2 LOD chunks, protecting Zone 1 from silent front-truncation.
+* Streams tokens from the **Actor** model (`options.num_ctx` injected on native Ollama; clamped `4k`/`8k` context on WebGPU; relayed via `/api/local-relay/ws` for browser providers) while applying a leading-tag guard to strip accidental `<cognition>` or `<think>` tags before emitting prose deltas.
 * Persists the initial `TurnNodeRecord` with provisional CARE preview states and yields `turn_saved`.
 
 *Emitted SSE events:* `cognition_complete` (and `cognition_delta` in legacy single-pass mode), `prose_delta`, `actor_finished`, `turn_saved`.

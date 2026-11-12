@@ -42,6 +42,15 @@ See [Crucial Tip for Local Ollama Setups](Providers-Models-and-Embeddings#crucia
 
 > If you expose Ollama beyond localhost, place it behind a firewall or reverse proxy rather than exposing port `11434` to untrusted networks.
 
+### Public Hosting with Browser Inference (Zero Server GPU)
+
+You can host CyberCantina on a minimal-cost CPU-only VPS and let visitors use their own GPUs via **In-Browser WebGPU** or **Local Ollama (Browser)**:
+
+* **Serve over `https://`:** Both WebGPU (`navigator.gpu`) and Chrome/Firefox Local Network Access permission prompts for `http://localhost:11434` require a secure HTTPS origin.
+* **WebSocket upgrade support:** Ensure your reverse proxy (Nginx, Caddy, Cloudflare) forwards `Upgrade`/`Connection` headers on `/api/local-relay/ws` and sets `CYBERCANTINA_ALLOWED_ORIGINS` to your public HTTPS origin.
+* **Single backend worker:** The browser relay hub (`LocalRelayHub`) holds WebSocket sessions in-memory alongside SQLite, so run `uvicorn` with a single worker (`--workers 1`).
+* **Keep `local_hash` embeddings:** Leave embeddings on the default `local_hash` mode so the host needs zero neural embedding RAM or GPU.
+
 ---
 
 ## Option 2: Build from Source
@@ -113,7 +122,9 @@ cp .env.example .env
 | `CYBERCANTINA_SETTINGS_PATH` | `backend/cantina_settings.json` (`/data/cantina_settings.json` in Docker) | Global runtime settings JSON path. |
 | `CYBERCANTINA_MEDIA_DIR` | `backend/data/media` (`/data/media` in Docker) | Directory storing uploaded character portraits and gallery images. |
 | `CYBERCANTINA_SECRET_KEY` | Auto-generated `.cantina_secret.key` beside DB | Optional base64 Fernet key encrypting stored provider bearer tokens at rest. |
-| `CYBERCANTINA_ALLOWED_ORIGINS` | Localhost ports `5173`, `3000`, `8000` | Comma-separated list of allowed CORS origins when hosting behind a custom domain. |
+| `CYBERCANTINA_ALLOWED_ORIGINS` | Localhost ports `5173`, `3000`, `8000` | Comma-separated list of allowed CORS and WebSocket relay origins when hosting behind a custom domain. |
+| `CYBERCANTINA_ALLOW_USER_PROVIDERS` | `false` | Set to `true` to enable BYOP (personal providers and model overrides) from startup. |
+| `CYBERCANTINA_NO_DEFAULT_PROVIDER` | `false` | Set to `true` on zero-inference public hosts to skip seeding a global Ollama provider (paired with `CYBERCANTINA_ALLOW_USER_PROVIDERS=true`, new accounts auto-provision Browser WebGPU). |
 | `ACTOR_BASE_URL` | `http://localhost:11434/v1` (`http://host.docker.internal:11434/v1` in Docker) | Initial default URL for seeding the Actor provider before providers are configured in the UI. |
 | `ACTOR_API_KEY` | `ollama` | Initial default bearer key for legacy/seed Actor configuration. |
 | `ACTOR_MODEL` | `llama3.1:8b` | Initial default Actor model name before auto-discovery or UI selection. |
