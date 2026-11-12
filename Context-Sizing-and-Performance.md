@@ -4,7 +4,7 @@ CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native *
 
 > **Provider Scope:** `num_ctx` applies only to native **Ollama** endpoints. Cloud APIs and OpenAI-compatible servers (**OpenRouter**, **AI Horde**, `vLLM`, `LM Studio`, `llama.cpp` server) manage context limits server-side, so the Context size slider is hidden for those providers.
 >
-> **Automatic Overflow Protection (Actor Phase 4):** When running native Ollama, `assemble_four_zone_messages` enforces `context_size` (reserving `max_tokens` plus a framing margin) by trimming the **oldest Zone 3 working-memory turns** first—and oldest Zone 2 chunks only if Zone 1 + Zone 2 + Zone 4 still exceed the budget—so Ollama never silently truncates Zone 1 character identity from the front of the prompt.
+> **Automatic Overflow Protection (Actor Phase 4):** When running native Ollama, `assemble_four_zone_messages` enforces `context_size` (reserving `max_tokens` plus a framing margin). Zone 2 is capped at `zone2_budget_share_pct` (`45%` default) of the remaining history budget via LOD degradation (`summary` → 1-line `synopsis` → `dropped`), and at least `min_working_memory_turns` (`4` default) recent Zone 3 turns are protected before Zone 2 LOD chunks are demoted or dropped—so Ollama never silently truncates Zone 1 character identity from the front of the prompt.
 
 ---
 
@@ -62,18 +62,22 @@ CyberCantina defaults to **`12k` (`12,288` tokens)** for the **Primary Actor** a
 
 ---
 
-### D. 3-Tier Memory Settings (`N`, `K`, `rag_top_k`) & Campaign Length
+### D. 3-Tier Memory, LOD & Recall Budget Settings (`N`, `K`, LOD, Recall Caps) & Campaign Length
 
 * **Working Memory Turns (`N`, default `12`, max `64`) → scales Actor Zone 3:**
   * `N=12` (default): ~2.5k–6k tokens (12k Actor fits comfortably).
   * `N=24–32`: ~6k–15k tokens → raise Actor to **`16k`–`32k`**.
   * `N=48–64`: ~15k–45k+ tokens → raise Actor to **`32k`–`64k+`**.
+  * **Min Protected Turns (`min_working_memory_turns`, default `4`):** Guarantees at least the newest 4 turns stay verbatim in Zone 3 before Zone 2 episodic chunks take up excess history budget.
 * **Episodic Chunk Size (`K`, default `6`, max `16` in UI / `32` backend) → scales Clerk Summarization:**
-  * `summarize_turn_chunk` feeds `K` full turns into the **Clerk**.
+  * `summarize_turn_chunk_structured` feeds `K` full turns into the **Clerk**.
   * `K=6`: ~1.5k–4.6k tokens (fits **`8k`** Clerk).
   * `K=12–16`: ~4k–12k tokens → raise Clerk to **`16k`–`32k`** (or keep `K <= 8` on an 8k CPU Clerk).
-* **Zone 2 Episodic History (long campaigns):**
-  * All compressed episodic summaries along the active branch are kept in Zone 2 (~60–120 tokens per chunk). Over **200–500 turns**, Zone 2 alone grows by **~2,200–9,500 tokens**, eventually warranting bumping a long-running campaign's Actor from `12k` to `16k–32k`.
+* **Zone 2 Episodic History & LOD Cascade (long campaigns):**
+  * Instead of keeping every historical episode at full paragraph length, Zone 2 keeps the newest `lod_summary_chunks` (`6` default, plus `+2` `lod_importance_bonus` for pivotal `salience_score >= 8` episodes) at full summary detail (~60–120 tokens each) and compresses older episodes into 1-line synopses (~20–30 tokens each).
+  * Over **200–500 turns**, Zone 2 stays compact (~1,200–2,500 tokens typical) and is additionally bounded by `zone2_budget_share_pct` (`45%` default) when running near an Ollama `num_ctx` ceiling—allowing **`12k`–`16k`** Actor contexts to sustain long multi-hundred-turn campaigns cleanly.
+* **Two-Form Recall Token Budgets (`450` Actor Zone 4 / `220` Phase 3 Cognition):**
+  * Caps `<recalled_memories_and_lore>` in Zone 4 (`recall_budget_prose_tokens`, default `450`) and Phase 3 Cognition (`recall_budget_cognition_tokens`, default `220`) by packing Rank 0 in `full` form and subsequent hits as 1-line `short` synopses (upgrading to `full` if spare budget permits). This prevents verbose lore injections or large `rag_top_k` values from inflating every prompt unexpectedly.
 
 ---
 

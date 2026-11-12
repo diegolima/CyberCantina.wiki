@@ -90,15 +90,23 @@ Under the **Semantic Vectors & Memory** card in **Admin Settings → Models**:
 
 > **Reindexing:** Vector entries store an `embedding_fingerprint` identifying which embedding space generated them. Whenever you switch embedding modes or models, previously indexed memories are flagged as stale and skipped in vector comparisons until you click **Reindex** in **Admin Settings → Models** (which runs `POST /api/admin/embeddings/reindex`).
 
-### 3-Tier Memory Thresholds
+### 3-Tier Memory, LOD & Recall Budget Thresholds
+
+All 6 LOD and recall budget controls below can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory**, and tuned per user in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
 
 | Setting | Default | Range | Effect |
 | :--- | :---: | :---: | :--- |
-| **Working Memory Turns** | `12` | `4–64` | Number of verbatim recent turns kept in Zone 3 before oldest turns compress into Zone 2 summaries. |
-| **Episodic Chunk Size** | `6` | `2–32` | Slice size compressed into a Zone 2 Episodic Summary once working memory overflows. |
+| **Zone 3 Working Turns (`N`)** | `12` | `4–64` | Number of verbatim recent turns kept in Zone 3 before oldest turns compress into Zone 2 summaries. |
+| **Zone 2 Chunk Size (`K`)** | `6` | `2–16` *(backend `32`)* | Slice size compressed into a Zone 2 Episodic Summary once working memory overflows. |
 | **Max Scene Flags** | `10` | `1–50` | Maximum active tactical/environmental flags retained in world snapshots via sliding FIFO. |
 | **Ephemeral Memory Lifespan** | `40` | `4–200` | Turns before unpromoted Clerk-extracted ephemeral character memories compact into a single permanent memory shard. |
-| **RAG Top-K** (`memory_config.rag_top_k`) | `4` | `1–15` | Maximum recalled vector shards/lore entries injected into Zone 4 per character. |
+| **Zone 3 Min Protected Turns** | `4` | `1–32` | Minimum verbatim Zone 3 turns protected from overflow trimming before Zone 2 LOD summaries demote or drop. |
+| **Zone 2 LOD Summary Chunks** | `6` | `1–32` | Number of newest/salient Zone 2 episodic chunks rendered in full summary form before older episodes degrade to 1-line synopses. |
+| **Zone 2 Salience Bonus** | `2` | `0–10` | Effective-age bonus granted to pivotal high-salience episodes (`salience_score >= 8`) so they remain in full summary form longer. |
+| **Zone 2 History Budget Share (%)** | `45%` | `10–80%` | Maximum share of remaining history budget allocated to Zone 2 episodic LOD summaries under context pressure. |
+| **Zone 4 Prose Recall Budget (tok)** | `450` | `100–2000` | Token budget for mixed `full`/`short` recalled memories in Zone 4 Actor prompts (Rank 0 always `full`). |
+| **Phase 3 Cognition Recall Budget (tok)** | `220` | `60–1000` | Token budget for mixed `full`/`short` recalled memories in Phase 3 Character Cognition (with up to 2 personal `character_shard` slots reserved). |
+| **RAG Top-K** (`memory_config.rag_top_k`) | `4` | `1–15` | Base retrieval count (dynamically adjusted by RRF lexical/embedding consensus) for hybrid vector + BM25/IDF recall. |
 
 For guidance on matching `N`, `K`, prompt presets, and `max_tokens` to your Ollama `num_ctx`, see [Context Sizing & Performance](Context-Sizing-and-Performance).
 

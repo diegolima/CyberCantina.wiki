@@ -17,39 +17,50 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 │   + Public protagonist summary (sorted by char ID for ensembles)        │
 │   -> Strictly static across turns (maximal KV-cache reuse)             │
 ├─────────────────────────────────────────────────────────────────────────┤
-│ Zone 2: Semi-Static Episodic Summaries                                  │
-│   Compressed EpisodicChunkRecords from older turns                      │
-│   -> Appends monotonically only when working memory rolls over          │
+│ Zone 2: Semi-Static Episodic Summaries (Sealed-Episode LOD Cascade)     │
+│   Shared campaign EpisodicChunkRecords: newest/salient chunks in full   │
+│   summary tier, older chunks compacted to 1-line synopses               │
+│   -> Shared across characters & stable across turns for KV-cache reuse  │
 ├─────────────────────────────────────────────────────────────────────────┤
 │ Zone 3: Working Memory Window                                           │
-│   Last N verbatim turns (default 12), spatially & whisper-filtered      │
-│   (<cognition> blocks stripped to conserve context)                     │
+│   Last N verbatim turns (default 12; min_working_memory_turns = 4       │
+│   protected), spatially & whisper-filtered (<cognition> stripped)       │
 ├─────────────────────────────────────────────────────────────────────────┤
 │ Zone 4: Ephemeral Tail Frame                                            │
-│   World Clock, active room & 1-hop exits, scene flags, RAG recalls,     │
-│   CARE lexical affect & relational stances, d20 outcome, Phase 3        │
-│   cognition directives, and the current User Message                    │
+│   World Clock, active room & 1-hop exits, scene flags, budget-packed    │
+│   two-form RAG recalls (full + short) & elevated episode turns, CARE    │
+│   lexical affect & relational stances, d20 outcome, Phase 3 cognition   │
+│   directives, and the current User Message                              │
 │   -> Volatile per-turn payload kept strictly at the tail                │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-Because **Zone 1** and **Zone 2** remain byte-identical across consecutive turns until an episodic summary appends, local engines avoid recomputing early prompt layers.
+Because **Zone 1** and **Zone 2** remain byte-identical across consecutive turns until an episodic summary appends (and Zone 2 remains a shared campaign storyline recap across characters), local engines avoid recomputing early prompt layers.
 
-### Overflow Protection (`resolve_actor_context_ceiling`)
-For native **Ollama** endpoints (where `num_ctx` is enforced locally), `assemble_four_zone_messages` prevents Ollama from silently front-truncating **Zone 1** when a prompt + `max_tokens` exceeds the configured `context_size` (plus a framing safety margin). It trims the **oldest Zone 3 turns** first—keeping Zone 1 and Zone 2 prefixes intact—and falls back to dropping oldest Zone 2 chunks (which remain searchable via Zone 4 RAG) only if Zone 1 + Zone 2 + Zone 4 still exceed the budget. Server-managed endpoints (OpenRouter, AI Horde, `openai_compat`) bypass this local ceiling. See [Context Sizing & Performance](Context-Sizing-and-Performance).
+### Overflow Protection & Budget Allocation (`resolve_actor_context_ceiling`)
+For native **Ollama** endpoints (where `num_ctx` is enforced locally), `assemble_four_zone_messages` prevents Ollama from silently front-truncating **Zone 1** when a prompt + `max_tokens` exceeds the configured `context_size` (plus a framing safety margin):
+1. **Zone 2 Share Cap & LOD Cascade:** Zone 2 is capped at `zone2_budget_share_pct` (default **`45%`**) of the remaining history budget so historical summaries never starve recent conversation. When needed, `render_zone2_lod_episodic_summary` cascades oldest `"summary"` chunks down to 1-line `"synopsis"` entries, and only drops oldest synopses if still over cap.
+2. **Zone 3 Floor Protection:** Trims **oldest Zone 3 turns** only down to `min_working_memory_turns` (default **`4`** turns) before cascading/dropping remaining Zone 2 chunks. Zone 3 trims below that floor only as a last resort when Zone 2 is already empty.
+3. Server-managed endpoints (OpenRouter, AI Horde, `openai_compat`) bypass the local `num_ctx` ceiling while still benefiting from Zone 2's LOD tiering and Zone 4 recall budget packing. See [Context Sizing & Performance](Context-Sizing-and-Performance).
 
 ---
 
-## 2. 3-Tier Memory & Hybrid Vector Search (`vector_store.py`)
+## 2. 3-Tier Memory, LOD Cascade & Hybrid RRF/MMR Search (`vector_store.py`)
 
 CyberCantina combines three complementary memory layers:
 
-1. **Tier 1 — Working Memory (Zone 3):** Verbatim recent turns (default `12`, configurable `4–64`), filtered per character to turns where that character was physically in the room (`was_character_present_on_turn`) and stripped of private whispers addressed to other characters.
-2. **Tier 2 — Episodic Chunks (Zone 2):** When unsummarized turns exceed `working_memory_turns`, the oldest `episodic_chunk_size` turns (`default 6`) are summarized by the Clerk into an `EpisodicChunkRecord` anchored to the leaf turn ID and embedded for vector lookup.
-3. **Tier 3 — Long-Term Hybrid Vector Store (`vector_entries`):**
+1. **Tier 1 — Working Memory (Zone 3):** Verbatim recent turns (default `12`, configurable `4–64`, with `min_working_memory_turns` = `4` protected during overflow), filtered per character to turns where that character was physically in the room (`was_character_present_on_turn`) and stripped of private whispers addressed to other characters.
+2. **Tier 2 — Sealed-Episode LOD Cascade (Zone 2):**
+   * When unsummarized turns exceed `working_memory_turns`, the Clerk compresses the oldest `episodic_chunk_size` turns (`default 6`) via `summarize_turn_chunk_structured` into an `EpisodicChunkRecord` carrying `title`, 1-line `synopsis_text`, full `summary_text`, `keywords`, `witness_character_ids`, and a deterministic `salience_score` (`1–10`, boosted by critical d20 rolls, shattered composure / transformative character memories, room transitions, and secret disclosures).
+   * `render_zone2_lod_episodic_summary` renders the newest `lod_summary_chunks` (default `6`) in full `[Episode Turns X–Y]: ...` form while compressing older episodes into `[Episode Turns X–Y (Synopsis)]: ...` 1-liners. Pivotal high-salience episodes (`salience_score >= 8`) receive `lod_importance_bonus` (default `+2` effective-age positions) so major turning points stay in full summary form longer.
+3. **Tier 3 — Long-Term Hybrid RRF/MMR Vector Store (`vector_entries`):**
    * Stores embeddings as `float32` blobs alongside `embedding_fingerprint` in SQLite.
    * Supports `local_hash` (deterministic word unigram/bigram + 4-gram Blake2b feature hashing), `openai_compat` (Ollama `/api/embed` or `/v1/embeddings`), and optional `fastembed` ONNX embeddings.
-   * Hybrid ranking combines NumPy cosine similarity (`np.dot(query_vec, vec)`), entity-mention boosts (`+0.35` per matched entity tag), and lexical query overlap boosts (`up to +0.25`).
+   * **Hybrid RRF + BM25/IDF + MMR Ranking:** Runs two complementary rankers and fuses them via **Reciprocal Rank Fusion (`fuse_rrf`, $k=60$)** with consensus-driven `compute_dynamic_max`:
+     * **Lexical BM25/IDF Ranker:** Scores keyword/title/content matches using corpus IDF (`compute_corpus_idf`) and recency-graded context activations (`extract_context_activations`: `1.5` mentioned entities, `1.0` explicit search queries, `0.65` last 2 turns, `0.25` older working window turns).
+     * **Semantic Embedding + MMR Ranker:** Computes NumPy cosine similarity and applies greedy **Maximal Marginal Relevance (`mmr_select`, $\lambda = 0.7$)** so redundant near-duplicate hits do not crowd out distinct lore or past events.
+   * **Dynamic Turn Elevation (`elevate_compacted_episode_turns`):** When an `episodic_chunk` from already-compacted history is recalled, Phase 2 searches the chunk's underlying turns—strictly gated by `was_character_present_on_turn` so absent characters never access unseen turns—and attaches the top matching verbatim exchange without altering Zone 2's cache prefix.
+   * **Two-Form Token Budget Packing & Phase 3 Shard Quota:** `pack_recalled_items_to_budget` guarantees Rank 0 in `full` form, reserves 1-line `short_content` slots for subsequent recalled memories so broader context survives within `recall_budget_prose_tokens` (default `450` in Zone 4) and `recall_budget_cognition_tokens` (default `220` in Phase 3), and upgrades items back to `full` in priority order when spare tokens remain. In Phase 3, `select_cognition_recalled_items` reserves up to **2 personal `character_shard` slots** so high-scoring world lore cannot starve a character's core personal memories.
    * **Ephemeral Memory Compaction:** Clerk-extracted character memories (`clerk_ephemeral`) older than `ephemeral_memory_lifespan_turns` (default `40`) are summarized into a permanent `compacted` memory shard while marking old shards superseded on that branch (`superseded_at_turn_id`).
 
 ---

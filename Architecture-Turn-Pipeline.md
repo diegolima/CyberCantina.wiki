@@ -33,7 +33,7 @@ Before calling the narrative Actor:
 
 * Resolves the active branch chain from `parent_turn_id` (`get_branch_turn_chain`) and computes `valid_turn_ids`.
 * Filters campaign participants to characters physically stationed at `active_location.id`.
-* Runs branch-isolated, room-scoped vector + lexical retrieval (`VectorStore.search_memories_for_characters`) producing shared scene lore/episodes plus private per-character memory shards.
+* Runs branch-isolated, room-scoped hybrid RRF + BM25/IDF + MMR retrieval (`VectorStore.search_memories_for_characters`) producing shared scene lore/episodes plus private per-character memory shards, followed by epistemically gated **Dynamic Turn Elevation** (`elevate_compacted_episode_turns`) to surface verbatim quotes from compacted episodes only for characters present on those turns.
 * Projects each character's CARE state forward to the current turn's `campaign_elapsed_minutes` and renders deterministic categorical/lexical summaries (never raw floats) into Zone 4.
 
 ---
@@ -42,6 +42,7 @@ Before calling the narrative Actor:
 
 * Orders present characters (`cognition_dispatch_order`), putting the active speaker and choice-targeted characters cleanly in order.
 * Runs `run_character_cognition_agent` sequentially (default for single-GPU local servers) or concurrently via `asyncio.gather` (`agent_dispatch_mode="parallel"`, bounded by `asyncio.Semaphore(4)`).
+* Reserves up to 2 personal `character_shard` slots and packs recalled memories in mixed `full`/`short` form within `recall_budget_cognition_tokens` (`220` default) via `select_cognition_recalled_items`.
 * Calls the Clerk model with explicit JSON Schema constraints (`build_directed_cognition_schema` / `build_undirected_cognition_schema`) to emit a structured `CognitionBlock`:
   * `recall` (capped bullets)
   * `feeling` + categorical CARE attributes (`tone`, `intensity`, `agency`, `threat`, `coping`)
@@ -56,8 +57,8 @@ Before calling the narrative Actor:
 
 ## Phase 4: Narrative Prose Generation & Streaming (`phase4_prose.py`)
 
-* Builds the complete 4-Zone messages array (`assemble_four_zone_messages`) incorporating established Phase 3 cognitions, ensemble cast sheets (sorted by character ID for prefix stability), and any resolved dice/choice directives.
-* For native **Ollama** Actor endpoints, applies `resolve_actor_context_ceiling` to trim oldest Zone 3 turns (and oldest Zone 2 chunks only if still needed) if estimated tokens + `max_tokens` exceed `context_size`, protecting Zone 1 from silent front-truncation.
+* Builds the complete 4-Zone messages array (`assemble_four_zone_messages`) incorporating Zone 2 sealed-episode LOD tiers (`summary` vs. 1-line `synopsis` with `lod_importance_bonus`), Zone 4 mixed `full`/`short` recall packing (`recall_budget_prose_tokens`, `450` default), established Phase 3 cognitions, ensemble cast sheets (sorted by character ID for prefix stability), and any resolved dice/choice directives.
+* For native **Ollama** Actor endpoints, applies `resolve_actor_context_ceiling` to enforce Zone 2's `zone2_budget_share_pct` (`45%`) share cap and protect `min_working_memory_turns` (`4`) in Zone 3 before cascading/dropping Zone 2 LOD chunks, protecting Zone 1 from silent front-truncation.
 * Streams tokens from the **Actor** model (`options.num_ctx` injected on native Ollama) while applying a leading-tag guard to strip accidental `<cognition>` or `<think>` tags before emitting prose deltas.
 * Persists the initial `TurnNodeRecord` with provisional CARE preview states and yields `turn_saved`.
 
@@ -75,7 +76,7 @@ Runs inside an `asyncio.shield`-protected worker so client disconnects never cor
 4. **CARE State Commit & Witness Coupling:** Computes deterministic CARE state updates and propagates public witness effects across co-present characters.
 5. **Prose-Verified Gossip & Persona State:** Verifies if any character revealed unlocked player secrets aloud in the generated prose and propagates provenanced knowledge to listeners (`verify_prose_gossip_exchanges`).
 6. **Episodic Compression & Memory Compaction:**
-   * When unsummarized turns exceed `working_memory_turns`, compresses the oldest `episodic_chunk_size` turns into a Zone 2 `EpisodicChunkRecord` (with private whispers scrubbed first).
+   * When unsummarized turns exceed `working_memory_turns`, `summarize_turn_chunk_structured` compresses the oldest `episodic_chunk_size` turns into a Zone 2 `EpisodicChunkRecord` with `title`, 1-line `synopsis_text`, `summary_text`, `keywords`, `witness_character_ids`, and deterministic `salience_score` (`1–10`) (with private whispers scrubbed first).
    * Compacts aged `clerk_ephemeral` memories (`>= ephemeral_memory_lifespan_turns`) into permanent `compacted` shards.
    * Sequentially indexes new event vectors and chunks into `VectorStore`.
 
