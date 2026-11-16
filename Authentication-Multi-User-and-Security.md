@@ -44,6 +44,13 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
   * **`Browser Only`**: Forbids server-side credential storage for all personal providers and runs client-direct execution only. Switching to **Browser Only** checks for any existing personal (`scope = 'user'`) server secrets, prompts with the exact affected provider/user counts, and permanently purges them from SQLite (followed by WAL truncation and `VACUUM`) upon confirmation.
   * *Exemptions:* Shared system providers (`scope = 'system'`) and local compute providers (`browser_ollama`, `webgpu`) are never affected by `provider_credential_store` or credential purges.
 
+### Communication Tab (**Admin Settings → Communication**)
+*Available only in Multi-User Mode (disabled/greyed out in Single-User Local Mode).*
+* **Active Announcements:** Create notices targeted to **Login & Registration** (served unauthenticated above the sign-in card), **User Home**, or **Both**. Each notice has a title, message body (preserving line breaks and `http://`/`https://` links), **Urgency** (`Info`, `Warning`, `Critical`), optional **From** / **Until** effective date-time windows (`Until` must be empty or in the future), and a **Dismissable** toggle (enabled by default; unchecking pins the banner).
+* **Urgency Grouping & Ordering:** Notices are grouped and displayed **Critical → Warning → Info**. Within each urgency tier, administrators can drag-and-drop cards (or use the up/down controls) to set display order without triggering re-notifications.
+* **Revisions & Re-Notification:** Each message carries a stable ID and a monotonic revision number. Editing a message increments its revision so users who dismissed an earlier version see the updated notice again, while collapsed messages remain collapsed.
+* **Archived Tab & Chloromancer Cleanup:** Deleting an active message moves it to **Archived** (soft delete), alongside expired notices (`Until` passed). Administrators can click **Edit & Restore** on any archived entry (expired messages automatically clear their past `Until` date on open) to restore it to **Active** with an incremented revision. **Chloromancer** (`purge_admin_messages`) permanently purges deleted or expired messages older than **7 days**.
+
 ---
 
 ## 4. Profile & Data Management (**Profile → Identity / Account / Preferences**)

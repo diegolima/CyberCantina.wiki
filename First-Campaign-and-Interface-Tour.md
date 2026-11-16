@@ -9,6 +9,7 @@ On a fresh database, CyberCantina automatically sets up a built-in showcase camp
 After completing initial setup, you land on the **Home Deck** (`HomeScreen`):
 
 * **WebGPU Onboarding Notice (when active):** If Browser WebGPU is pre-configured as your Actor provider, a dismissible notice appears at the top of the Home Deck explaining the ~2.5 GB first-turn browser cache download (with a **Preload Browser Model** button) and recommending **Local Ollama** or **OpenRouter** for larger models and longer context—or alerting you immediately if your current browser/GPU lacks WebGPU support.
+* **Admin Announcements (Multi-User Mode):** Server administrators can post **Critical**, **Warning**, or **Info** notices above the Sign-In card and/or at the top of the Home Deck (e.g., maintenance windows or server updates). Every banner can be collapsed to a single-line title bar via its header chevron (and expanded again by clicking it); dismissable notices can also be closed with **X** when expanded and stay hidden unless an administrator updates the message.
 * **Worlds** — Browse, inspect, edit, or create interconnected worlds and maps.
 * **Characters** — Browse, edit, version, or create AI character agents (and upload emotional portraits or galleries).
 * **Personas** — Manage your player identities, personal equipment, and secret lore entries.
