@@ -37,6 +37,12 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
 ### User Model & Provider Policies (**Admin Settings → Models → User policies**)
 * **Allow per-user model overrides (`allow_user_model_overrides`)**: Lets users pick their own Actor/Clerk models, sampling values, `agent_dispatch_mode`, memory limits, and disclosure preferences in **Profile → Preferences**.
 * **Allow users to add their own providers (`allow_user_providers` / BYOP)**: Enables users to register private OpenRouter, AI Horde, external HTTPS endpoints, **Local Ollama (Browser)**, or **In-Browser WebGPU** providers in **Profile → Preferences → Providers**. Enabling BYOP automatically locks `allow_user_model_overrides` on, since personal providers require per-user model selection.
+* **Provider Credential Store (`provider_credential_store`)**: Controls where personal (`scope = 'user'`) credentials (`ollama` bearer tokens, `openrouter` API keys, `aihorde` API keys) may be stored:
+  * **`Server Only`**: Forbids browser-stored credentials (checkbox disabled and off). Any previously configured browser-stored providers are paused (`Browser Storage Disabled`) without deleting keys from users' browsers, so reverting the policy restores them cleanly.
+  * **`Prefer Server`** *(default)*: New personal providers default to server storage, while users may opt into **Store in Browser only** per provider.
+  * **`Prefer Browser`**: New personal providers default to **Store in Browser only**, while users may still uncheck it to store credentials on the server.
+  * **`Browser Only`**: Forbids server-side credential storage for all personal providers and runs client-direct execution only. Switching to **Browser Only** checks for any existing personal (`scope = 'user'`) server secrets, prompts with the exact affected provider/user counts, and permanently purges them from SQLite (followed by WAL truncation and `VACUUM`) upon confirmation.
+  * *Exemptions:* Shared system providers (`scope = 'system'`) and local compute providers (`browser_ollama`, `webgpu`) are never affected by `provider_credential_store` or credential purges.
 
 ---
 
@@ -53,10 +59,9 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
 
 ## 5. Credential Encryption & SSRF Protections
 
-### Provider Token Encryption at Rest
-* All provider API keys and bearer tokens are encrypted with **Fernet** (`cryptography.fernet.Fernet`) before storage in SQLite (`providers.secret_enc`).
-* Keys are never serialized back in API responses (`has_bearer_token: bool` only).
-* By default, CyberCantina creates a `0600` file `.cantina_secret.key` beside `cybercantina.db` (or uses `CYBERCANTINA_SECRET_KEY` if supplied).
+### Provider Token Encryption at Rest vs. Browser-Only Storage
+* **Server-Stored Credentials (`credential_storage = 'server'`):** Provider API keys and bearer tokens are encrypted with **Fernet** (`cryptography.fernet.Fernet`) before storage in SQLite (`providers.secret_enc`), using a `0600` key file `.cantina_secret.key` beside `cybercantina.db` (or `CYBERCANTINA_SECRET_KEY`). Keys are never serialized back in API responses (`has_bearer_token: bool` only).
+* **Browser-Only Credentials (`credential_storage = 'browser'`):** Keys are kept exclusively in the user's browser (`localStorage`, keyed by `user_id` and `provider_id`) and never sent to CyberCantina HTTP endpoints or WebSocket frames—all probes and LLM completions execute directly from the browser. Trade-offs: keys do not sync across devices/browsers, and browser-stored secrets are readable by JavaScript in the same browser profile (so avoid untrusted browser extensions and shared browser profiles).
 
 ### Outbound URL Policy (SSRF Defense)
 Every provider URL is normalized and DNS-resolved before probing or inference (`app/security/url_policy.py`):

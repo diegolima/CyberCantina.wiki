@@ -48,10 +48,11 @@ If you want to run frontier commercial models in CyberCantina, OpenRouter is sub
    * **Provider Type:** Select **OpenRouter (Cloud API)**.
    * **Name:** Leave as `OpenRouter` (or give it a custom label like `OpenRouter Cloud`).
    * **Server URL:** Pre-fills automatically to `https://openrouter.ai/api/v1`.
-   * **Bearer Token / API Key:** Paste your `sk-or-v1-...` key.
-5. Click **Test / Probe**:
-   * CyberCantina verifies your key with OpenRouter, discovers available models, and returns a green checkmark indicating successful connection.
-6. Click **Save Provider**.
+   * **OpenRouter API Key:** Paste your `sk-or-v1-...` key.
+   * **Store in Browser only** *(personal providers)*: When available, keeps your API key strictly in this browser's `localStorage` and sends OpenRouter requests directly from your browser instead of storing or proxying the key on the CyberCantina server. (This checkbox may be pre-checked, optional, or locked depending on the administrator's **Provider Credential Store** policy.)
+5. Click **Test connection**:
+   * CyberCantina verifies your key with OpenRouter, discovers available models, and returns a green checkmark indicating successful connection (running directly in your browser when **Store in Browser only** is checked).
+6. Click **Add provider** (or **Save**).
 
 ---
 
@@ -189,6 +190,9 @@ You can tune these settings globally in **Admin Settings → Models → Semantic
 | **Error: `Insufficient credits` (HTTP 402)** | Your OpenRouter account balance is empty. | Check [openrouter.ai/credits](https://openrouter.ai/credits) and top up your account balance. |
 | **Desired model not appearing in the dropdown** | Model catalog cache hasn't refreshed or model is newly released. | Type or paste the full OpenRouter model string (e.g. `anthropic/claude-3.7-sonnet` or `google/gemini-2.5-flash`) directly into the model field; CyberCantina will accept and persist any valid OpenRouter model identifier. |
 | **Slow responses on turn generation** | High network latency or busy upstream provider queue. | Switch the Clerk to a fast model (`google/gemini-2.5-flash` or local Ollama), or enable sequential character agent dispatch in **Admin Settings → Models**. |
+| **`Key missing in this browser` / `browser_credential_missing`** | The provider uses browser-only credential storage, and no key is saved on this device/browser (e.g., new device, cleared site data, or admin switched to **Browser Only** and purged server keys). | Expand the provider in **Profile → Preferences → Providers**, re-enter your `sk-or-v1-...` key, and click **Save**. |
+| **`Browser Storage Disabled`** | The administrator set **Provider Credential Store** to **Server Only**. | Your browser-saved key is preserved locally in case browser storage is re-enabled later. To use the provider immediately, expand it, enter your API key to store it on the server, and click **Save**. |
+| **Relay offline / disconnected mid-turn** | For browser-stored credentials, inference runs directly from your active browser tab; closing or sleeping the tab disconnects `/api/local-relay/ws`. | Keep the CyberCantina tab open until both Actor streaming and Phase 5 Clerk updates finish. |
 
 ---
 

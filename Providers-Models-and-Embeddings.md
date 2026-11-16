@@ -26,6 +26,16 @@ Navigate to **Admin Settings → Providers** (admins manage system-wide provider
 * Whenever BYOP is enabled and **no enabled global/system providers** exist, newly registered accounts automatically receive a personal **Browser WebGPU** provider and mirrored model profile.
 * On backend startup, `auto_configure_ollama_models()` checks configured `ollama` endpoints and switches missing default Actor/Clerk model names to an installed chat model if available (without touching per-user overrides).
 
+### Browser-Stored Credentials ("Store in Browser only")
+
+For personal (`user`-scoped) **`openrouter`**, **`aihorde`**, and **`ollama`** providers, CyberCantina supports storing your API key or bearer token **exclusively in your browser** (`localStorage`, scoped per user and provider) instead of the server database (subject to the instance's **Provider Credential Store** policy in [Authentication, Multi-User & Security](Authentication-Multi-User-and-Security)):
+
+* **Zero-Server-Knowledge Execution:** When **Store in Browser only** is checked, neither draft connection tests (**Test connection**) nor saved probes nor turn completions send your key to the CyberCantina server. Your browser makes the `fetch()` request directly to OpenRouter, AI Horde, or your Ollama endpoint and streams token deltas back over `/api/local-relay/ws`.
+* **Device & Browser Locality:** Keys stored in the browser do not sync across devices, browsers, or private/incognito sessions. Opening your account on another browser shows **`Key missing in this browser`** until you re-enter the key on that device.
+* **Keep the Tab Open During Turns:** Like `browser_ollama` and `webgpu`, browser-credentialed providers require an open, connected browser tab while a turn (including Phase 5 Clerk state updates) is running.
+* **Remote `ollama` CORS & Mixed Content:** When CyberCantina is loaded over `https://`, browsers block direct `http://` requests to non-loopback Ollama hosts as Mixed Content. Use an `https://` reverse proxy with `OLLAMA_ORIGINS` CORS enabled for your CyberCantina origin (or use `browser_ollama` for `http://localhost:11434`).
+* **AI Horde Keys:** Browser-stored `aihorde` providers require your personal AI Horde key and fail loudly (`browser_credential_missing`) rather than silently falling back to the anonymous `0000000000` queue.
+
 ### Browser-Hosted Inference (`browser_ollama` & `webgpu`)
 
 Both browser providers keep CyberCantina's full 5-phase turn pipeline, KV-cache prompt assembly, Pydantic JSON-schema validation/retries, and SQLite state commits on the backend while delegating only model execution to the user's active browser tab over `/api/local-relay/ws` (tagged per tab via `X-Cantina-Tab-Id`):
