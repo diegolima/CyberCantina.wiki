@@ -10,7 +10,7 @@ After completing initial setup, you land on the **Home Deck** (`HomeScreen`):
 
 * **WebGPU Onboarding Notice (when active):** If Browser WebGPU is pre-configured as your Actor provider, a dismissible notice appears at the top of the Home Deck explaining the ~2.5 GB first-turn browser cache download (with a **Preload Browser Model** button) and recommending **Local Ollama** or **OpenRouter** for larger models and longer context—or alerting you immediately if your current browser/GPU lacks WebGPU support.
 * **Admin Announcements (Multi-User Mode):** Server administrators can post **Critical**, **Warning**, or **Info** notices above the Sign-In card and/or at the top of the Home Deck (e.g., maintenance windows or server updates). Every banner can be collapsed to a single-line title bar via its header chevron (and expanded again by clicking it); dismissable notices can also be closed with **X** when expanded and stay hidden unless an administrator updates the message.
-* **Worlds** — Browse, inspect, edit, or create interconnected worlds and maps.
+* **Worlds** — Browse, inspect, edit, or create interconnected worlds and maps (and upload scene images; the card loops through each world's primary image when available).
 * **Characters** — Browse, edit, version, or create AI character agents (and upload emotional portraits or galleries).
 * **Personas** — Manage your player identities, personal equipment, and secret lore entries.
 * **Campaigns** — Resume any active story or launch a new campaign from the wizard.
@@ -45,7 +45,7 @@ Clicking **New Campaign** opens the 3-step **New Campaign Wizard** (`NewCampaign
 Inside a campaign, the interface splits into two main panes plus floating tools:
 
 1. **Chat Stage (Left / Center):**
-   * **Message Stream:** Displays your turns, optional expandable **Cognition** panels (`<recall>`, `<feeling>`, `<want>`, `<plan>`), **Narrator** cards, **d20 Dice Roll** outcome badges, **Directed Whisper** indicators, and **Agent Changes** summaries.
+   * **Message Stream:** Displays your turns, collapsible **Arrival Visuals** / first-visit description cards (click images to enlarge), optional expandable **Cognition** panels (`<recall>`, `<feeling>`, `<want>`, `<plan>`), **Narrator** cards, **d20 Dice Roll** outcome badges, **Directed Whisper** indicators, and **Agent Changes** summaries.
    * **Action Composer:** Text area with **Magic Wand** draft enhancement, `@Character:` mention picker, **Exits** quick-travel flyout, **Narrator** director menu, **Director Choices** tray, and **Auto / Forced / Disabled** d20 toggle.
    * **Turn Actions:** Edit/re-branch from an earlier user message, swipe/regenerate responses, or delete the last turn.
 2. **Live Inspector (Right Sidebar):**

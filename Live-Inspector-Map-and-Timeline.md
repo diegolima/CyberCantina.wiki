@@ -22,7 +22,12 @@ Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas
 * **Create & Link Rooms:** Manually add new connected locations (with Clerk `is_exterior` container-climbing when exiting via an active portal) or link existing rooms/supernodes with custom directions and travel times.
 * **Edit Edges:** Tune edge travel minutes or remove redundant links (preserving graph connectivity).
 * **Campaign-Scoped Lore Overrides (CoW):** Edit a location's lore (`campaign_location_lore_overrides`) or a Level 1 container's lore (`campaign_container_lore_overrides`) *inside this campaign* using Copy-on-Write without altering the reusable base World template.
+* **Visited-Only Visuals (Read-Only):** Clicking any **visited** location or container displays its linked scene image (click to enlarge in a lightbox). Unvisited nodes and external portal ghost stubs hide images to avoid spoilers, and world media cannot be modified during a running campaign.
 * **Override Location:** If the Clerk ever moves you to the wrong room—or if you want to reposition the scene before swiping/continuing—select a node and click **Override Location** to re-anchor the active leaf turn immediately (`POST /api/campaigns/{id}/location-override`).
+
+### First-Visit Arrival Visuals & Descriptions
+* Entering unvisited containers or locations (on Turn 0 when starting images exist, via Phase 5 Clerk movement, or via manual map overrides) emits cosmetic first-visit cards directly in the chat stream—without injecting extra text into LLM prompts.
+* Any triggered container/location images (including locations with no authored description) appear together inside one collapsible **Arrival Visuals** carousel card (click to enlarge; auto-collapses on the next turn). If a world image is later removed from disk, affected campaigns omit it cleanly without broken image placeholders.
 
 ---
 

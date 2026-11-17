@@ -25,13 +25,14 @@ CyberCantina can ingest **SillyTavern V1 and V2** character specs from either JS
 
 ## 2. CyberCantina Archives (`.zcc` / `.zip`)
 
-Native `.zcc` files are portable ZIP archives containing a manifest, JSON definitions for Worlds, Characters, and Personas, and bundled character portrait/gallery media (`import_export_service.py`). Unlike SillyTavern imports, **importing from `.zcc` performs no AI distillation and preserves your exact characters, worlds, personas, CARE settings, memories, and artwork verbatim** (selecting the `copy` conflict strategy assigns fresh IDs to avoid collisions while keeping all content identical).
+Native `.zcc` files are portable ZIP archives containing a manifest, JSON definitions for Worlds, Characters, and Personas, and bundled character portrait/gallery media plus world scene media (`import_export_service.py`). Unlike SillyTavern imports, **importing from `.zcc` performs no AI distillation and preserves your exact characters, worlds, personas, CARE settings, memories, and artwork verbatim** (selecting the `copy` conflict strategy assigns fresh IDs to avoid collisions while keeping all content identical).
 
 ### Exporting a `.zcc` Bundle
 Click **Export** on the Home screen to open the **Export Bundle** modal:
 * Search and multi-select any combination of **Worlds**, **Characters**, and **Personas**.
 * Dependency helpers detect linked worlds or resident characters so you do not accidentally leave required context behind.
-* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly via `/api/export/character/{id}` and `/api/export/world/{id}`.
+* Toggle **Include world media** (enabled by default when worlds are selected) to bundle or omit world images and cleanly strip location/container image links when omitted.
+* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly from their inspector sheets (`/api/export/character/{id}` and `/api/export/world/{id}` with `include_characters` and `include_media` options).
 
 ### Inspecting & Importing a `.zcc` Bundle
 When you upload or drop a `.zcc` archive:
