@@ -1,6 +1,6 @@
 # First Campaign & Interface Tour
 
-On a fresh database, CyberCantina automatically sets up a built-in showcase campaign (**Midnight at the Neon Rust**) so you can test the full simulation pipeline immediately. If no local Ollama server is detected at startup, CyberCantina pre-configures **In-Browser WebGPU** out of the box (no separate install required in WebGPU-capable browsers).
+Every new CyberCantina account starts with built-in starter showcase assets (**The Green Lie** world and **Yulia Halim** character) pre-loaded so you can launch a campaign and test the full simulation pipeline immediately. If no local Ollama server is detected at startup, CyberCantina pre-configures **In-Browser WebGPU** out of the box (no separate install required in WebGPU-capable browsers).
 
 ---
 
@@ -18,13 +18,13 @@ After completing initial setup, you land on the **Home Deck** (`HomeScreen`):
 
 ---
 
-## 2. The Built-In Campaign: Midnight at the Neon Rust
+## 2. The Starter Showcase Assets: The Green Lie & Yulia Halim
 
-Out of the box, CyberCantina creates:
+Out of the box, each new user account receives private copies of:
 
-* **World (`Sector 9: The Neon Rust Undercity`):** Five interconnected locations — *The Neon Rust Main Floor* (starting hub), *Backroom Ripperdoc Bay*, *Rain-Slicked Cargo Alley*, *Shadowed VIP Mezzanine*, and a hidden/locked *Sub-Basement Cooling Tunnels* hatch — plus four world lore entries.
-* **Character (`Kira Vance`):** Ex-corporate trauma surgeon running The Neon Rust, pre-loaded with voice anchors, `stoic` CARE temperament, memory shards, equipment, and inventory.
-* **Campaign (`Midnight at the Neon Rust`):** Starts in The Neon Rust Main Floor at `2094-11-14 23:15` with Kira's opening scene.
+* **World (`The Green Lie`):** Set in the tiered coastal arcology *Neo-Veridia*, featuring 35 interconnected locations across nested containers (including *The Neon Rust* starting hub *Main Floor*), 14 global lore entries, 5 location/container-scoped lore entries (with `secret` gating), and 3 scene images.
+* **Character (`Yulia Halim`):** Ex-corporate cybernetic surgeon hiding in Sector 9, pre-loaded with voice anchors, `paranoiac` CARE temperament, 8 memory shards, `permanent`/`artifact` equipment and inventory, and portrait/gallery art.
+* **Zero Pre-Started Campaigns:** Accounts start with no pre-created campaigns so you can choose **World Focus** or **Character Focus** when creating your first run. If you delete either starter asset, you can restore missing defaults non-destructively from **Profile -> Starter Assets** (**Restore Default World & Character**).
 
 ---
 

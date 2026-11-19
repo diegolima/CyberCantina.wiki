@@ -19,7 +19,7 @@ In single-character rooms, typing normally addresses that character. In **multi-
 **Example:**
 ```text
 I lean against the bar and glance toward the rear door.
-@Kira Vance: "Check the back latch." Notice the red laser dot trembling on her collar.
+@Yulia Halim: "Check the back latch." Notice the red laser dot trembling on her collar.
 ```
 
 ### Empty / Solo Rooms
@@ -50,7 +50,7 @@ Want to guide what a character chooses to do next—or bind choices to dice chec
 
 * Open the **Choices** tray in the composer, or type a slash command:
   ```text
-  /choice Kira (DC 14): Bluff the patrol @success | Panic and bolt @fail | Pull hidden med-blade @crit
+  /choice Yulia (DC 14): Bluff the patrol @success | Panic and bolt @fail | Pull hidden med-blade @crit
   ```
 * **Available Gate Tags:** `@any` (default), `@success` / `@pass`, `@crit` / `@critical`, `@fail` / `@failure`, `@critfail` / `@botch`.
 * **Live Odds Preview:** When gated choices are staged, CyberCantina automatically promotes `Disabled` dice mode to `Auto` and displays exact backend probability odds per tier (`POST /api/mechanics/choice-preview`).
