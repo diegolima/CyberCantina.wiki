@@ -97,7 +97,7 @@ CyberCantina supports both **player-led parties** (you + 1 or more companions) a
 
 > **Strict Command Validation:** Misspelled, unknown, off-site, already-joined, or non-member `@Name` targets display an inline blocking warning instead of silently falling back to inviting everyone in the room.
 >
-> **Autonomous Invitation Decisions & Rolls:** Invited NPCs evaluate invitations inside Phase 3 Cognition using trust/warmth/grievance, active goals, existing NPC-party loyalties, and optional **Social / Persuasion** d20 checks (`auto` / `forced` dice modes). Characters who distrust you or fail a persuasion roll can refuse.
+> **Autonomous Invitation Decisions & Rolls:** Invited NPCs evaluate invitations inside Phase 3 Cognition using trust/warmth/grievance, active goals, existing NPC-party loyalties, and optional **Social / Persuasion** d20 checks (`auto` / `forced` dice modes). Persuasion checks measure **how persuasively your recruitment pitch lands**—a Clean or Critical Success exerts a strong pull toward accepting even from neutral or guarded NPCs, while a Failure or Critical Failure undermines your pitch and pulls toward refusal (deep hostility or core personal boundaries can still resist).
 
 ### Movement & Strict Co-Location Rules
 * **Your Party Members:** Move automatically with you across room exits (including **Exits (N)** clicks, prose travel, and **Narrator** travel turns) unless a member explicitly chooses to stay behind during cognition.
