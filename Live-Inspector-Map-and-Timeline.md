@@ -23,7 +23,7 @@ Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas
 * **Edit Edges:** Tune edge travel minutes or remove redundant links (preserving graph connectivity).
 * **Campaign-Scoped Lore Overrides (CoW):** Edit a location's lore (`campaign_location_lore_overrides`) or a Level 1 container's lore (`campaign_container_lore_overrides`) *inside this campaign* using Copy-on-Write without altering the reusable base World template.
 * **Visited-Only Visuals (Read-Only):** Clicking any **visited** location or container displays its linked scene image (click to enlarge in a lightbox). Unvisited nodes and external portal ghost stubs hide images to avoid spoilers, and world media cannot be modified during a running campaign.
-* **Override Location:** If the Clerk ever moves you to the wrong room—or if you want to reposition the scene before swiping/continuing—select a node and click **Override Location** to re-anchor the active leaf turn immediately (`POST /api/campaigns/{id}/location-override`).
+* **Override Location:** If the Clerk ever moves you to the wrong room—or if you want to reposition the scene before swiping/continuing—select a node in either the 1-hop mini-map or full map drawer to re-anchor the active leaf turn (`POST /api/campaigns/{id}/location-override`). When traveling solo, click **Move Scene Here (Override)** to move yourself without pulling non-party NPCs. When co-located player-party members are present, a split button lets you choose **Move Party Here** (default), **Move Alone**, or **Move Selected...** via an inline companion checklist—preserving any 2+ left-behind NPCs as an NPC-only party.
 
 ### First-Visit Arrival Visuals & Descriptions
 * Entering unvisited containers or locations (on Turn 0 when starting images exist, via Phase 5 Clerk movement, or via manual map overrides) emits cosmetic first-visit cards directly in the chat stream—without injecting extra text into LLM prompts.
@@ -33,9 +33,9 @@ Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas
 
 ## 3. Characters & Full Campaign Dossiers
 
-Each campaign participant appears in a collapsible row showing name, present/elsewhere location status, mood shift indicator, and quick gear badges. Clicking a character opens the **Campaign Character Modal** (`CampaignCharacterModal`) with live campaign state alongside character template tabs:
+Each campaign participant appears in a collapsible row showing name, party badge (`In Party`, `NPC Party`, or `NPC Party · Leader`), present/elsewhere location status, mood shift indicator, and quick gear badges. Clicking a character opens the **Campaign Character Modal** (`CampaignCharacterModal`) with live campaign state alongside character template tabs:
 
-* **Current State Tab:** Live mood label, CARE temperament & situational summary, active `<want>` and `<plan>`, dyadic stances toward the player and co-present characters, and discovered persona knowledge provenance.
+* **Current State Tab:** Live mood label, CARE temperament & situational summary, party membership badge, an inline **Relocate Character (Override)** room selector + **Move** button (relocates that NPC cleanly without moving you or triggering player arrival cards; moving away from a party updates membership under Model 1 co-location), active `<want>` and `<plan>`, dyadic stances toward the player and co-present characters, and discovered persona knowledge provenance.
 * **Inventory Tab:** Inspect, equip, unequip, add, edit notes, toggle `permanent`/`artifact` locks, or remove `ItemInstance` items for that character on the active leaf turn (applies cleanly to future turns and swipes).
 * **Memories Tab:** View or edit campaign-scoped `MemoryShard` entries for that character without overwriting other timelines or the base character card.
 

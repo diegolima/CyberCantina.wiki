@@ -33,24 +33,27 @@ Out of the box, CyberCantina creates:
 Clicking **New Campaign** opens the 3-step **New Campaign Wizard** (`NewCampaignModal`):
 
 1. **Step 1 — World, Persona & Name:** Select a World, pick an optional Player Persona, and customize the auto-generated campaign title.
-2. **Step 2 — Cast & Initial Placement:** Pick one or more participant characters for the campaign (multi-character ensembles or characters stationed at specific starting locations).
+2. **Step 2 — Cast & Initial Placement:** Pick one or more participant characters for the campaign (multi-character ensembles or characters stationed at specific starting locations). Any selected character card exposes an optional **Start in Party** checkbox (unticked by default) if you want them to begin Turn 0 already allied in your party at the starting location.
 3. **Step 3 — Opening Focus:**
    * **Character Focus:** Opens with the focused character's greeting (`initial_message`).
-   * **World Focus:** Opens with the starting location's scene intro (`starting_message`), automatically staging co-present characters via the Clerk (`__narrator__` Turn 0).
+   * **World Focus:** Opens with the starting location's scene intro (`starting_message`), automatically staging co-present characters (and distinguishing party companions) via the Clerk (`__narrator__` Turn 0).
 
 ---
 
 ## 4. The Campaign Workspace Layout
 
-Inside a campaign, the interface splits into two main panes plus floating tools:
+Inside a campaign, the interface splits into three panels plus floating tools:
 
-1. **Chat Stage (Left / Center):**
-   * **Message Stream:** Displays your turns, collapsible **Arrival Visuals** / first-visit description cards (click images to enlarge), optional expandable **Cognition** panels (`<recall>`, `<feeling>`, `<want>`, `<plan>`), **Narrator** cards, **d20 Dice Roll** outcome badges, **Directed Whisper** indicators, and **Agent Changes** summaries.
-   * **Action Composer:** Text area with **Magic Wand** draft enhancement, `@Character:` mention picker, **Exits** quick-travel flyout, **Narrator** director menu, **Director Choices** tray, and **Auto / Forced / Disabled** d20 toggle.
+1. **Left Sidebar (Campaign Tools & Navigation):**
+   * **Codex:** Opens the campaign-scoped World/Character reference sheet.
+   * **Party:** Directly below **Codex** (always clickable throughout a campaign, including collapsed icon-rail mode), opens the **Party Management** modal—focused on **Your Party** (invite co-located NPCs, kick, leave, disband, or relocate members) alongside **NPC Parties** (create co-located NPC groups with a randomly elected leader, inspect goals, or disband them out-of-character) and quick solo-character relocation.
+2. **Chat Stage (Center):**
+   * **Message Stream:** Displays your turns, collapsible **Arrival Visuals** / first-visit description cards (click images to enlarge), optional expandable **Cognition** panels (`<recall>`, `<feeling>`, `<want>`, `<plan>`), **Narrator** cards, **Party Action** badges, **d20 Dice Roll** outcome badges, **Directed Whisper** indicators, and **Agent Changes** summaries.
+   * **Action Composer:** Text area with **Magic Wand** draft enhancement, `@Character:` mention picker (plus scoped `@` suggestions for `/party`), **Exits** quick-travel flyout, **Narrator** director menu, **Director Choices** tray, and **Auto / Forced / Disabled** d20 toggle.
    * **Turn Actions:** Edit/re-branch from an earlier user message, swipe/regenerate responses, or delete the last turn.
-2. **Live Inspector (Right Sidebar):**
+3. **Live Inspector (Right Sidebar):**
    * Displays the live **World Clock**, **Adjacent Map** (1-hop SVG compass view + **Expand Map** full canvas), **Character Rows** (mood, location, gear, full dossier modal), **Story** episodic summaries, **Timeline Branches**, and **Internals** (active scene flags + RAG recall scores).
-3. **Notes Drawer (Global Scratchpad):**
+4. **Notes Drawer (Global Scratchpad):**
    * Accessible from the header/Home screen (`NotesDrawer`) for quick campaign notes, starred snippets, tag filtering, and one-click clipboard copy without polluting model context.
 
 ---

@@ -84,10 +84,32 @@ Natural `1` and natural `20` always take strict precedence over `margin = total 
 
 ---
 
-## 5. Quick Travel, Editing & Branching
+## 5. Parties & Group Travel
 
-* **Exits Flyout (`Exits (N)`):** Click any connected destination to step directly along that edge (locked/hidden exits automatically use `auto` dice mode unless forced).
-* **Edit / Swipe / Delete:** Hover over turns to edit your prompt & re-branch (non-destructively creating a sibling branch on the Turn Tree), regenerate an AI response, or delete the last user turn and its swipes.
+CyberCantina supports both **player-led parties** (you + 1 or more companions) and **NPC-only parties** (2 or more NPCs with an elected NPC leader) under **strict room co-location**: every party member must remain in the same location, and each character (including you) can belong to at most one party at a time.
+
+### Forming & Managing Parties (`/party`)
+* **`/party`** or **`/party invite`** — Invites all eligible co-located NPCs in the current room. Add an optional message after the command (e.g., `/party Let's stick together through the catwalk`) to include it in the turn.
+* **`/party @Character`** or **`/party invite @Character1 @Character2 <message>`** — Invites specific co-located NPCs. Typing `@` opens context-scoped autocomplete showing eligible characters in the room and inserting `@Name ` cleanly.
+* **`/party leave [message]`** — Leaves your current party via an in-character farewell turn. If 2 or more NPCs remain together, they stay united as an NPC-only party with a randomly elected leader.
+* **`/party kick @Character [message]`** — Removes one or more companions from your party via an in-character turn (with `@` autocomplete scoped to your current party).
+* **`/party disband [message]`** — Dissolves your current party completely via an in-character turn.
+
+> **Strict Command Validation:** Misspelled, unknown, off-site, already-joined, or non-member `@Name` targets display an inline blocking warning instead of silently falling back to inviting everyone in the room.
+>
+> **Autonomous Invitation Decisions & Rolls:** Invited NPCs evaluate invitations inside Phase 3 Cognition using trust/warmth/grievance, active goals, existing NPC-party loyalties, and optional **Social / Persuasion** d20 checks (`auto` / `forced` dice modes). Characters who distrust you or fail a persuasion roll can refuse.
+
+### Movement & Strict Co-Location Rules
+* **Your Party Members:** Move automatically with you across room exits (including **Exits (N)** clicks, prose travel, and **Narrator** travel turns) unless a member explicitly chooses to stay behind during cognition.
+* **Non-Party & NPC-Party Characters:** Characters not in your party stay in their room when you leave unless they explicitly decide to follow you (and Phase 4 prose is instructed not to place them in the new room). If your party splits across rooms, any `2+` cluster staying together remains an NPC-only party while isolated singletons dissolve.
+* **Party Management Modal:** Open **Party** in the left sidebar at any time during a campaign to review your party, invite/kick/leave/disband with an optional note, relocate individual NPCs, or build/disband NPC-only parties out-of-character.
+
+---
+
+## 6. Quick Travel, Editing & Branching
+
+* **Exits Flyout (`Exits (N)`):** Click any connected destination to step directly along that edge (locked/hidden exits automatically use `auto` dice mode unless forced). Exit messages adapt automatically based on whether co-located party companions are traveling with you (`"Let's head..."` when in a co-located party, `"I head..."` when alone).
+* **Edit / Swipe / Delete:** Hover over turns to edit your prompt & re-branch (non-destructively creating a sibling branch on the Turn Tree), regenerate an AI response, or delete the last user turn and its swipes. Active parties are snapshotted per turn, so swiping, branching, or deleting rewinds party membership cleanly.
 
 ---
 
