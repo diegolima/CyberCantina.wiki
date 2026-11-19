@@ -29,8 +29,18 @@ I lean against the bar and glance toward the rear door.
 
 ---
 
-## 2. Narrator Meta-Actor & Slash Commands
+## 2. Slash Commands, Autocomplete & Narrator Meta-Actor
 
+Type `/` at the start of the composer to open the **Slash Command Autocomplete** menu (ordered alphabetically by canonical command, with prefix and alias search—for example, typing `/desc` highlights `/look`).
+
+### Autocomplete, Command Pills & `/help`
+* **Navigation & Completion:** Use `↑`/`↓` to step through enabled commands, `Tab` or `Enter` (or click) to select, and `Escape` to dismiss. (On an exact zero-argument command like `/look` or `/help`, `Enter` runs immediately.)
+* **Inline Command Pills & Atomic Delete:** Selecting a command—or typing a space after a command/alias—converts the leading `/command` into a highlighted **command pill** with an icon replacing `/`. Pressing `Backspace` at the start of the input removes the active subcommand badge first (if present) or clears the entire command pill in one keystroke while keeping any typed arguments.
+* **Parameter Hints & Stage-2 `/party` Completion:** While entering arguments, a compact syntax hint bar stays visible above the composer footer. Committing `/party` also opens Stage-2 subcommand suggestions (`disband`, `invite`, `kick`, `leave`) and hands off cleanly to `@Character` autocomplete when you type `@`.
+* **`/help` Reference Tray:** Type `/help` and press `Enter` to open an ephemeral above-composer shortcut drawer listing every command, alias, `/party` subcommand, `@Name:` whisper syntax, and `/choice` gate tag—click any available entry to insert its command pill directly without spending a turn.
+* **Typo Protection (Hard Block):** Unrecognized `/commands` (e.g., `/halp`) or commands unavailable in the current scene (such as `/choice` in an empty room) show an alert banner and block submission so typos are never sent as in-character dialogue.
+
+### Narrator Commands
 When you want pure environmental narration, time passage, or external events without forcing a character to act (or rolling dice), invoke the **Narrator Meta-Actor** via the **Narrator** menu in the composer or slash shortcuts:
 
 | Slash Command | Narrative Mode | Effect |
