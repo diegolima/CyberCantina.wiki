@@ -22,6 +22,11 @@ I lean against the bar and glance toward the rear door.
 @Kira Vance: "Check the back latch." Notice the red laser dot trembling on her collar.
 ```
 
+### Empty / Solo Rooms
+* When you enter a location with no co-present characters, the stage header displays **Alone in &lt;Location&gt;**, the **Choices** button disables (since no NPC is present to guide), and your turns run as **Solo Scene** turns:
+  * World/location lore recall, secret room discovery rolls, d20 checks (`auto` / `forced`), World Clock advances, and **Exits** travel all work normally without pulling or inventing absent characters.
+  * Off-site characters remain in their respective rooms and can still be reached via remote `@Name:` comms whispers.
+
 ---
 
 ## 2. Narrator Meta-Actor & Slash Commands
