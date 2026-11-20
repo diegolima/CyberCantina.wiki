@@ -98,4 +98,21 @@ CyberCantina defaults to **`12k` (`12,288` tokens)** for the **Primary Actor** a
 
 ---
 
+## 4. Monitoring Context Health & Per-Phase Token Usage
+
+During any campaign, the **Context Health** pill appears in the top bar right next to the campaign name, paired with a compact 4-bar vertical micro-meter (one bar for each LLM phase: **P1 Pre-Turn**, **P3 Cognition**, **P4 Prose**, and **P5 Clerk**):
+
+* **Healthy (Green):** All active phases fit cleanly within their context window with no working-memory turns or episodic chunks dropped.
+* **Warning (Amber):** Context trimming occurred to stay within budget (oldest Zone 3 working-memory turns were dropped while preserving `min_working_memory_turns`, Zone 2 episodic chunks were downgraded/dropped, or a phase reached ≥90% utilization).
+* **Critical (Red):** Hard cropping or truncation occurred — Zone 3 was trimmed below `min_working_memory_turns`, Zone 1 + Zone 4 alone exceeded the Actor input budget, provider-reported prompt tokens reached/exceeded the context limit, or a response was cut off at `max_tokens`.
+* **Idle (Muted):** Shown on Turn 0 (before any player turn is sent) or on older turns recorded before telemetry was enabled.
+
+Click the **Context Health** pill to open the drill-down modal:
+* View **4 phase bar graphs** showing peak single-call `%` of context used (or absolute token counts when a cloud/custom endpoint does not report `context_length`), exact provider-reported vs. estimated counts, and explicit callouts for what was dropped or cropped.
+* Inspect the **Phase 4 Zone 1–4 breakdown** (Static, Episodic, Working Memory, Ephemeral/RAG, and Output) to see what is consuming your Actor window.
+* Expand any phase row to inspect individual sub-calls (e.g., per-character Cognition calls in Phase 3, or World Clerk / Character Agent / Episodic Compaction calls in Phase 5).
+* When in **Warning** or **Critical**, follow the tailored diagnostic tip or click **Open Model Settings** to adjust `context_size`, `max_tokens`, Working Memory Turns, or your prompt preset.
+
+---
+
 **See also:** [Providers, Models & Embeddings](Providers-Models-and-Embeddings) · [Architecture: Context, Memory & State](Architecture-Context-Memory-and-State)
