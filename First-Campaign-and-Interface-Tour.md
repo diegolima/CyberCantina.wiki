@@ -24,7 +24,7 @@ Out of the box, each new user account receives private copies of:
 
 * **World (`The Green Lie`):** Set in the tiered coastal arcology *Neo-Veridia*, featuring 35 interconnected locations across nested containers (including *The Neon Rust* starting hub *Main Floor*), 14 global lore entries, 5 location/container-scoped lore entries (with `secret` gating), and 3 scene images—including a built-in linked showcase video on *Neo-Veridia* (`Turn 1` arrival & lightbox playback).
 * **Character (`Yulia Halim`):** Ex-corporate cybernetic surgeon hiding in Sector 9, pre-loaded with voice anchors, `paranoiac` CARE temperament, 8 memory shards, `permanent`/`artifact` equipment and inventory, and portrait/gallery art.
-* **Zero Pre-Started Campaigns:** Accounts start with no pre-created campaigns so you can choose **World Focus** or **Character Focus** when creating your first run. If you delete either starter asset, you can restore missing defaults non-destructively from **Profile -> Starter Assets** (**Restore Default World & Character**).
+* **Zero Pre-Started Campaigns:** Accounts start with no pre-created campaigns so you can choose **World Focus** or **Character Focus** when creating your first run. If you delete either starter asset, you can restore missing defaults non-destructively from **Profile → Account → Starter Assets** (**Restore Default World & Character**).
 
 ---
 

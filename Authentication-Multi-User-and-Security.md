@@ -59,14 +59,14 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
 
 ---
 
-## 4. Profile & Data Management (**Profile → Identity / Account / Preferences**)
+## 4. Profile & Data Management (**Profile → Preferences / Account**)
 
-* **Identity:** Edit display name and view account role.
-* **Account:** Change password (or set a password to exit Single-User Local Mode), manage WebAuthn passkeys, **Reset Data** (`POST /api/profile/reset-data` wipes your personal entities/campaigns while leaving your account intact), or **Delete Account**.
-* **Preferences:**
-  * **Behavior:** Tune personal `working_memory_turns`, `min_working_memory_turns` (**Zone 3 Min Protected Turns**), Zone 2 LOD controls (**LOD Summary Chunks**, **Salience Bonus**, **History Budget Share %**), recall token budgets (**Zone 4 Prose Recall Budget**, **Phase 3 Cognition Recall Budget**), `max_scene_flags`, `agent_dispatch_mode`, `delegate_cognition_to_clerk`, and **Persona Disclosure Detection Mode** (`llm_intent` vs. strict keyword matching) when per-user overrides are permitted.
-  * **Prompts:** Select or create personal Prompt Presets.
-  * **Models & Providers:** Configure personal model overrides (including per-role Ollama `context_size` / `num_ctx`, see [Context Sizing & Performance](Context-Sizing-and-Performance)) and private BYOP endpoints (when permitted by the administrator).
+* **Preferences** *(opened first by default)*: All 4 sub-tabs (**Providers → Models → Prompts & Presets → Behavior**) persist automatically on change—no manual Save button required—and display a compact inline `Saving…` / `Saved` status indicator:
+  * **Providers:** Register and check personal BYOP endpoints (when permitted by the administrator; opens first when personal providers are enabled).
+  * **Models:** Configure personal Actor and Clerk model overrides, sampling sliders, and per-role Ollama `context_size` / `num_ctx` (see [Context Sizing & Performance](Context-Sizing-and-Performance); opens first when personal providers are disabled).
+  * **Prompts & Presets:** Select, clone, or customize personal Prompt Presets.
+  * **Behavior:** Organized into four zone and engine cards—**Recent Dialogue** (*Working Memory · Zone 3*: `Verbatim Turns (N)`, `Min Protected Turns`), **Story Recaps** (*Episodic Summaries · Zone 2*: `Full Summary Chunks`, `High-Salience Bonus`, `History Budget Share (%)`), **Long-Term Recall** (*Vector Memory & Lore*: `Story Prose Recall Budget`, `Character Cognition Recall Budget`), and **Scene State & Turn Engine** (*Simulation & Pipeline · Zone 4*: `Max Active Scene Flags`, `Character Agent Dispatch Mode`, `Persona Disclosure Detection Strategy`, and `Delegate Cognition to Clerk`). Modified fields show a per-field **Reset to system default** icon (with the default shown on hover), alongside a **Reset All** action when overrides exist.
+* **Account:** Manage **Account Identity** (display name and role badge), media storage usage, password (or set a password to exit Single-User Local Mode), WebAuthn passkeys, **Starter Assets**, **Reset Data** (`POST /api/profile/reset-data` wipes your personal entities/campaigns while leaving your account intact), or **Delete Account**.
 
 ---
 

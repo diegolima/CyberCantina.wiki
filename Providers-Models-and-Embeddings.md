@@ -122,7 +122,7 @@ Under the **Semantic Vectors & Memory** card in **Admin Settings → Models**:
 
 ### 3-Tier Memory, LOD & Recall Budget Thresholds
 
-All 6 LOD and recall budget controls below can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory**, and tuned per user in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
+All 6 LOD and recall budget controls below (plus `Max Scene Flags` and `Working Turns`) can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory**, and tuned per user (auto-saved on change, with per-field reset icons) across the **Recent Dialogue**, **Story Recaps**, **Long-Term Recall**, and **Scene State & Turn Engine** cards in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
 
 | Setting | Default | Range | Effect |
 | :--- | :---: | :---: | :--- |
