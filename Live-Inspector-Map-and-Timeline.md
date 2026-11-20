@@ -18,6 +18,7 @@ Centered on your active location, the SVG mini-map renders immediate exits acros
 Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas across all locations and nested containers (`Levels 1–4`) currently discovered on your active branch:
 
 * **Hierarchical Drill-Down & Breadcrumbs:** Traverse **World Root → Level 4–1 Containers** via top clickable breadcrumbs, double-click collapsed **Container Supernodes** to drill inward, or single-click a supernode to inspect its atmospheric metadata and active party indicators.
+* **Quick Map Search:** Use the **Search locations & areas…** field to the left of the Zoom/Center controls to filter discovered locations and containers by partial name (with kind/depth badges and ancestor breadcrumbs). Click a result or press `Enter` (`↑`/`↓` to navigate, `Esc` to clear) to jump directly to and center on a location, or drill *inside* a container to view its interior.
 * **Entry/Exit Portals & Cross-Boundary Prompts:** Interior Level 0 threshold rooms linked outside their Level 1 building render `[Entry/Exit Portal]` badges and external destination pills; linking non-portal interior rooms across boundaries prompts to promote them as portals.
 * **Create & Link Rooms:** Manually add new connected locations (with Clerk `is_exterior` container-climbing when exiting via an active portal) or link existing rooms/supernodes with custom directions and travel times.
 * **Edit Edges:** Tune edge travel minutes or remove redundant links (preserving graph connectivity).
