@@ -11,7 +11,7 @@
 | What you want to do | Recommended Page |
 | :--- | :--- |
 | **Deploy with Docker or run from source** | [Installation & Setup](Installation-and-Setup) |
-| **Connect Ollama, Local Ollama (Browser), WebGPU, OpenRouter, or AI Horde** | [Providers, Models & Embeddings](Providers-Models-and-Embeddings) |
+| **Connect Ollama, OpenAI-Compatible APIs, Browser Ollama, WebGPU, OpenRouter, NanoGPT, or AI Horde** | [Providers, Models & Embeddings](Providers-Models-and-Embeddings) |
 | **Use Claude, OpenAI, or Gemini via OpenRouter (Cloud Setup)** | [Connecting Cloud Models via OpenRouter](Connecting-Cloud-Models-via-OpenRouter) |
 | **Tune Ollama context windows (`12k`/`8k`), VRAM, and memory limits** | [Context Sizing & Performance](Context-Sizing-and-Performance) |
 | **Configure passkeys, user accounts, and BYOP permissions** | [Authentication, Multi-User & Security](Authentication-Multi-User-and-Security) |
