@@ -126,6 +126,15 @@ cp .env.example .env
 | `CYBERCANTINA_ALLOWED_ORIGINS` | Localhost ports `5173`, `3000`, `8000` | Comma-separated list of allowed CORS and WebSocket relay origins when hosting behind a custom domain. |
 | `CYBERCANTINA_ALLOW_USER_PROVIDERS` | `false` | Set to `true` to enable BYOP (personal providers and model overrides) from startup. |
 | `CYBERCANTINA_NO_DEFAULT_PROVIDER` | `false` | Set to `true` on zero-inference public hosts to skip seeding a global Ollama provider (paired with `CYBERCANTINA_ALLOW_USER_PROVIDERS=true`, new accounts auto-provision Browser WebGPU). |
+| `CYBERCANTINA_COOKIE_SECURE` | `auto` | Controls the `Secure` session cookie attribute (`auto` enables `Secure` on direct HTTPS or trusted proxy HTTPS forwarding headers; `true`/`false` force the setting). |
+| `CYBERCANTINA_ENABLE_API_DOCS` | `false` | Set to `true` to enable `/docs`, `/redoc`, and `/openapi.json` Swagger/OpenAPI endpoints (disabled by default for public deployments). |
+| `CYBERCANTINA_ENABLE_HSTS` | `false` | Set to `true` when CyberCantina itself terminates or strictly fronts HTTPS to emit `Strict-Transport-Security` on trusted HTTPS requests. |
+| `CYBERCANTINA_TRUST_CF_HEADERS` | `false` | Set to `true` when hosted behind Cloudflare and connecting peers are trusted proxies so `CF-Connecting-IP` is used for client IP attribution. |
+| `CYBERCANTINA_TRUSTED_PROXY_HOPS` | `1` | Number of trusted rightmost reverse-proxy hops stripped from `X-Forwarded-For` when resolving client IP addresses. |
+| `CYBERCANTINA_TRUSTED_PROXIES` | _(empty)_ | Optional comma-separated extra CIDRs treated as trusted reverse proxies beyond loopback and RFC1918/Docker private ranges. |
+| `CYBERCANTINA_RATE_LIMIT_ENABLED` | `true` | Enables in-memory sliding-window rate limiting across auth, profile sensitive actions, and `.zcc` import inspection (`false` disables). |
+| `CYBERCANTINA_PUBLIC_URL` | `https://cybercantina.io` | Public `HTTP-Referer` sent to external cloud LLM APIs such as OpenRouter when no `localhost` origin should be disclosed. |
+| `CYBERCANTINA_MAX_IMPORT_UPLOAD_MB` | `100` | Maximum `.zcc`/import upload size accepted by `/api/import/inspect` (clamped between `1` and `1024` MB; non-ZIP character cards stay capped at `20` MB). |
 | `ACTOR_BASE_URL` | `http://localhost:11434/v1` (`http://host.docker.internal:11434/v1` in Docker) | Initial default URL for seeding the Actor provider before providers are configured in the UI. |
 | `ACTOR_API_KEY` | `ollama` | Initial default bearer key for legacy/seed Actor configuration. |
 | `ACTOR_MODEL` | `llama3.1:8b` | Initial default Actor model name before auto-discovery or UI selection. |

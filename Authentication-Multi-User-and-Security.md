@@ -17,11 +17,12 @@ When you open CyberCantina against an empty database, you are greeted by **Welco
 
 ## 2. Passwords, Sessions & WebAuthn Passkeys
 
+* **Account & Password Bounds:** New passwords created during registration, setup, password change, or admin user creation must be **8–128 characters** (blank admin password remains supported exclusively for single-user local mode). Usernames must be **2–32 characters** (`A–Z`, `a–z`, `0–9`, `.`, `_`, `-`, starting with a letter or digit) and display names **1–64 characters** without control characters.
 * **Password Hashing:** Passwords are hashed using **Argon2id** (`argon2-cffi`).
-* **Sessions:** Successful logins set an HTTP-only session cookie (`cantina_session`) backed by SHA-256 hashed tokens in SQLite (`user_sessions`) with a **24-hour sliding inactivity timeout**.
+* **Sessions:** Successful logins set an `HttpOnly`, `SameSite=Lax` session cookie (`cantina_session`) backed by SHA-256 hashed tokens in SQLite (`user_sessions`) with a **24-hour sliding inactivity timeout**. By default (`CYBERCANTINA_COOKIE_SECURE=auto`), the `Secure` cookie attribute is attached automatically when traffic arrives over HTTPS directly or behind a trusted reverse proxy (`X-Forwarded-Proto: https` or Cloudflare `CF-Visitor`).
 * **Passkeys (WebAuthn):**
   * Open **Profile → Account** to register one or more hardware/platform passkeys (Touch ID, Windows Hello, YubiKey, browser password managers) with friendly names, or to renew/delete existing passkeys.
-  * Once registered, you can sign in passwordlessly from the login screen using **Sign in with Passkey**.
+  * Once registered, you can sign in passwordlessly from the login screen using **Sign in with Passkey** (username-targeted passkey sign-in returns uniform generic errors so account existence cannot be enumerated).
   * Note that WebAuthn requires matching `rp_id` / `origin` hostnames (e.g., `localhost` or an HTTPS domain).
 
 ---
@@ -82,7 +83,15 @@ Every provider URL is normalized and DNS-resolved before probing or inference (`
 * Link-local (`169.254.x.x` cloud metadata), unspecified, multicast, and reserved IP ranges are **always blocked** for everyone.
 * Loopback (`127.0.0.1`, `::1`), RFC1918 private LAN IPs, and `.localhost` / `.local` / `.internal` / `.lan` / `.home.arpa` hostnames are **allowed for Admins** (for local Ollama/vLLM servers) and **blocked for regular BYOP `ollama` users** (`network_restricted = 1`).
 * **`browser_ollama` & `webgpu` Isolation:** Browser-local providers never trigger outbound HTTP requests from the backend server—requests are dispatched over the authenticated `/api/local-relay/ws` WebSocket (protected by `Origin` allowlist checks and `cantina_session` / `relay.auth` authentication) to the **calling user's** own browser tab (`X-Cantina-Tab-Id`). `browser_ollama` is strictly limited to loopback addresses (`localhost`, `127.0.0.1`, `::1`), and non-admin users cannot persist client probe updates onto shared system providers (`403`).
-* Non-admin users receive redacted settings responses with filesystem paths (`db_path`, `media_dir`) and system endpoint URLs stripped.
+* Non-admin users receive redacted settings responses with filesystem paths (`db_path`, `media_dir`), system provider endpoint URLs, and the global embedding server URL stripped.
+
+---
+
+## 6. Public Hosting Hardening (Rate Limits, Uploads & API Surface)
+
+* **Auth & Import Rate Limiting:** Enabled by default (`CYBERCANTINA_RATE_LIMIT_ENABLED=true`) with sliding-window limits and HTTP `429` (`Retry-After`) responses across password login (per-IP and per-username failure caps), registration, initial setup, passkey sign-in, sensitive profile actions (password/passkey/reset/delete), and `/api/import/inspect`. Client IPs resolve safely via trusted reverse proxies (`CYBERCANTINA_TRUSTED_PROXY_HOPS`, optional `CYBERCANTINA_TRUST_CF_HEADERS`).
+* **Bounded Uploads & Import Staging:** Media image uploads are stream-bounded at `20 MB`, non-ZIP character cards at `20 MB`, and `.zcc` archive uploads at `100 MB` by default (`CYBERCANTINA_MAX_IMPORT_UPLOAD_MB`). In-flight import inspection sessions are bounded to 3 per user (oldest evicted automatically) and strict global disk/RAM caps.
+* **API Docs & Security Headers:** Interactive Swagger/OpenAPI endpoints (`/docs`, `/redoc`, `/openapi.json`) are disabled (`404`) by default unless `CYBERCANTINA_ENABLE_API_DOCS=true` is set. Responses include baseline security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`), and `Strict-Transport-Security` is emitted only when `CYBERCANTINA_ENABLE_HSTS=true` over verified HTTPS.
 
 ---
 
