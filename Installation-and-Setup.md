@@ -70,6 +70,7 @@ Open **`http://localhost:3000`**.
 #### Prerequisites
 * **Python `>= 3.14`** (required by `backend/pyproject.toml`)
 * **Node.js 22 LTS** (or compatible Node + `npm`)
+* **`ffmpeg` & `ffprobe`** (included automatically in the Docker backend image; required in bare-metal environments for image-linked `MP4`/`WebM` video codec validation and automatic first-frame WebP poster extraction)
 
 #### 1. Backend (FastAPI / SQLite)
 
@@ -120,7 +121,7 @@ cp .env.example .env
 | `PORT` | `3000` | Host port mapped to the frontend Nginx container in Docker Compose. |
 | `CYBERCANTINA_DB_PATH` | `backend/cybercantina.db` (`/data/cybercantina.db` in Docker) | SQLite database file path. |
 | `CYBERCANTINA_SETTINGS_PATH` | `backend/cantina_settings.json` (`/data/cantina_settings.json` in Docker) | Global runtime settings JSON path. |
-| `CYBERCANTINA_MEDIA_DIR` | `backend/data/media` (`/data/media` in Docker) | Directory storing uploaded character portraits and gallery images. |
+| `CYBERCANTINA_MEDIA_DIR` | `backend/data/media` (`/data/media` in Docker) | Directory storing unified image/video media assets (`assets/`), built-in showcase media, and transient `.staging/` uploads. |
 | `CYBERCANTINA_SECRET_KEY` | Auto-generated `.cantina_secret.key` beside DB | Optional base64 Fernet key encrypting stored provider bearer tokens at rest. |
 | `CYBERCANTINA_ALLOWED_ORIGINS` | Localhost ports `5173`, `3000`, `8000` | Comma-separated list of allowed CORS and WebSocket relay origins when hosting behind a custom domain. |
 | `CYBERCANTINA_ALLOW_USER_PROVIDERS` | `false` | Set to `true` to enable BYOP (personal providers and model overrides) from startup. |
@@ -140,7 +141,7 @@ In Docker, persistent state lives in the named volume `cybercantina_data` mounte
 
 * `cybercantina.db` — Worlds, characters, personas, campaigns, turn trees, vector memory entries, users, passkeys, and providers.
 * `cantina_settings.json` — Active model role selections, sampling defaults, memory tier limits, and policy toggles.
-* `media/` — Character portraits and gallery images.
+* `media/` — Uploaded and imported portraits, album images, world visuals, image-linked videos, and built-in starter media.
 * `.cantina_secret.key` — Auto-generated `0600` Fernet symmetric key used to decrypt saved provider API keys/tokens (when `CYBERCANTINA_SECRET_KEY` is not set via environment).
 
 > **Important:** Always back up `.cantina_secret.key` (or preserve your `CYBERCANTINA_SECRET_KEY` env var) alongside `cybercantina.db`. Without the key, saved provider API keys cannot be decrypted.

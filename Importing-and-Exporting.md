@@ -32,13 +32,16 @@ Click **Export** on the Home screen to open the **Export Bundle** modal:
 * Search and multi-select any combination of **Worlds**, **Characters**, and **Personas**.
 * Dependency helpers detect linked worlds or resident characters so you do not accidentally leave required context behind.
 * Toggle **Include world media** (enabled by default when worlds are selected) to bundle or omit world images and cleanly strip location/container image links when omitted.
-* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly from their inspector sheets (`/api/export/character/{id}` and `/api/export/world/{id}` with `include_characters` and `include_media` options).
+* Toggle **Include videos** (disabled by default) to opt in to packaging image-linked videos across your selected entities. When enabled, all linked videos on selected entities are auto-selected in an **Included Videos** checklist (with sizes and links to their parent photo) so you can uncheck individual videos you want to omit.
+* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly from their inspector sheets (`/api/export/character/{id}` and `/api/export/world/{id}` with `include_characters`, `include_media`, and `include_videos` options).
 
 ### Inspecting & Importing a `.zcc` Bundle
 When you upload or drop a `.zcc` archive:
 1. **Staged Inspection (`POST /api/import/inspect`):**
-   * Validates archive safety (ZIP entry cap of `250`, uncompressed size cap of `100 MB`, path traversal protection).
-   * Previews all Worlds, Characters, and Personas inside the archive and flags any ID/name conflicts with your existing library.
+   * Validates archive safety (ZIP entry cap of `250`, uncompressed size cap of `100 MB`—`500 MB` when streaming archives containing videos—and path traversal protection).
+   * Previews all Worlds, Characters, Personas, image/video counts & total sizes, and any ID/name conflicts with your existing library.
+   * Use the **Import media** control with nested **Images** and **Videos** checkboxes to control what media is imported (checking **Videos** automatically checks **Images** because linked videos require their parent photo; unchecking **Images** unchecks **Videos**).
+   * If server administrators have disabled image or video uploads for standard users, importing `.zcc` archives surfaces a warning and skips disallowed media binaries while still importing allowed entities cleanly (administrator accounts are exempt).
 2. **Conflict Resolution (`POST /api/import/commit`):**
    * Choose a default or per-entity strategy for conflicts:
      * **`copy`** (default) — Import as a fresh copy with new IDs.
