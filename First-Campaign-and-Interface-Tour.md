@@ -12,7 +12,7 @@ After completing initial setup, you land on the **Home Deck** (`HomeScreen`):
 * **Admin Announcements (Multi-User Mode):** Server administrators can post **Critical**, **Warning**, or **Info** notices above the Sign-In card and/or at the top of the Home Deck (e.g., maintenance windows or server updates). Every banner can be collapsed to a single-line title bar via its header chevron (and expanded again by clicking it); dismissable notices can also be closed with **X** when expanded and stay hidden unless an administrator updates the message.
 * **Worlds** — Browse, inspect, edit, or create interconnected worlds and maps (and upload scene images; the card loops through each world's primary image when available).
 * **Characters** — Browse, edit, version, or create AI character agents (and upload emotional portraits or galleries).
-* **Personas** — Manage your player identities, personal equipment, and secret lore entries.
+* **Personas** — Manage your player identities, quick-reference taglines, portraits/photo albums, personal equipment, and secret lore entries (the card cycles through persona portraits when available).
 * **Campaigns** — Resume any active story or launch a new campaign from the wizard.
 * **Import / Export Row** — Import SillyTavern cards (`.png` / `.json`) or CyberCantina bundles (`.zcc` / `.zip`), or export your creations. (You can also drag and drop files directly onto the Home window.)
 
@@ -45,10 +45,10 @@ Clicking **New Campaign** opens the 3-step **New Campaign Wizard** (`NewCampaign
 Inside a campaign, the interface splits into three panels plus floating tools:
 
 1. **Left Sidebar (Campaign Tools & Navigation):**
-   * **Codex:** Opens the campaign-scoped World/Character reference sheet.
+   * **Codex:** Opens the campaign-scoped World/Character reference sheet (including **Major Characters**, which surfaces your active persona's portrait, tagline, and photo album alongside campaign NPCs).
    * **Party:** Directly below **Codex** (always clickable throughout a campaign, including collapsed icon-rail mode), opens the **Party Management** modal—focused on **Your Party** (invite co-located NPCs, kick, leave, disband, or relocate members) alongside **NPC Parties** (create co-located NPC groups with a randomly elected leader, inspect goals, or disband them out-of-character) and quick solo-character relocation.
 2. **Chat Stage (Center):**
-   * **Message Stream:** Displays your turns, collapsible **Arrival Visuals** / first-visit description cards (click images to enlarge), optional expandable **Cognition** panels (`<recall>`, `<feeling>`, `<want>`, `<plan>`), **Narrator** cards, **Party Action** badges, **d20 Dice Roll** outcome badges, **Directed Whisper** indicators, and **Agent Changes** summaries.
+   * **Message Stream:** Displays your turns (with your persona's primary portrait shown beside non-cue prompts when configured), collapsible **Arrival Visuals** / first-visit description cards (click images to enlarge), optional expandable **Cognition** panels (`<recall>`, `<feeling>`, `<want>`, `<plan>`), **Narrator** cards, **Party Action** badges, **d20 Dice Roll** outcome badges, **Directed Whisper** indicators, and **Agent Changes** summaries.
    * **Action Composer:** Text area with **Magic Wand** draft enhancement, `/` slash command autocomplete (with highlighted inline command pills, Stage-2 `/party` subcommands, syntax hints, and an above-composer `/help` reference tray), `@Character:` mention picker (plus scoped `@` suggestions for `/party`), **Exits** quick-travel flyout, **Narrator** director menu, **Director Choices** tray, and **Auto / Forced / Disabled** d20 toggle.
    * **Turn Actions:** Edit/re-branch from an earlier user message, swipe/regenerate responses, or delete the last turn.
 3. **Live Inspector (Right Sidebar):**

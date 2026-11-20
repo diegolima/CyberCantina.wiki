@@ -50,7 +50,10 @@ Give the wizard a world name, genre/tone, core premise, starting hub concept, an
 
 Personas let you play as specific protagonists across campaigns without rewriting prompts manually.
 
-In `PersonaEditorModal` (**Base**, **Appearance**, **Lore**, **Inventory** tabs):
+In `PersonaEditorModal` (**Base**, **Appearance**, **Media**, **Lore / Secrets**, **Inventory** tabs):
+* **Base:** Name, **Tagline** (a one-line quick reference shown on the Home picker, campaign setup, and World Codex without spending extra LLM prompt tokens), demographics (`species`, `age` with secret toggle, `sex`, `pronouns`), `persona_bio`, and `tags`.
+* **Appearance:** Metric **Height** (with `cm` quick-select chips) and **Distinctive Features** chips (for body build, eyes, hair, scars, tattoos, and cyberware).
+* **Media (Save-First Portrait & Photo Album):** Once a persona has been saved (excluding the read-only system default `"User"` persona), upload a single square-cropped **Primary Portrait** (`512px` WebP, displayed on the Home card, picker, World Codex, and to the right of your prompts in chat) plus a **Photo Album** (`gallery`, up to `1920px` WebP with optional captions and lightbox inspection). Replaced or deleted persona images stay preserved on disk as long as any existing campaign's frozen persona snapshot still references them.
 * **Public vs. Secret Identity:** Mark your **Age** (`age_is_secret`), specific **Equipped / Carried Items** (`is_secret`), or **Persona Lore Entries** (`is_secret`) as hidden, with optional `trigger_keywords`.
 * **How Secrets Work In-Play:** NPCs only learn secret persona details when:
   1. You explicitly reveal them in a turn (`detect_persona_disclosures`, while **present in the same room** — solitary actions do not leak secrets to off-screen NPCs), OR
