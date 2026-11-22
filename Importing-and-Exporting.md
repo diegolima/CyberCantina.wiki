@@ -33,13 +33,27 @@ Click **Export** on the Home screen to open the **Export Bundle** modal:
 * Dependency helpers detect linked worlds or resident characters so you do not accidentally leave required context behind.
 * Toggle **Include world media** (enabled by default when worlds are selected) to bundle or omit world images and cleanly strip location/container image links when omitted.
 * Toggle **Include videos** (disabled by default) to opt in to packaging image-linked videos across your selected entities. When enabled, all linked videos on selected entities are auto-selected in an **Included Videos** checklist (with sizes and links to their parent photo) so you can uncheck individual videos you want to omit.
-* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly from their inspector sheets (`/api/export/character/{id}` and `/api/export/world/{id}` with `include_characters`, `include_media`, and `include_videos` options).
+* Toggle **Password-protect `.zcc` archive** (optional) to encrypt the entire archive with **Argon2id + chunked AES-256-GCM** so inner filenames, manifests, stories, and media remain confidential at rest and in transit.
+* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly from their inspector sheets (`/api/export/character/{id}` and `/api/export/world/{id}` with `include_characters`, `include_media`, `include_videos`, and optional `password` via `POST`).
 
-### Inspecting & Importing a `.zcc` Bundle
+### Exporting & Importing Running Campaigns (`.zcc` v2)
+You can export an in-progress campaign either from the **Export Campaign** button in the active campaign sidebar or from the **Export** icon on any campaign row in the Home **Campaigns** picker (`POST /api/export/campaign/{campaign_id}`):
+* **What is preserved:** Base world, participating characters (including Copy-on-Write snapshots), persona state, turn trees, sibling swipes, bookmarks, episodic summaries, CARE affective states, memories, spatial/lore overrides, and media.
+* **Timeline Scope:** Choose between **Full timelines** (all alternative branches and unfollowed swipes—ideal for backups and migrations) or **Currently active timeline only** (prunes unfollowed swipes, alternate branches, branch-only summaries/memories, and characters who only joined on other branches).
+* **Strip player-added bookmark comments** (disabled by default): Clears personal `user_note` bookmark annotations while keeping structural bookmark pins intact.
+* **Password protection** (optional): Encrypts the campaign archive with Argon2id + AES-256-GCM.
+* **Importing a campaign:**
+  * Campaign imports always use **`copy` semantics** (creating a new campaign instance without overwriting existing campaigns).
+  * By default, **"Import base world, characters & persona as standalone library items"** is **unchecked**: the campaign's base world and characters remain private to that campaign (not cluttering your galleries, automatically cleaned up if you later delete the campaign, while still allowing you to re-export the campaign), and the persona runs from its campaign snapshot. Check the box if you also want the base world, characters, and persona added to your standalone libraries.
+  * Vector memories automatically reuse embeddings when both servers share the same embedding model, or re-embed transparently when moving between different embedding providers.
+
+### Inspecting, Unlocking & Importing a `.zcc` Bundle
 When you upload or drop a `.zcc` archive:
-1. **Staged Inspection (`POST /api/import/inspect`):**
-   * Validates archive safety (ZIP entry cap of `250`, uncompressed size cap of `100 MB`—`500 MB` when streaming archives containing videos—and path traversal protection).
-   * Previews all Worlds, Characters, Personas, image/video counts & total sizes, and any ID/name conflicts with your existing library.
+1. **Password Unlock (Encrypted `.zcc` only):**
+   * Encrypted archives display a **Password-Protected Archive** prompt before revealing any inner entity names or counts. Enter the password to unlock (`POST /api/import/unlock`); a mistyped password lets you retry without re-uploading the file (subject to rate limiting).
+2. **Staged Inspection (`POST /api/import/inspect`):**
+   * Validates archive safety (ZIP entry cap of `500`, uncompressed size cap of `1 GB`, default upload cap of `100 MB`, and path traversal protection).
+   * Previews all Campaigns, Worlds, Characters, Personas, image/video counts & total sizes, and any ID/name conflicts with your existing library.
    * Use the **Import media** control with nested **Images** and **Videos** checkboxes to control what media is imported (checking **Videos** automatically checks **Images** because linked videos require their parent photo; unchecking **Images** unchecks **Videos**).
    * If server administrators have disabled image or video uploads for standard users, importing `.zcc` archives surfaces a warning and skips disallowed media binaries while still importing allowed entities cleanly (administrator accounts are exempt).
 2. **Conflict Resolution (`POST /api/import/commit`):**
