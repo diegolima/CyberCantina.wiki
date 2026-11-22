@@ -119,7 +119,8 @@ CyberCantina supports both **player-led parties** (you + 1 or more companions) a
 ## 6. Quick Travel, Editing & Branching
 
 * **Exits Flyout (`Exits (N)`):** Click any connected destination to step directly along that edge (locked/hidden exits automatically use `auto` dice mode unless forced). Exit messages adapt automatically based on whether co-located party companions are traveling with you (`"Let's head..."` when in a co-located party, `"I head..."` when alone).
-* **Edit / Swipe / Delete:** Hover over turns to edit your prompt & re-branch (non-destructively creating a sibling branch on the Turn Tree), regenerate an AI response, or delete the last user turn and its swipes. Active parties are snapshotted per turn, so swiping, branching, or deleting rewinds party membership cleanly.
+* **Branch from Previous Turns (`Branch`):** Every earlier turn card on your active timeline—including **Turn #0 (Opening Scene)** once you reach Turn #1—includes a **Branch** button (standalone map-move arrival cards do not show a card-level Branch button). Clicking **Branch** rewinds the active timeline to that turn without deleting your existing continuation, displays an inline rewind banner (with an **Open Branch Graph** shortcut), and focuses the composer so your next prompt starts a new timeline branch.
+* **Edit / Swipe / Branch-Safe Delete:** Use **Edit** on the latest turn to revise your prompt into a new sibling turn, **Swipe** on any non-root turn to regenerate a response from its parent state, or **Delete** on a true leaf turn to undo it and any childless same-prompt swipes without touching sibling or descendant branches (deletion is automatically disabled on interior turns that have descendant timelines). Active parties are snapshotted per turn, so swiping, branching, or deleting rewinds party membership cleanly.
 
 ---
 

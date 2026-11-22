@@ -42,20 +42,26 @@ Each campaign participant appears in a collapsible row showing name, party badge
 
 ---
 
-## 4. Story (Zone 2 Episodic Summaries)
-Displays compressed multi-turn narrative chunks once active history exceeds your `working_memory_turns` threshold (`12` turns by default, compressing slices of `episodic_chunk_size`, `6` turns by default). Summaries are branch-scoped—rewinding rolls them back automatically.
+## 4. Story Modal (`Summary` & `Timelines` / Branch Graph)
+Open **Story** from the left sidebar (between **Codex** and **Party**, in both expanded and collapsed icon-rail modes)—or click **Open Branch Graph** from the in-stage rewind banner—to access your campaign's narrative overview and timeline tree in a dedicated modal with two categories:
+
+### Summary Tab (Zone 2 Episodic Summaries)
+Displays compressed multi-turn narrative chunks for the **currently active timeline branch** once active history exceeds your `working_memory_turns` threshold (`12` turns by default, compressing slices of `episodic_chunk_size`, `6` turns by default). Summaries are branch-scoped—rewinding or switching timelines updates them automatically.
+
+### Timelines Tab (**Branch Graph**)
+Displays your campaign's timelines as an interactive **pan/zoom SVG directed tree** (**Branch Graph**) with toolbar controls for **Zoom In/Out**, **Fit**, **Active** (center on the active turn), and an optional **Show swipes** toggle:
+
+* **Clean Unfollowed Swipe Filtering:** Swipes generated with the same prompt that were never followed up on (for example, `#2a–#2c` after continuing from `#2d`) are visually hidden by default to keep the graph uncluttered. They remain saved in the campaign—click the `+N swipes` badge on a node (or **Show N unfollowed swipes** in the detail bar) to expand them inline, or switch to a swipe on its turn card and branch from it to promote it onto the graph. Distinct-prompt alternate branches always stay visible.
+* **Turn Descriptions & Waypoints:** Turns with a notable event summary display that `★` summary directly on the graph node; other turns fall back to their prompt or `[Opening Scene]`. Standalone map moves (`__arrival__`) appear as compact location waypoint pills preserving lineage continuity.
+* **Path Highlighting & Node Detail Bar:** Click any node to highlight the directed lineage path from **Turn #0** to that node and inspect its summary, prompt, timestamp, location, and prose preview in the bottom detail bar:
+  * **Zoom to moment** *(active timeline only)*: Closes the modal and smoothly scrolls the chat stream directly to that turn card with a brief highlight pulse. (Hidden for nodes on alternate timelines.)
+  * **Switch to this timeline** *(alternate branch tips & single-tip alternate interiors)*: Checks out that alternate timeline's latest turn (`POST /api/campaigns/{id}/checkout`), closes the modal, and scrolls to the latest turn so you can continue playing from there. (Double-clicking an alternate branch tip also switches immediately.)
+  * **Branch from here** *(any interior turn)*: Rewinds to that turn without deleting existing continuations, closes the modal, and focuses the composer so your next prompt starts a new branch.
+* World Clock, room positions, improvised rooms, inventories, CARE emotional states, parties, episodic summaries, and vector memories all switch atomically when changing timelines.
 
 ---
 
-## 5. Timeline Branches (Turn Tree Checkout)
-Shows the full acyclic **Turn Tree** for the campaign, highlighting the currently checked-out branch and `Active Leaf` node, with a live search bar once a campaign grows past 4 turns.
-
-* Click **any turn node** (earlier on the active branch or on a sibling swipe branch) to check out that timeline instantaneously (`POST /api/campaigns/{id}/checkout`).
-* World Clock, room positions, improvised rooms, inventories, CARE emotional states, episodic summaries, and vector memories all switch atomically to match that node's branch.
-
----
-
-## 6. Internals (Scene Flags, RAG Recall & Lore Index)
+## 5. Internals (Scene Flags, RAG Recall & Lore Index)
 For tuning and debugging campaigns:
 
 * **Scene Flags:** Displays active tactical/environmental scene flags (e.g., `"alarm tripped"`, `"vault door ajar"`), capped by `max_scene_flags` via sliding FIFO.
