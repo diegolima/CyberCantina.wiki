@@ -42,8 +42,8 @@ Each campaign participant appears in a collapsible row showing name, party badge
 
 ---
 
-## 4. Story Modal (`Summary` & `Timelines` / Branch Graph)
-Open **Story** from the left sidebar (between **Codex** and **Party**, in both expanded and collapsed icon-rail modes)—or click **Open Branch Graph** from the in-stage rewind banner—to access your campaign's narrative overview and timeline tree in a dedicated modal with two categories:
+## 4. Story Modal (`Summary`, `Timelines` & `Bookmarks`)
+Open **Story** from the left sidebar (between **Codex** and **Party**, in both expanded and collapsed icon-rail modes)—or click **Open Branch Graph** from the in-stage rewind banner—to access your campaign's narrative overview, timeline tree, and bookmarked moments in a dedicated modal with three categories:
 
 ### Summary Tab (Zone 2 Episodic Summaries)
 Displays compressed multi-turn narrative chunks for the **currently active timeline branch** once active history exceeds your `working_memory_turns` threshold (`12` turns by default, compressing slices of `episodic_chunk_size`, `6` turns by default). Summaries are branch-scoped—rewinding or switching timelines updates them automatically.
@@ -56,13 +56,21 @@ Displays your campaign's timelines as an interactive **pan/zoom SVG directed tre
   * **Auto-Expand Around Active Tip:** Whenever your active timeline's current tip sits inside a summarized episode (for example, after rewinding into an earlier chapter via **Branch**), that episode opens **expanded** automatically.
   * **Spoiler-Safe `"Episode in Progress"` & Alternate Summary Switcher:** Summary nodes display the **active timeline's** summary by default. If another timeline already summarized that span while your active timeline hasn't reached that summary yet, the card reads **"Episode in Progress"** and offers **`‹ ›`** chevron controls (**View alternate timeline summary**) on the node and in the detail bar to cycle through available alternate-timeline summaries without leaving your current branch.
   * **Branching Inside Summarized Episodes:** If one or more timelines branched from turns inside a collapsed episode, all branching timelines remain visible originating from the summary node with **`from #N`** edge origin badges; expanding the episode re-anchors each branch directly to its exact originating turn.
-* **Clean Unfollowed Swipe Filtering:** Swipes generated with the same prompt that were never followed up on (for example, `#2a–#2c` after continuing from `#2d`) are visually hidden by default to keep the graph uncluttered. They remain saved in the campaign—click the `+N swipes` badge on a node (or **Show N unfollowed swipes** in the detail bar) to expand them inline, or switch to a swipe on its turn card and branch from it to promote it onto the graph. Clicking **Show swipes** in the toolbar automatically expands any collapsed episode containing hidden swipes. Distinct-prompt alternate branches always stay visible.
-* **Turn Descriptions & Waypoints:** Turns with a notable event summary display that `★` summary directly on the graph node; other turns fall back to their prompt or `[Opening Scene]`. Standalone map moves (`__arrival__`) appear as compact location waypoint pills preserving lineage continuity.
-* **Path Highlighting & Node Detail Bar:** Click any node to highlight the directed lineage path from **Turn #0** to that node and inspect its summary, prompt, timestamp, location, and prose preview in the bottom detail bar:
+* **Clean Unfollowed Swipe Filtering:** Swipes generated with the same prompt that were never followed up on (for example, `#2a–#2c` after continuing from `#2d`) are visually hidden by default to keep the graph uncluttered. They remain saved in the campaign—click the `+N swipes` badge on a node (or **Show N unfollowed swipes** in the detail bar) to expand them inline, or switch to a swipe on its turn card and branch from it to promote it onto the graph. Clicking **Show swipes** in the toolbar automatically expands any collapsed episode containing hidden swipes. **Bookmarked** swipes and distinct-prompt alternate branches always stay visible on the graph.
+* **Turn Descriptions, Bookmarks & Waypoints:** Node descriptions follow the priority **personal bookmark note** (purple text, when bookmarked) → **`★` notable event summary** (amber) → turn prompt or `[Opening Scene]`. Bookmarked turn nodes display a purple **Bookmark** icon in their top-left header, and collapsed episode summary nodes containing bookmarked turns display a purple bookmark count pill in their top row. Standalone map moves (`__arrival__`) appear as compact location waypoint pills preserving lineage continuity (Turn #0 and map-move turns cannot be bookmarked).
+* **Path Highlighting & Node Detail Bar:** Click any node to highlight the directed lineage path from **Turn #0** to that node and inspect its notable summary, personal bookmark note, prompt, timestamp, location, and prose preview in the bottom detail bar:
   * **Zoom to moment** *(active timeline only)*: Closes the modal and smoothly scrolls the chat stream directly to that turn card with a brief highlight pulse. (Hidden for nodes on alternate timelines.)
   * **Switch to this timeline** *(alternate branch tips & single-tip alternate interiors)*: Checks out that alternate timeline's latest turn (`POST /api/campaigns/{id}/checkout`), closes the modal, and scrolls to the latest turn so you can continue playing from there. (Double-clicking an alternate branch tip also switches immediately.)
   * **Branch from here** *(any interior turn)*: Rewinds to that turn without deleting existing continuations, closes the modal, and focuses the composer so your next prompt starts a new branch.
 * World Clock, room positions, improvised rooms, inventories, CARE emotional states, parties, episodic summaries, and vector memories all switch atomically when changing timelines.
+
+### Bookmarks Tab
+Lists all bookmarked turns across every timeline and swipe in the campaign, ordered by **Turn #** (`depth_index`) with sibling swipe/creation order as a tie-breaker:
+
+* **Live Note Keyword Filter:** Type space-separated keywords into the search bar to live-filter bookmarks by words inside their personal notes (`user_note`). Clear the filter to view all bookmarked turns again.
+* **Jump or Focus on Click:**
+  * Clicking a bookmark on your **active timeline** closes the Story modal and smoothly scrolls the chat feed directly to that turn card.
+  * Clicking a bookmark on an **alternate branch or swipe** switches to the **Timelines** tab, automatically expands any collapsed episode containing that turn, selects the node, and centers the Branch Graph on it so you can inspect it or click **Switch to this timeline**.
 
 ---
 
