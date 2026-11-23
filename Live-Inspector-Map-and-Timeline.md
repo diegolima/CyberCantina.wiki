@@ -42,11 +42,18 @@ Each campaign participant appears in a collapsible row showing name, party badge
 
 ---
 
-## 4. Story Modal (`Summary`, `Timelines` & `Bookmarks`)
-Open **Story** from the left sidebar (between **Codex** and **Party**, in both expanded and collapsed icon-rail modes)—or click **Open Branch Graph** from the in-stage rewind banner—to access your campaign's narrative overview, timeline tree, and bookmarked moments in a dedicated modal with three categories:
+## 4. Story Modal (`Summary`, `Major Events`, `Timelines` & `Bookmarks`)
+Open **Story** from the left sidebar (between **Codex** and **Party**, in both expanded and collapsed icon-rail modes)—or click **Open Branch Graph** from the in-stage rewind banner—to access your campaign's narrative overview, chronological major events, timeline tree, and bookmarked moments in a dedicated modal with four tabs:
 
 ### Summary Tab (Zone 2 Episodic Summaries)
 Displays compressed multi-turn narrative chunks for the **currently active timeline branch** once active history exceeds your `working_memory_turns` threshold (`12` turns by default, compressing slices of `episodic_chunk_size`, `6` turns by default). Summaries are branch-scoped—rewinding or switching timelines updates them automatically.
+
+### Major Events Tab
+Lists permanent **world-changing** and **location-changing** milestones automatically recorded by the Phase 5 World Clerk along your **currently active timeline branch**, in strict chronological order:
+
+* **Expandable Chronicle Cards:** Click any entry (`YYYY-MM-DD - Evocative title`) to expand its full summary, involved characters/personas, location or world scope badge, keyword tags, and—for location-changing events—a preview of the applied location description and environmental tag updates. Click **Jump to Turn #N** to scroll the chat stream directly to the originating turn.
+* **World vs. Location Scope:** World-changing events (e.g., assassinating a ruler, faction collapse, cataclysm) are stored as branch-safe **World Codex (`history`)** entries with a reference to the location where they occurred. Permanent location-changing events (e.g., draining a swamp into a dry forest, raising a plaza monument) revise the location's branch-scoped description and environmental tags directly so future turns stay consistent without contradicting authored room descriptions.
+* **GM Mode Correction (`Unlock Lore & Secrets (GM Mode)`):** When **Unlock Lore & Secrets (GM Mode)** is enabled in **World Settings**, expanded Major Events expose inline **Edit** and **Delete** (or **Delete & Revert** for location changes) controls so you can fix or undo any Clerk hallucination cleanly.
 
 ### Timelines Tab (**Branch Graph**)
 Displays your campaign's timelines as an interactive **pan/zoom SVG directed tree** (**Branch Graph**) with toolbar controls for **Expand/Collapse episodes**, **Show swipes** (when unfollowed swipes exist), **Zoom In/Out**, **Fit**, and **Active** (center on the active turn):

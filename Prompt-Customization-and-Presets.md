@@ -44,7 +44,7 @@ Inside the Prompt Presets Manager, prompts are organized into four roles (`promp
 
 ### Auxiliary
 * `clerk_pre_turn_system` — Phase 1 pre-turn analyzer (sentiment, subtext, entity mentions, RAG queries, spatial intent, d20 check detection, speaker ordering).
-* `clerk_post_turn_system` — Phase 5 global World Clerk (elapsed minutes, world timestamp, scene flags, room transitions, improvised locations).
+* `clerk_post_turn_system` — Phase 5 global World Clerk (elapsed minutes, world timestamp, scene flags, room transitions, improvised locations, prose-grounded secret lore reveal detection, and permanent world/location Major Event logging).
 * `clerk_episodic_summary_system` — Zone 2 episodic chunk compressor (`clerk_episodic_summary_system`).
 * `clerk_turn_bookmark_summary_system` — Single-turn bookmark note summarizer triggered by the note Magic Wand (`clerk_turn_bookmark_summary_system`, receives the immediate parent turn as read-only context).
 * `clerk_arbitration_system` — Two-tier inventory dispute referee when multiple characters claim the same item.

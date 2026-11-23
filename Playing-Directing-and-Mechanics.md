@@ -125,6 +125,10 @@ CyberCantina supports both **player-led parties** (you + 1 or more companions) a
   * **Toggle & Retention:** Click the bookmark icon to toggle bookmark status. Un-bookmarking hides your note from the turn card and Timeline while retaining it in storage—if you bookmark that turn again later, your saved note reappears intact.
   * **Personal Notes (Never Sent to the AI):** Bookmarked turns show a purple bookmark note bar in the card footer (displayed below any amber `★` notable event summary). Click **+ Add bookmark note** or **Edit** to write an out-of-character label or reminder; personal notes are strictly excluded from LLM prompts and vector memory.
   * **Clerk Magic Wand Summary:** Inside the note editor, click the **Magic Wand** button to ask your **Clerk** model for an objective 1-sentence summary of that turn (passing the immediate previous turn as read-only context to resolve names and pronouns), with **Undo** support before saving.
+* **Secret Discovery & Major Events:**
+  * Location and Level 1 Container `secret` entries stay hidden across the Codex and Map Inspector until the Phase 5 Clerk detects that their substance was actually revealed in public turn prose (branch-safe—rewinding before the reveal hides them again).
+  * When a permanent world-changing event occurs, the Phase 5 Clerk records a dated `history` entry in your campaign's World Codex (`YYYY-MM-DD - Evocative title`); when a permanent physical/regime change alters a location, the Clerk updates that location's branch-scoped description and environmental tags. Both appear chronologically under **Story → Major Events**.
+  * Need to add mid-campaign lore, inspect hidden secrets, edit visited location descriptions, or fix a Clerk hallucination? Enable **Unlock Lore & Secrets (GM Mode)** under **World Settings** (campaign-only, branch-safe, never modifies the base world).
 
 ---
 
