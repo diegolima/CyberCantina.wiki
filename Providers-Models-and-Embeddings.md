@@ -57,14 +57,14 @@ Both browser providers keep CyberCantina's full 5-phase turn pipeline, KV-cache 
 
 ## 2. Assigning Models: Actor vs. Clerk
 
-Open **Admin Settings → Models** (or **Profile → Preferences → Models** when per-user overrides are permitted).
+Open **Admin Settings → Models** (or **Profile → Preferences → Models** when per-user overrides are permitted). Each provider's configured color tag (`Neutral`, `Cyan`, `Purple`, `Indigo`, or `Bronze`) carries through into turn card **Prose Model Pills** so you can tell at a glance which provider generated each response.
 
 CyberCantina divides turn work across two LLM roles:
 
-1. **Actor**
-   * Generates in-character narrative prose (Phase 4) and Narrator responses, plus character/world wizards, SillyTavern distillation, and bio/persona trait extraction.
+1. **Actor** *(Feather icon)*
+   * Generates in-character narrative prose (Phase 4) and Narrator responses, plus character/world wizards, SillyTavern distillation, and bio/persona trait extraction. *(The Brain icon is reserved across the interface for character Cognition.)*
    * Typically uses a creative 7B–70B+ prose model with moderate-to-high temperature (default `0.8`, `max_tokens: 1024`, Ollama `num_ctx: 12k`).
-2. **Clerk**
+2. **Clerk** *(CPU icon)*
    * Handles Phase 1 pre-turn analysis (intent, spatial checks, entity queries, dice triggers, speaker selection), Phase 3 character `<cognition>`, Phase 5 post-turn world clock/state updates, inventory arbitration, episodic summarization, and Magic Wand enrichment.
    * Uses low temperature (default `0.2`, `max_tokens: 768`, Ollama `num_ctx: 8k`) and structured JSON Schema output (`format` on Ollama, `response_format` on OpenAI-compatible endpoints).
    * Can run on a fast small language model (e.g., `qwen2.5:3b` or `llama3.2:3b`), optionally **offloaded entirely to CPU** so your GPU VRAM stays dedicated to the Actor!
