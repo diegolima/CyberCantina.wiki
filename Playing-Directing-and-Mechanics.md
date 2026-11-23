@@ -148,6 +148,11 @@ Need to recap earlier events, ask about world lore, check your party's equipment
 * **Unified Spoiler Safety (`Unlock Lore & Secrets`):**
   * **Spoiler-Safe (default):** When **World Settings → Unlock Lore & Secrets (GM Mode)** is **Off**, unrevealed `secret` lore, unvisited locations/containers, and private character `<cognition>` / internal motivations are hidden from Neuromancer's context, retrieval, and `@` search (already-discovered secrets remain visible).
   * **GM Mode Unlocked:** When **Unlock Lore & Secrets (GM Mode)** is **On**, Neuromancer displays a **GM Mode · Secrets Unlocked** pill and can openly discuss hidden secrets, unvisited locations, and NPC inner thoughts.
+* **Drafting World Codex Entries from GM Talk (Human-Confirmed):**
+  * Want to record a newly encountered threat, artifact, faction, or figure discussed with Neuromancer? Click **`Draft Codex`** on any Neuromancer reply (or ask explicitly in chat, e.g., *"Add that to the codex"*). Exploratory questions like *"What would be a reasonable entry to add to the codex?"* stay pure Q&A without generating unwanted proposals.
+  * Neuromancer drafts a structured World Codex entry (`Title`, `Category` across `History`, `Culture`, `Faction`, `Figure`, `Rumor`, `Threat`, `Artifact`, keyword tags, and clean in-universe prose stripped of OOC turn numbers) inside an inline confirmation card.
+  * Review and edit any field deterministically—no extra LLM calls—and check duplicate warnings before clicking **`Confirm & Add to Codex`** (or **`Cancel`**).
+  * **Permissions & Branch Safety:** Campaign owners can add new campaign-scoped World Codex entries (and update campaign-authored entries) even while **Unlock Lore & Secrets (GM Mode)** is **Off**; overwriting pre-existing base-world Codex entries still requires **GM Mode** enabled. Confirmed entries save strictly to the active timeline branch and are indexed immediately for future RAG recall.
 
 ---
 
