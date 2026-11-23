@@ -78,6 +78,8 @@ CyberCantina divides turn work across two LLM roles:
 * **Character Agent Dispatch Mode (`agent_dispatch_mode`)**:
   * **`sequential`** (default): Runs multi-character cognition and post-turn state agents one by one. Best for single-GPU local servers (like Ollama) to avoid queue timeouts.
   * **`parallel`**: Dispatches character agents concurrently via `asyncio.gather`. Best for cloud APIs or multi-slot vLLM/llama.cpp servers.
+* **GM Talk Role & Agentic Tools (`Profile → Preferences → Behavior → GM Talk`)**:
+  * Point **GM Model Role** at **Clerk** and enable **GM Agentic Tools** to keep a prose-tuned **Primary** model writing narrative turns while a tool-capable **Clerk** (such as `qwen3`, `gemma4`, or an OpenRouter/OpenAI-compatible model) handles live Codex/turn lookups and conversational World Codex proposals in **Neuromancer**. Providers without native tool calling (**WebGPU**, **AI Horde**) and non-tool chat templates automatically fall back to standard single-shot GM Talk mode with an inline notice.
 
 ### Crucial Tip for Local Ollama Setups
 

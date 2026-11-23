@@ -153,6 +153,11 @@ Need to recap earlier events, ask about world lore, check your party's equipment
   * Neuromancer drafts a structured World Codex entry (`Title`, `Category` across `History`, `Culture`, `Faction`, `Figure`, `Rumor`, `Threat`, `Artifact`, keyword tags, and clean in-universe prose stripped of OOC turn numbers) inside an inline confirmation card.
   * Review and edit any field deterministically—no extra LLM calls—and check duplicate warnings before clicking **`Confirm & Add to Codex`** (or **`Cancel`**).
   * **Permissions & Branch Safety:** Campaign owners can add new campaign-scoped World Codex entries (and update campaign-authored entries) even while **Unlock Lore & Secrets (GM Mode)** is **Off**; overwriting pre-existing base-world Codex entries still requires **GM Mode** enabled. Confirmed entries save strictly to the active timeline branch and are indexed immediately for future RAG recall.
+* **GM Agentic Tools (Optional Native Tool Calling):**
+  * **Opt-In Capability Toggle:** Open **Profile → Preferences → Behavior → GM Talk** and enable **GM Agentic Tools** (disabled by default for maximum compatibility with prose-only models).
+  * **Keep Prose on Primary + Tools on Clerk:** Set **GM Model Role** to **Clerk** in the same card to keep a pure creative-writing model on **Primary** while letting a tool-capable **Clerk** model power Neuromancer—no third model configuration slot needed.
+  * **Read-Only Campaign Lookups:** When enabled on a supported model/provider, Neuromancer can autonomously search/read active-branch **World Codex** entries, search or retrieve earlier **turn ranges**, and inspect permitted **characters**, **persona**, and visited **locations/containers**—strictly obeying your **Unlock Lore & Secrets (GM Mode)** spoiler boundaries and showing live status indicators (*Searching World Codex…*, *Checking Turns…*) while working.
+  * **Conversational Codex Proposals & Safe Fallback:** Neuromancer can propose up to **3** editable World Codex cards per turn conversationally without ever modifying the database until you click **Confirm & Add to Codex**. The model pill displays **`· Tools`** when active; if a model or provider rejects native tool calls (including **WebGPU** and **AI Horde**), CyberCantina displays an inline notice and automatically falls back to standard GM Talk mode.
 
 ---
 
