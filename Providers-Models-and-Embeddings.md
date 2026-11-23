@@ -123,7 +123,7 @@ Under the **Semantic Vectors & Memory** card in **Admin Settings → Models**:
 
 ### 3-Tier Memory, LOD & Recall Budget Thresholds
 
-All 6 LOD and recall budget controls below (plus `Max Scene Flags` and `Working Turns`) can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory**, and tuned per user (auto-saved on change, with per-field reset icons) across the **Recent Dialogue**, **Story Recaps**, **Long-Term Recall**, and **Scene State & Turn Engine** cards in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
+All 6 LOD and recall budget controls below (plus `Max Scene Flags`, `Working Turns`, and **GM Talk** settings) can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory**, and tuned per user (auto-saved on change, with per-field reset icons) across the **Recent Dialogue**, **Story Recaps**, **Long-Term Recall**, **Scene State & Turn Engine**, and **GM Talk** cards in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
 
 | Setting | Default | Range | Effect |
 | :--- | :---: | :---: | :--- |
@@ -138,6 +138,9 @@ All 6 LOD and recall budget controls below (plus `Max Scene Flags` and `Working 
 | **Zone 4 Prose Recall Budget (tok)** | `450` | `100–2000` | Token budget for mixed `full`/`short` recalled memories in Zone 4 Actor prompts (Rank 0 always `full`). |
 | **Phase 3 Cognition Recall Budget (tok)** | `220` | `60–1000` | Token budget for mixed `full`/`short` recalled memories in Phase 3 Character Cognition (with up to 2 personal `character_shard` slots reserved). |
 | **RAG Top-K** (`memory_config.rag_top_k`) | `4` | `1–15` | Base retrieval count (dynamically adjusted by RRF lexical/embedding consensus) for hybrid vector + BM25/IDF recall. |
+| **GM Model Role** (`gm_model_role`) | `primary` | `primary` \| `clerk` | Selects whether **Neuromancer** (GM Talk) runs on your **Primary (Actor)** or **Clerk** profile (preserving `context_size` to avoid Ollama reloads; supports **Browser Ollama** and **WebGPU**). |
+| **GM Temperature** (`gm_temperature`) | `0.5` | `0.0–2.0` | Sampling temperature used specifically for out-of-character GM Talk responses. |
+| **GM Max Tokens** (`gm_max_tokens`) | `1024` | `128–4096` | Maximum output tokens per GM Talk reply. |
 
 For guidance on matching `N`, `K`, prompt presets, and `max_tokens` to your Ollama `num_ctx`, see [Context Sizing & Performance](Context-Sizing-and-Performance).
 

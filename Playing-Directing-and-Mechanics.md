@@ -52,6 +52,8 @@ When you want pure environmental narration, time passage, or external events wit
 
 > Narrator turns never trigger d20 dice rolls and run with a neutral narrator system prefix (`narrator_zone1_system`).
 
+* **`/gm [question]` (`gm`, alias `/neuromancer`):** Opens **GM Talk (Neuromancer)** out of character—or, when followed by text (e.g., `/gm What happened in @Turn 2?`), sends the question immediately without spending a turn.
+
 ---
 
 ## 3. Director Choices (`/choice`)
@@ -129,6 +131,23 @@ CyberCantina supports both **player-led parties** (you + 1 or more companions) a
   * Location and Level 1 Container `secret` entries stay hidden across the Codex and Map Inspector until the Phase 5 Clerk detects that their substance was actually revealed in public turn prose (branch-safe—rewinding before the reveal hides them again).
   * When a permanent world-changing event occurs, the Phase 5 Clerk records a dated `history` entry in your campaign's World Codex (`YYYY-MM-DD - Evocative title`); when a permanent physical/regime change alters a location, the Clerk updates that location's branch-scoped description and environmental tags. Both appear chronologically under **Story → Major Events**.
   * Need to add mid-campaign lore, inspect hidden secrets, edit visited location descriptions, or fix a Clerk hallucination? Enable **Unlock Lore & Secrets (GM Mode)** under **World Settings** (campaign-only, branch-safe, never modifies the base world).
+
+---
+
+## 7. GM Talk ("Neuromancer") — Out-of-Character Assistant
+
+Need to recap earlier events, ask about world lore, check your party's equipment, or brainstorm without advancing the story clock or triggering character reactions? Click **Talk to GM** (immediately to the left of **Narrator** in the composer footer) or type `/gm` (or `/gm <question>` to send immediately).
+
+* **~50% Slide-Out & Unified Prompt Area:** Opening **Talk to GM** raises a bottom-up slide-out drawer covering roughly 50% of the main chat window (leaving your recent story turns visible above, with an expand toggle if you want more room) and switches the main prompt bar into **GM Mode**—replacing story buttons with **Browse @**, **Minimize**, and **Ask GM** / **Stop** while preserving any unfinished in-character draft until you return. Click outside the slide-out/prompt bar, click **Minimize**, or press `Escape` to collapse it with a smooth minimize animation (in-flight replies continue streaming in the background).
+* **Zero-Mutation & Branch-Safe:** Conversations with **Neuromancer** never write campaign turns, advance the clock, or alter character/world state. History is saved per timeline branch (`Clear Chat` resets only the active branch back to Neuromancer's initial greeting).
+* **Grounded Default Context + Hybrid Lore Retrieval:** Neuromancer automatically sees your active branch's last `N` verbatim turns, current location/container, player persona, and active party, supplemented by automatic hybrid lore/episodic retrieval.
+* **`@` Mention Live Search:** Type `@` (or click **Browse @**) while in GM Mode to open the **Browse** popover (`Characters`, `Lore`, `Locations`, `Containers`, `Turns`):
+  * Select a category (or press `Enter`/`Tab`) to filter within that category (`@characters:`, `@lore:`, `@locations:`, `@containers:`, `@turns:`), or keep typing right after `@` to live-search across all categories.
+  * For **Turns**, Neuromancer lists active-branch turns reverse-chronologically with previews so you can jump straight to `@Turn 2` by number or keyword.
+  * Keyboard shortcuts: `↑`/`↓` to navigate, `Enter`/`Tab` to select, `Backspace` on an empty `@category:` prefix to pop back to **Browse**, and `Escape` to close the popover first (or minimize the slide-out when no popover is open).
+* **Unified Spoiler Safety (`Unlock Lore & Secrets`):**
+  * **Spoiler-Safe (default):** When **World Settings → Unlock Lore & Secrets (GM Mode)** is **Off**, unrevealed `secret` lore, unvisited locations/containers, and private character `<cognition>` / internal motivations are hidden from Neuromancer's context, retrieval, and `@` search (already-discovered secrets remain visible).
+  * **GM Mode Unlocked:** When **Unlock Lore & Secrets (GM Mode)** is **On**, Neuromancer displays a **GM Mode · Secrets Unlocked** pill and can openly discuss hidden secrets, unvisited locations, and NPC inner thoughts.
 
 ---
 

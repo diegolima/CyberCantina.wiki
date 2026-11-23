@@ -41,6 +41,7 @@ You can export an in-progress campaign either from the **Export Campaign** butto
 * **What is preserved:** Base world, participating characters (including Copy-on-Write snapshots), persona state, turn trees, sibling swipes, bookmarks, episodic summaries, CARE affective states, memories, spatial/lore overrides, and media.
 * **Timeline Scope:** Choose between **Full timelines** (all alternative branches and unfollowed swipes—ideal for backups and migrations) or **Currently active timeline only** (prunes unfollowed swipes, alternate branches, branch-only summaries/memories, and characters who only joined on other branches).
 * **Strip player-added bookmark comments** (disabled by default): Clears personal `user_note` bookmark annotations while keeping structural bookmark pins intact.
+* **Include GM conversations** (disabled by default): Opt in to bundle branch-anchored out-of-character **Neuromancer (GM Talk)** conversations into the archive and remap them cleanly on import.
 * **Password protection** (optional): Encrypts the campaign archive with Argon2id + AES-256-GCM.
 * **Importing a campaign:**
   * Campaign imports always use **`copy` semantics** (creating a new campaign instance without overwriting existing campaigns).
