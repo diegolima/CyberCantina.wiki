@@ -25,7 +25,7 @@ CyberCantina can ingest **SillyTavern V1 and V2** character specs from either JS
 
 ## 2. CyberCantina Archives (`.zcc` / `.zip`)
 
-Native `.zcc` files are portable ZIP archives containing a manifest, JSON definitions for Worlds, Characters, and Personas, and bundled character, persona, and world media (`import_export_service.py`). Unlike SillyTavern imports, **importing from `.zcc` performs no AI distillation and preserves your exact characters, worlds, personas, CARE settings, memories, and artwork verbatim** (selecting the `copy` conflict strategy assigns fresh IDs to avoid collisions while keeping all content identical).
+Native `.zcc` files are portable ZIP archives containing a manifest, JSON definitions for Worlds, Characters, and Personas, and bundled character, persona, and world media (`import_export_service.py`). Unlike SillyTavern imports, **importing from `.zcc` performs no AI distillation and preserves your exact characters, worlds, personas, CARE settings, memories, and artwork verbatim** (selecting the `copy` conflict strategy assigns fresh IDs to avoid collisions while keeping all content identical). Spatial edges export with metric `distance_meters`, and older `.zcc` archives carrying legacy `travel_minutes` automatically convert on import (`1 min = 70 m`) without triggering unsupported-field warnings.
 
 ### Exporting a `.zcc` Bundle
 Click **Export** on the Home screen to open the **Export Bundle** modal:
