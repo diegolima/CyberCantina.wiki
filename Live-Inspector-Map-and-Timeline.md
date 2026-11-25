@@ -1,15 +1,19 @@
 # Live Inspector, Map & Timeline
 
-The right-hand **Live Inspector** (`LiveInspector.tsx`) exposes the underlying state graph driving your campaign so you never have to guess what the simulation knows—and lets you intervene directly when needed.
+The right-hand **Live Inspector** (`LiveInspector.tsx`) is focused cleanly on **`[Where is here]`** (Spatial Map) and **`[Who is here]`** (**Here** / **Elsewhere** scene presence), while temporal status (`World Clock | Turn #N`) lives in the top stage header and engine diagnostics live inside the 3-tab **Context Health** modal.
 
 ---
 
-## 1. World Clock
-Displays the active branch's current in-world timestamp (`world_timestamp`) and Turn depth (`Turn #N`). Every turn advances time deterministically via Phase 5 Clerk estimates or explicit Narrator `/wait` durations.
+## 1. World Clock & Turn Bezel (Top Stage Header)
+Displayed in the top stage header as a single dark-bezel instrument cluster pairing your branch's current in-world timestamp (`world_timestamp`, amber monospace) with the current turn depth (`Turn #N`, or `#N` on phones `<= 620px`). Every turn advances time deterministically via Phase 5 Clerk estimates or explicit Narrator `/wait` durations:
+* **Streaming & Advance Cues:** On standard `HH:MM` clocks, the colon stays solid at rest, blinks subtly while a turn is actively generating, and flashes briefly when in-world time advances (custom non-`HH:MM` calendars render verbatim without blinking).
+* **Timeline Shortcut:** Click the **`Turn #N`** segment to open **Story & Timelines** directly. On desktop widths, the top-bar location pill appears automatically whenever the right inspector is collapsed.
 
 ---
 
-## 2. Adjacent Map & Full Spatial Topology
+## 2. Map & Full Spatial Topology
+
+The **Map** header puts your **World** shortcut (opening the campaign World Sheet & World Settings), **Expand** button (showing total visible locations), and the inspector **Collapse / Close** toggle on one compact row.
 
 ### 1-Hop Mini-Map
 Centered on your active location, the SVG mini-map renders immediate exits across 8 compass slots (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), marking locked/hidden passages with dashed lines and hubs cleanly. Clicking any adjacent node previews its description, passage label, and metric distance alongside an estimated walking duration (for example, `350m (~5 min)`).
@@ -41,9 +45,12 @@ Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas
 
 ---
 
-## 3. Characters & Unified Codex Dossiers
+## 3. Here, Elsewhere & Unified Codex Dossiers
 
-Atop the character roster, a compact **`You` (or your active persona name) Physical State strip** displays your live bodily stance pill (such as `Standing`, `Sitting`, `Crouching`, `Lying Down`, or `Restrained`, alongside optional position context) with inline click-to-edit overrides—always visible even in **Solo** rooms or campaigns without a Persona, and including a subtle **`?`** shortcut to **Codex → Game Mechanics → Physical Stance & Motion Continuity**. Below it, each campaign participant appears in the Live Inspector as a compact clickable card displaying their emotional expression portrait, name, party pill (`In Party`, `NPC Party`, or `NPC Party · Leader`), presence (`Present` or `Elsewhere · <Location>`), an active **physical stance pill** (shown whenever the NPC is **Present** and non-`Unspecified`, with full position context on hover), current mood label, mood-shift indicator, Valence/Arousal mini-bars, and **Composure %** bar. Clicking any character card opens the unified **Codex → Major Characters** dossier directly on their **Current (Live)** tab (whereas opening **Codex** from the left sidebar and browsing **Major Characters** lands on **Bio**):
+Below the Map card, the right pane groups participants into **`Here`** (always open, showing total scene count) and a collapsed-by-default **`Elsewhere (N)`** section (shown only when off-scene characters exist):
+
+* **User Persona Card (`Here`):** Matches the portrait card layout of co-present NPCs with your 34 px circular persona portrait (cyan ring + fallback icon when unconfigured), name, subtle **`You`** pill, and live **Physical Stance** summary (`Set stance` when unspecified). Clicking the persona identity opens **Codex → Player Persona** (when a persona is attached), while sibling **`Edit`** and **`?`** buttons let you adjust stance inline or open **Codex → Game Mechanics → Physical Stance & Motion Continuity** without GM Mode.
+* **Co-Present & Off-Scene Character Cards:** Each campaign NPC card displays their emotional expression portrait, name, party pill (`In Party`, `NPC Party`, or `NPC Party · Leader`), an active **physical stance pill** (shown whenever the NPC is **Present** and non-`Unspecified`, with full position context on hover), current mood label (omitting redundant `Present` badges inside `Here`, while `Elsewhere` rows retain `Elsewhere · <Location>`), mood-shift indicator, Valence/Arousal mini-bars, and **Composure %** bar. In empty rooms, `Here` notes `"No other characters here"`. Clicking any NPC card opens the unified **Codex → Major Characters** dossier directly on their **Current (Live)** tab (whereas opening **Codex** from the left sidebar and browsing **Major Characters** lands on **Bio**):
 
 * **Persistent Identity Header & Two-Row Tabbed NPC Dossier:** Displays portrait, name, tagline, tags, role/presence/party/temperament pills, and demographic badges above two clearly separated subtab rows:
   * **Profile Row:**
@@ -100,12 +107,11 @@ Lists all bookmarked turns across every timeline and swipe in the campaign, orde
 
 ---
 
-## 5. Internals (Scene Flags, RAG Recall & Lore Index)
-For tuning and debugging campaigns (click the **`?`** button in the **Internals** header row to open **Codex → Game Mechanics → Lore Recall, Secrets & Scene Flags**):
+## 5. Diagnostics: Scene Flags, RAG Recall & Lore Index
+Scene-level engine diagnostics live inside the 3-tab **Context Health** modal (click the top-bar **Context Health** pill or any turn's **Prose Model Pill → Inspect all 4 phases**; click the **`?`** button inside **Scene & Recall** to open **Codex → Game Mechanics → Lore Recall, Secrets & Scene Flags**):
 
-* **Scene Flags:** Displays active tactical/environmental scene flags (e.g., `"alarm tripped"`, `"vault door ajar"`), capped by `max_scene_flags` via sliding FIFO.
-* **Recalled Last Turn:** Lists every lore node, location lore entry, Level 1 container lore entry, character memory shard, episodic chunk, and item lore record injected on the previous turn along with its hybrid retrieval score (click any item to expand full content).
-* **Browse Shards & Lore Index:** Opens `LoreIndexModal` to audit all indexed world, container (`container_lore`), and location lore alongside character memory shards across the active campaign.
+* **Scene & Recall Tab:** Displays active-branch turn/chunk/index counts alongside **Scene Flags** (active tactical/environmental markers such as `"alarm tripped"` or `"vault door ajar"`, capped by `max_scene_flags` via sliding FIFO for the inspected turn) and **Recalled Last Turn / Recalled on Turn #N** (every lore node, location lore entry, Level 1 container lore entry, character memory shard, episodic chunk, and item lore record injected on that turn with its hybrid retrieval score—click any card to expand full content).
+* **Lore Index Tab:** Embeds the searchable, category-filtered Shards & Lore Index (`All`, `Shards`, `World`, `Containers`, `Locations`) across campaign character shards and branch-scoped World, Level 1 Container (`container_lore`), and Location lore—matching World Codex spoiler rules so unrevealed `secret` entries stay hidden unless **Unlock Lore & Secrets (GM Mode)** is enabled or discovered in play.
 
 ---
 

@@ -2,7 +2,7 @@
 
 CyberCantina combines conversational roleplay with active scene-directing tools, character-by-character privacy (room separation and private whispers), and deterministic d20 resolution.
 
-> **In-App Game Mechanics Reference:** Open **Codex → Game Mechanics** at any time (or click any subtle **`?`** icon next to CARE meters, **Physical Stance**, **Dice Mode**, **Director Choices**, **Party Management**, **Context Health**, **Story**, **Internals**, **Map Link Inspector**, **World Settings (GM Mode)**, or **GM Talk**) to read concise, structured explanations and optional **Under the Hood** technical thresholds without leaving your campaign.
+> **In-App Game Mechanics Reference:** Open **Codex → Game Mechanics** at any time (or click any subtle **`?`** icon next to CARE meters, **Physical Stance**, **Dice Mode**, **Director Choices**, **Party Management**, **Context Health**, **Story**, **Scene & Recall**, **Map Link Inspector**, **World Settings (GM Mode)**, or **GM Talk**) to read concise, structured explanations and optional **Under the Hood** technical thresholds without leaving your campaign.
 
 ---
 
@@ -176,7 +176,7 @@ To prevent characters (or your protagonist) from teleporting between poses acros
   * The **Phase 5 World Clerk** updates your live Player position alongside scene clock/location changes, while **Character State Agents** update each present NPC's position—carrying prior stance and context forward verbatim across pure dialogue turns.
   * **Smart Staleness Resets (`Travel` / `>= 30 min`):** When you or an NPC relocate to another room—or when `>= 30` in-world minutes pass (via narrative skip or `/wait`)—any untouched stance/context is automatically refreshed so stale room poses (like sitting at the old bar booth) do not bleed into the next scene (relocating resets an untouched pose to `Standing`; a `>= 30`-minute time skip resets it to `Unspecified`). **`Restrained` and `Incapacitated` never auto-clear** on travel or time skips (on relocation, only room-bound location context clears unless explicitly freed in play).
   * Static **`[Describe ...]`** turns leave physical state untouched.
-* **Always-Available Manual Overrides:** You do not need GM Mode to fix or stage a pose. Edit your own live stance anytime in the right-hand **Live Inspector `You` strip** (available even in Solo rooms or persona-less campaigns) or inside **Codex → Player Persona → Bio → Current Physical State (Live)**, and adjust any NPC in **Codex → Major Characters → Current → Physical Stance & Position** (disabled only while a turn is actively streaming). Click any **Agent Changes** badge on a turn card to inspect exact before → after stance transitions alongside amber **`Reset on travel`** / **`Reset on time skip`** tags.
+* **Always-Available Manual Overrides:** You do not need GM Mode to fix or stage a pose. Edit your own live stance anytime in the right-hand **Live Inspector `Here` persona card** (available even in Solo rooms or persona-less campaigns) or inside **Codex → Player Persona → Bio → Current Physical State (Live)**, and adjust any NPC in **Codex → Major Characters → Current → Physical Stance & Position** (disabled only while a turn is actively streaming). Click any **Agent Changes** badge on a turn card to inspect exact before → after stance transitions alongside amber **`Reset on travel`** / **`Reset on time skip`** tags.
 
 ---
 
