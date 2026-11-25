@@ -41,13 +41,20 @@ Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas
 
 ---
 
-## 3. Characters & Full Campaign Dossiers
+## 3. Characters & Unified Codex Dossiers
 
-Each campaign participant appears in a collapsible row showing name, party badge (`In Party`, `NPC Party`, or `NPC Party · Leader`), present/elsewhere location status, mood shift indicator, and quick gear badges. Clicking a character opens the **Campaign Character Modal** (`CampaignCharacterModal`) with live campaign state alongside character template tabs:
+Each campaign participant appears in the Live Inspector as a compact clickable card displaying their emotional expression portrait, name, party pill (`In Party`, `NPC Party`, or `NPC Party · Leader`), presence (`Present` or `Elsewhere · <Location>`), current mood label, mood-shift indicator, Valence/Arousal mini-bars, and **Composure %** bar. Clicking any character card opens the unified **Codex → Major Characters** dossier directly on their **Current (Live)** tab (whereas opening **Codex** from the left sidebar and browsing **Major Characters** lands on **Bio**):
 
-* **Current State Tab:** Live mood label, CARE temperament & situational summary, party membership badge, an inline **Relocate Character (Override)** room selector + **Move** button (relocates that NPC cleanly without moving you or triggering player arrival cards; moving away from a party updates membership under Model 1 co-location), active `<want>` and `<plan>`, dyadic stances toward the player and co-present characters, and discovered persona knowledge provenance.
-* **Inventory Tab:** Inspect, equip, unequip, add, edit notes, toggle `permanent`/`artifact` locks, or remove `ItemInstance` items for that character on the active leaf turn (applies cleanly to future turns and swipes).
-* **Memories Tab:** View or edit campaign-scoped `MemoryShard` entries for that character without overwriting other timelines or the base character card.
+* **Persistent Identity Header & Tabbed NPC Dossier:** Displays portrait, name, tagline, tags, role/presence/party/temperament pills, and demographic badges above eight subtabs:
+  * **Bio:** Public biography plus inline toggle drawers for **Creator Notes** and **Opening Scene** (shown when populated).
+  * **Appearance:** Height, resting posture, visual aesthetic, distinctive features, and bulleted mannerisms & behavioral tells.
+  * **Pers (Personality):** Core demeanor, personality traits, side-by-side moral code & boundaries and quirks & flaws, and baseline psyche defaults (`Core Drive`, `Core Fear`, temperament, and baseline mood).
+  * **Voice:** Communication style keywords and dialogue voice anchors.
+  * **Memories:** View or edit campaign-scoped `MemoryShard` entries for that character without overwriting other timelines or the base character card.
+  * **Inv (Inventory):** Inspect, equip, unequip, add, edit mini-lore notes, toggle `permanent`/`artifact` locks, link or jump directly to World Artifact Codex entries, or remove `ItemInstance` items on the active leaf turn (applies cleanly to future turns and swipes).
+  * **Current (Live):** Live mood label, CARE temperament & situational summary, party membership badge, an inline **Relocate Character (Override)** room selector + **Move** button (relocates that NPC cleanly without moving you or triggering player arrival cards; moving away from a party updates membership under Model 1 co-location), PAD/Composure meters, Layer 3 appraisal & Layer 1 active worldview, active `<want>` and `<plan>`, dyadic stances toward the player and co-present characters, and **Knowledge of You** (showing which persona secrets the character knows and whether they learned them `Direct` or via `Gossip`).
+  * **Media:** Emotional expression portraits (8 slots) and Photo Album with lightbox video playback.
+* **Player Persona Dossier:** Selecting your active persona inside **Codex → Major Characters** uses the matching identity header with five tailored subtabs (**Bio**, **Appearance**, **Gear**, **Lore & Secrets**, and **Media**).
 
 ---
 
