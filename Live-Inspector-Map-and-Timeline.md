@@ -16,7 +16,8 @@ Displayed in the top stage header as a single dark-bezel instrument cluster pair
 The **Map** header puts your **World** shortcut (opening the campaign World Sheet & World Settings), **Expand** button (showing total visible locations), and the inspector **Collapse / Close** toggle on one compact row.
 
 ### 1-Hop Mini-Map
-Centered on your active location, the SVG mini-map renders immediate exits across 8 compass slots (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), marking locked/hidden passages with dashed lines and hubs cleanly. Clicking any adjacent node previews its description, passage label, and metric distance alongside an estimated walking duration (for example, `350m (~5 min)`).
+Centered on your active location, the SVG mini-map renders immediate exits across 8 compass slots (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), marking locked/hidden passages with dashed lines and hubs cleanly (with enlarged transparent touch hit targets around each node on mobile and touch displays). Clicking any adjacent node previews its description, passage label, and metric distance alongside an estimated walking duration (for example, `350m (~5 min)`).
+* **Mobile Swipe-to-Dismiss & Contextual `?` Help:** On mobile overlay widths (`<= 820px`), drag the **Live Inspector** rightward toward its closing edge to dismiss the drawer smoothly (while vertical scrolling remains unaffected), and tap the `?` buttons inside the drawer (such as on your **Persona** stance header or **CARE** metrics) to open the matching **Game Mechanics** guide directly.
 
 ### Full Interactive Spatial Map (**Expand Map**)
 Click **Expand Map** to open the zoomable, pannable `SpatialTopologyView` canvas across all locations and nested containers (`Levels 1–4`) currently discovered on your active branch:
@@ -82,7 +83,7 @@ Lists permanent **world-changing** and **location-changing** milestones automati
 * **GM Mode Correction (`Unlock Lore & Secrets (GM Mode)`):** When **Unlock Lore & Secrets (GM Mode)** is enabled in **World Settings**, expanded Major Events expose inline **Edit** and **Delete** (or **Delete & Revert** for location changes) controls so you can fix or undo any Clerk hallucination cleanly.
 
 ### Timelines Tab (**Branch Graph**)
-Displays your campaign's timelines as an interactive **pan/zoom SVG directed tree** (**Branch Graph**) with toolbar controls for **Expand/Collapse episodes**, **Show swipes** (when unfollowed swipes exist), **Zoom In/Out**, **Fit**, and **Active** (center on the active turn):
+Displays your campaign's timelines as an interactive **pan/zoom SVG directed tree** (**Branch Graph**) supporting mouse drag/wheel zoom as well as **single-finger pan and two-finger pinch-zoom** on touchscreens, plus toolbar controls for **Expand/Collapse episodes**, **Show swipes** (when unfollowed swipes exist), **Zoom In/Out**, **Fit**, and **Active** (center on the active turn):
 
 * **Collapsible Summarized Episode Nodes:** Once any timeline condenses past turns into an episodic summary, those summarized turns (along with any interior map-move waypoints) group into a single stacked **Summary Pseudo-Node** to keep long campaigns readable, while Turn #0 and unsummarized recent turns remain individual cards:
   * **Expand & Collapse Pills:** Single-click a summary node to select it and read its full summary in the bottom detail bar; click its **`+N turns`** pill (or double-click the card / click **Expand N turns** in the detail bar) to unpack all constituent turns in place, and click the dashed episode frame's **Collapse** pill (or **Collapse Episode** / toolbar **Collapse episodes**) to fold it back.
