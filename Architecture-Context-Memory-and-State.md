@@ -13,8 +13,8 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │ Zone 1: Static System Prefix                                            │
-│   World genre/rules + Character identity, drives, fears, voice anchors  │
-│   + Public protagonist summary (sorted by char ID for ensembles)        │
+│   World genre/rules + Character identity, Habitual Bearing, drives,     │
+│   fears, voice anchors + Public protagonist summary (sorted by char ID) │
 │   -> Strictly static across turns (maximal KV-cache reuse)             │
 ├─────────────────────────────────────────────────────────────────────────┤
 │ Zone 2: Semi-Static Episodic Summaries (Sealed-Episode LOD Cascade)     │
@@ -30,8 +30,10 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 │   World Clock, active room & 1-hop exits, hierarchical container        │
 │   breadcrumbs (<spatial_hierarchy>), L1 ambiance & LCA transition cues, │
 │   scene flags, budget-packed two-form RAG recalls (full + short) &      │
-│   elevated episode turns, CARE lexical affect & relational stances, d20  │
-│   outcome, Phase 3 cognition directives, and the current User Message   │
+│   elevated episode turns, CARE lexical affect & relational stances,     │
+│   Starting Physical State (speaker, co-present NPCs, & Player           │
+│   <player_physical_state> when non-unspecified), d20 outcome, Phase 3   │
+│   cognition directives, and the current User Message                    │
 │   -> Volatile per-turn payload kept strictly at the tail                │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -71,7 +73,7 @@ CyberCantina combines three complementary memory layers:
 Campaign history is stored as an **acyclic tree of `TurnNodeRecord`s** (`turn_nodes.parent_turn_id`), not a linear list.
 
 Every branch-mutable artifact carries turn lineage:
-* **`world_state_snapshots` & `character_states` & `persona_turn_states`:** Keyed directly to `turn_id`.
+* **`world_state_snapshots`, `character_states`, & `persona_turn_states`:** Keyed directly to `turn_id`. `character_states` and `persona_turn_states` persist per-turn `physical_stance` (`unspecified` + 9 active postures) and `physical_context` (`<= 120` chars) with smart staleness resets on relocation or `>= 30`-minute time skips (`location_changed` / `time_skip`, preserving `restrained` / `incapacitated`). Note that Player physical state works uniformly even when `campaign.persona_id` is unset.
 * **`location_nodes` & `location_edges`:** Improvised rooms and newly opened links carry `created_at_turn_id` and `superseded_at_turn_id`.
 * **`vector_entries` & `episodic_chunks` & `MemoryShard`s:** Branch-created memories carry `anchor_turn_id` and optional `superseded_at_turn_id`.
 

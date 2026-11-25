@@ -2,7 +2,7 @@
 
 CyberCantina combines conversational roleplay with active scene-directing tools, character-by-character privacy (room separation and private whispers), and deterministic d20 resolution.
 
-> **In-App Game Mechanics Reference:** Open **Codex → Game Mechanics** at any time (or click any subtle **`?`** icon next to CARE meters, **Dice Mode**, **Director Choices**, **Party Management**, **Context Health**, **Story**, **Internals**, **Map Link Inspector**, **World Settings (GM Mode)**, or **GM Talk**) to read concise, structured explanations and optional **Under the Hood** technical thresholds without leaving your campaign.
+> **In-App Game Mechanics Reference:** Open **Codex → Game Mechanics** at any time (or click any subtle **`?`** icon next to CARE meters, **Physical Stance**, **Dice Mode**, **Director Choices**, **Party Management**, **Context Health**, **Story**, **Internals**, **Map Link Inspector**, **World Settings (GM Mode)**, or **GM Talk**) to read concise, structured explanations and optional **Under the Hood** technical thresholds without leaving your campaign.
 
 ---
 
@@ -161,6 +161,22 @@ Need to recap earlier events, ask about world lore, check your party's equipment
   * **Keep Prose on Primary + Tools on Clerk:** Set **GM Model Role** to **Clerk** in the same card to keep a pure creative-writing model on **Primary** while letting a tool-capable **Clerk** model power Neuromancer—no third model configuration slot needed.
   * **Read-Only Campaign Lookups:** When enabled on a supported model/provider, Neuromancer can autonomously search/read active-branch **World Codex** entries, search or retrieve earlier **turn ranges**, and inspect permitted **characters**, **persona**, and visited **locations/containers**—strictly obeying your **Unlock Lore & Secrets (GM Mode)** spoiler boundaries and showing live status indicators (*Searching World Codex…*, *Checking Turns…*) while working.
   * **Conversational Codex Proposals & Safe Fallback:** Neuromancer can propose up to **3** editable World Codex cards per turn conversationally without ever modifying the database until you click **Confirm & Add to Codex**. The model pill displays **`· Tools`** when active; if a model or provider rejects native tool calls (including **WebGPU** and **AI Horde**), CyberCantina displays an inline notice and automatically falls back to standard GM Talk mode.
+
+---
+
+## 8. Physical Stance & Motion Continuity
+
+To prevent characters (or your protagonist) from teleporting between poses across turns—such as abruptly kneeling after lying flat on their stomach or ignoring handcuffs—CyberCantina automatically tracks turn-to-turn physical blocking for both **present NPCs** and **You (the Player)** with **zero extra LLM calls** (open **Codex → Game Mechanics → Physical Stance** or click any **`?`** button next to a stance control for a quick in-app cheat sheet).
+
+* **2-Field Continuity Model:**
+  * **Canonical Stances (10 values):** `Unspecified` (silent at rest—omitted from prompts), `Standing`, `Sitting`, `Leaning`, `Crouching`, `Kneeling`, `Lying Down`, `Moving`, `Restrained`, and `Incapacitated`.
+  * **Position Context (`<= 120` chars):** Optional concise micro-position anchor specifying body orientation (`prone on stomach`, `supine on back`), room cover (`behind overturned metal table`), props held, or physical contact.
+* **Starting-State Prompting (Never Static Locks):** Established positions (`physical_stance != "unspecified"` or non-empty context) are injected into both **Phase 3 Cognition** and **Phase 4 Prose** (`<player_physical_state>` plus co-present NPC stances) framed explicitly as the turn's **Starting Physical State** with a blocking continuity rule—characters can freely stand up, duck behind cover, or lunge forward during the turn, provided the prose transitions physically from where they started. A character's permanent template posture is kept separate under `Habitual Bearing:` in static Zone 1 prompts so lifelong mannerisms never clash with live scene blocking.
+* **Automatic Post-Turn Carry-Forward & Smart Staleness Resets:**
+  * The **Phase 5 World Clerk** updates your live Player position alongside scene clock/location changes, while **Character State Agents** update each present NPC's position—carrying prior stance and context forward verbatim across pure dialogue turns.
+  * **Smart Staleness Resets (`Travel` / `>= 30 min`):** When you or an NPC relocate to another room—or when `>= 30` in-world minutes pass (via narrative skip or `/wait`)—any untouched stance/context is automatically refreshed so stale room poses (like sitting at the old bar booth) do not bleed into the next scene (relocating resets an untouched pose to `Standing`; a `>= 30`-minute time skip resets it to `Unspecified`). **`Restrained` and `Incapacitated` never auto-clear** on travel or time skips (on relocation, only room-bound location context clears unless explicitly freed in play).
+  * Static **`[Describe ...]`** turns leave physical state untouched.
+* **Always-Available Manual Overrides:** You do not need GM Mode to fix or stage a pose. Edit your own live stance anytime in the right-hand **Live Inspector `You` strip** (available even in Solo rooms or persona-less campaigns) or inside **Codex → Player Persona → Bio → Current Physical State (Live)**, and adjust any NPC in **Codex → Major Characters → Current → Physical Stance & Position** (disabled only while a turn is actively streaming). Click any **Agent Changes** badge on a turn card to inspect exact before → after stance transitions alongside amber **`Reset on travel`** / **`Reset on time skip`** tags.
 
 ---
 

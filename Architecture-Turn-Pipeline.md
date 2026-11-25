@@ -43,6 +43,7 @@ Before calling the narrative Actor:
 * Orders present characters (`cognition_dispatch_order`), putting the active speaker and choice-targeted characters cleanly in order.
 * Runs `run_character_cognition_agent` sequentially (default for single-GPU local servers) or concurrently via `asyncio.gather` (`agent_dispatch_mode="parallel"`, bounded by `asyncio.Semaphore(4)`).
 * Reserves up to 2 personal `character_shard` slots and packs recalled memories in mixed `full`/`short` form within `recall_budget_cognition_tokens` (`220` default) via `select_cognition_recalled_items`.
+* Feeds established **Starting Physical State** (`physical_stance` + `physical_context`, omitted when `unspecified` + empty) for self, co-present NPCs, and Player (`<player_physical_state>`) alongside outward manner cues so plans respect physical blocking.
 * Calls the Clerk model with explicit JSON Schema constraints (`build_directed_cognition_schema` / `build_undirected_cognition_schema`) to emit a structured `CognitionBlock`:
   * `recall` (capped bullets)
   * `feeling` + categorical CARE attributes (`tone`, `intensity`, `agency`, `threat`, `coping`)
@@ -70,8 +71,8 @@ Before calling the narrative Actor:
 
 Runs inside an `asyncio.shield`-protected worker so client disconnects never corrupt SQLite mid-commit:
 
-1. **World Clerk (`WorldPostTurnDelta`):** Estimates elapsed in-world minutes (`world_clock.py`), updates `scene_flags` via sliding FIFO, and detects room transitions—including **dynamically improvising and linking new `LocationNode` rooms** (`ImprovisedLocationSpec`) bound cleanly to `created_at_turn_id`.
-2. **Per-Character State Agents (`CharacterAgentDelta`):** Updates moods, relational events (`OrdinalImpact` & `GrievanceShift`), inventory gains/drops/equips, independent room movement (`stay_here`, `follow_player`, `move_to_neighbor`), and new ephemeral `MemoryShard`s. Completely unengaged bystanders take a deterministic math fast-path (`should_fast_path_passive_bystander`).
+1. **World Clerk (`WorldPostTurnDelta`):** Estimates elapsed in-world minutes (`world_clock.py`), updates `scene_flags` via sliding FIFO, tracks `player_physical_stance` & `player_physical_context` (with automatic smart staleness resets on room travel or `>= 30`-minute skips unless `restrained`/`incapacitated`), and detects room transitions—including **dynamically improvising and linking new `LocationNode` rooms** (`ImprovisedLocationSpec`) bound cleanly to `created_at_turn_id`.
+2. **Per-Character State Agents (`CharacterAgentDelta`):** Updates moods, relational events (`OrdinalImpact` & `GrievanceShift`), `physical_stance` & `physical_context` (carrying forward unchanged poses and applying location/time-skip staleness resets unless persistent), inventory gains/drops/equips, independent room movement (`stay_here`, `follow_player`, `move_to_neighbor`), and new ephemeral `MemoryShard`s. Completely unengaged bystanders take a deterministic math fast-path (`should_fast_path_passive_bystander`).
 3. **Two-Tier Inventory Arbitration:** Enforces `permanent` and `artifact` item locks (`enforce_permanent_item_locks`), resolves contested pickups or un-relinquished transfers via deterministic rules and LLM Clerk arbitration (`arbitrate_inventory_disputes_detailed`), and preserves provenance on `ItemInstance`.
 4. **CARE State Commit & Witness Coupling:** Computes deterministic CARE state updates and propagates public witness effects across co-present characters.
 5. **Prose-Verified Gossip & Persona State:** Verifies if any character revealed unlocked player secrets aloud in the generated prose and propagates provenanced knowledge to listeners (`verify_prose_gossip_exchanges`).
