@@ -2,6 +2,8 @@
 
 CyberCantina combines conversational roleplay with active scene-directing tools, character-by-character privacy (room separation and private whispers), and deterministic d20 resolution.
 
+> **In-App Game Mechanics Reference:** Open **Codex → Game Mechanics** at any time (or click any subtle **`?`** icon next to CARE meters, **Dice Mode**, **Director Choices**, **Party Management**, **Context Health**, **Story**, **Internals**, **Map Link Inspector**, **World Settings (GM Mode)**, or **GM Talk**) to read concise, structured explanations and optional **Under the Hood** technical thresholds without leaving your campaign.
+
 ---
 
 ## 1. Standard Turns & Targeted `@Character:` Whispers
