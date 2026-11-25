@@ -37,7 +37,7 @@ Inside the Prompt Presets Manager, prompts are organized into four roles (`promp
 ### Storytelling
 * `actor_zone1_system` — Static system prefix for in-character narrative generation (Phase 2/4). Requires `<cognition>` / `</cognition>` structural guidance when legacy single-pass format is used.
 * `narrator_zone1_system` — Static system prefix for objective environmental Narrator turns.
-* `gm_talk_system` — System prompt for **Neuromancer**, CyberCantina's out-of-character GM assistant (`Talk to GM` / `/gm`); supports `{world_name}` and `{spoiler_policy}`.
+* `gm_talk_system` — System prompt for **Neuromancer**, CyberCantina's out-of-character GM assistant (`GM Talk` / `/gm`); supports `{world_name}` and `{spoiler_policy}`.
 
 ### Cognition
 * `character_cognition_system` — Phase 3 private 4-step cognitive agent (`<recall>`, `<feeling>`, `<want>`, `<plan>`).
