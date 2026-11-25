@@ -32,7 +32,7 @@ CARE tracks 4D affective coordinates `(Valence, Arousal, Dominance, Composure)` 
   * **Dominance:** `180` minutes (3 hours)
   * **Composure (safe rest):** `240` minutes (4 hours)
   * **Acute Appraisal Threat:** `30` minutes
-* **Composure-Gated Kalman Gain:** Phase 3 emits categorical attributes (`tone`, `intensity`, `agency`, `threat`, `coping`). High composure (`composure > 0.70`, controlled by `COMPOSURE_DAMPER_BETA`) resists wild turn-to-turn emotional swings, while severe shocks (`SHOCK_BYPASS_PSI`) drain composure (`COMPOSURE_STRAIN_ETA`) and allow involuntary somatic leakage (`composure < 0.35`).
+* **Composure-Gated Kalman Gain & Equilibrium Steadying:** Phase 3 emits categorical attributes (`tone`, `intensity`, `agency`, `threat`, `coping`). High composure (`composure > 0.70`, controlled by `COMPOSURE_DAMPER_BETA`) resists wild turn-to-turn emotional swings, while severe shocks (`SHOCK_BYPASS_PSI`) drain composure (`COMPOSURE_STRAIN_ETA`) and allow involuntary somatic leakage (`composure < 0.35`). Routine strain settles smoothly toward a threat- and coping-scaled equilibrium floor rather than flatlining permanently at `0%`; coping-assisted active steadying (`LAMBDA_COMPOSURE_STEADY`, 45-minute half-life) lets characters catch their breath during lulls and short `/wait` pauses under non-critical threat, while safe rest recovers fully toward `100%` (4-hour half-life).
 * **Emotion Classification:** Resolves a discrete `ValidEmotion` (`default`, `happy`, `sad`, `afraid`, `angry`, `disgusted`, `surprised`, `contempt`) that drives UI portrait swapping alongside readable `short_mood_label` and `outward_demeanor` strings.
 
 ### Layer 3: Situational Appraisal
@@ -46,7 +46,7 @@ Tracks immediate tactical scene perception (`SituationalAppraisal`):
 For every known actor (`"user"` or another `character_id`), CARE maintains a directed `RelationalEdge`:
 * **Fast / Dynamic Signals:** `warmth`, `respect`, `trust`, `power`, `grievance` (`0.0–1.0`), `obligation` (`-1.0` to `+1.0`).
 * **Slow Consolidation (`LAMBDA_BOND_CONSOLIDATION`, 14-day half-life):** `consolidated_warmth` and `consolidated_trust` anchor long-term bonds so trusted allies don't reset after one tense scene.
-* **Gottman Negativity Override & Weber-Fechner Gains:** Negative events carry amplified impact scaled by `negativity_ratio`; major betrayals (`grave_wrong`) generate lasting `grievance` that resists quick flattery.
+* **Gottman Negativity Override & Stranger Thaw:** Un-aggrieved strangers and neutral contacts (including `paranoiac` characters with `grievance < 0.15` and `rapport > -0.35`) thaw slowly under consistent positive actions, while negative events carry amplified impact scaled by `negativity_ratio`. Once genuine grievance (`>= 0.15`) or deep hostility (`rapport <= -0.35`) sets in, Negative Sentiment Override hard-blocks mild positive gestures until costly proof (`strong_pos`) or reconciliation (`reconciled`).
 * **Co-Present Witness Coupling (`apply_co_present_witness_coupling`):** Public relational actions observed in the same room propagate secondary trust/warmth adjustments to bystanders based on their alliances and visibility ceilings (`public_room` vs. `local_whisper` vs. `remote_comm`).
 
 ---
