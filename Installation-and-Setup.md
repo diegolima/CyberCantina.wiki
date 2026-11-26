@@ -157,4 +157,15 @@ In Docker, persistent state lives in the named volume `cybercantina_data` mounte
 
 ---
 
+## Installing as a Desktop or Mobile App (PWA)
+
+CyberCantina ships as a lightweight **installable app-shell Progressive Web App (PWA)**:
+
+* **Desktop (Chrome, Edge, Chromium):** Open CyberCantina and click the **Install App** button in the Home Deck header (or the browser address bar's install icon) to launch it in a dedicated standalone window without browser tabs or URL chrome.
+* **Mobile & Tablet (Android Chrome / iOS & iPadOS Safari):** On Android Chrome, tap **Install App** (or browser menu → **Install app**). On iOS/iPadOS Safari, tap **Share → Add to Home Screen** for a full-screen standalone experience with safe-area padding.
+* **HTTPS Requirement for Self-Hosting:** Browsers only enable Service Workers and app installation on **secure origins** (`https://` behind a reverse proxy or Tailscale HTTPS, or `http://localhost` locally). Accessing a self-hosted instance over a plain `http://<lan-ip>` address gracefully runs CyberCantina as a standard web app without Service Worker install prompts.
+* **Server Connection Required:** CyberCantina caches only the static UI shell (`index.html`, icons, JS/CSS bundles, and a branded retry page), never campaign or API data. Campaigns, CARE affective state, RAG memory, character media, and inference all require an active connection to your CyberCantina server; if the server is unreachable, a dark retry screen appears.
+
+---
+
 **Next:** [Providers, Models & Embeddings](Providers-Models-and-Embeddings)
