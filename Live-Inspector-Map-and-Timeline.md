@@ -17,6 +17,11 @@ The **Map** header puts your **World** shortcut (opening the campaign World Shee
 
 ### 1-Hop Mini-Map
 Centered on your active location, the SVG mini-map renders immediate exits across 8 compass slots (`N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`), marking locked/hidden passages with dashed lines and hubs cleanly (with enlarged transparent touch hit targets around each node on mobile and touch displays). Clicking any adjacent node previews its description, passage label, and metric distance alongside an estimated walking duration (for example, `350m (~5 min)`).
+* **Double-Click / Double-Tap to Expand & Focus:**
+  * **Empty mini-map area:** Double-click (or double-tap on touchscreens) anywhere on the mini-map background (including the active container envelope or compass lines) to open the full map centered on your active area with **nothing selected** for an unobstructed view.
+  * **Location node:** Double-click or double-tap your current node or any 1-hop neighbor to open the full map focused on that location—automatically jumping into that neighbor's container scope (or root space) if it sits outside your current container, centering it, and selecting it in the inspector (or showing the compact bottom **Peek Bar** on mobile screens). For single-click or keyboard parity, use the **Inspect on full map** icon button in the selected-location preview card below the mini-map.
+  * **Active container pill (`L# · Name`):** When your active location is inside a container, double-click or double-tap the top-left container pill to open the full map at that container's **parent scope** with the container supernode centered and selected in the inspector.
+  * The **`Expand Map`** (`↗ N`) header button continues to open the full map centered on and selecting your active location.
 * **Mobile Swipe-to-Dismiss & Contextual `?` Help:** On mobile overlay widths (`<= 820px`), drag the **Live Inspector** rightward toward its closing edge to dismiss the drawer smoothly (while vertical scrolling remains unaffected), and tap the `?` buttons inside the drawer (such as on your **Persona** stance header or **CARE** metrics) to open the matching **Game Mechanics** guide directly.
 
 ### Full Interactive Spatial Map (**Expand Map**)
