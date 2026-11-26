@@ -30,12 +30,13 @@ Administrators manage system-wide presets under **Admin Settings → Prompts & P
 
 ---
 
-## 3. The 4 Prompt Role Categories (19 Prompt Keys)
+## 3. The 4 Prompt Role Categories (20 Prompt Keys)
 
 Inside the Prompt Presets Manager, prompts are organized into four roles (`promptRoleDefinitions.ts`):
 
 ### Storytelling
-* `actor_zone1_system` — Static system prefix for in-character narrative generation (Phase 2/4). Requires `<cognition>` / `</cognition>` structural guidance when legacy single-pass format is used.
+* `actor_zone1_system` — Static system prefix for **1st-Person In-Character** narrative generation (Phase 2/4), addressing the player in 2nd person (`"you"`). Requires `<cognition>` / `</cognition>` structural guidance when legacy single-pass format is used.
+* `actor_zone1_storyteller_system` — Static 3rd-person **Storyteller** system prefix (`{cast_section}`) used across single- and multi-character rooms when a campaign uses **3rd-Person Storyteller** (with tailored variants across `Default`, `Novelistic & Descriptive`, and `Fast & Concise`), portraying NPCs in 3rd person and addressing the player in 2nd person (`"you"`).
 * `narrator_zone1_system` — Static system prefix for objective environmental Narrator turns.
 * `gm_talk_system` — System prompt for **Neuromancer**, CyberCantina's out-of-character GM assistant (`GM Talk` / `/gm`); supports `{world_name}` and `{spoiler_policy}`.
 
@@ -66,7 +67,7 @@ Inside the Prompt Presets Manager, prompts are organized into four roles (`promp
 ## 4. Template Syntax & Validation
 
 * **Variables:** Templates support both `{variable_name}` and `{{ variable_name }}` placeholders (`render_template`). Unknown braces (such as JSON examples or regex patterns) are preserved safely without raising errors.
-* **Key Variables (Actor / Cognition):** `{character_name}`, `{world_name}`, `{genre}`, `{tone}`, `{setting_overview}`, `{tech_or_magic_rules}`, `{tagline}`, `{appearance_section}`, `{physical_appearance}`, `{core_persona}`, `{core_drive}`, `{core_fear}`, `{voice_lines}`.
+* **Key Variables (Actor / Storyteller / Cognition):** `{character_name}`, `{cast_section}` (Storyteller), `{world_name}`, `{genre}`, `{tone}`, `{setting_overview}`, `{tech_or_magic_rules}`, `{tagline}`, `{appearance_section}`, `{physical_appearance}`, `{core_persona}`, `{core_drive}`, `{core_fear}`, `{voice_lines}`.
 * **Structural Token Warnings:** `validate_prompt_template()` warns in the UI if recommended tokens (like `<cognition>` or schema tag names) are deleted from a custom template.
 
 ---

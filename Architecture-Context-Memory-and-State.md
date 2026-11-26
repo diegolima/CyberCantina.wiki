@@ -40,6 +40,11 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 
 Because **Zone 1** and **Zone 2** remain byte-identical across consecutive turns until an episodic summary appends (and Zone 2 remains a shared campaign storyline recap across characters), local engines avoid recomputing early prompt layers.
 
+### Dual Narrative Voice Routing (`narrative_voice`)
+Each campaign locks `world_settings.narrative_voice` (`"first_person"` or `"storyteller"`) at launch (with legacy campaigns inferring `"storyteller"` when `len(participants) > 1` or Turn 0 `actor_id == "__narrator__"`):
+* **`storyteller`:** Routes both 1-NPC and multi-NPC rooms through `build_zone1_storyteller_system_prompt` (`actor_zone1_storyteller_system`), sorting `present_characters` canonically by `id` for KV-cache stability.
+* **`first_person`:** Anchors Zone 1 and Zone 3 POV on the focus character (`campaign.character_id`) whenever present—even in multi-NPC rooms where `turn.actor_id` records another active speaker—framing co-present NPCs as observable external behavior only; if the focus character is absent from the active room, that turn temporarily falls back to `storyteller` so `"I"` stays reserved for the original character.
+
 ### Overflow Protection & Budget Allocation (`resolve_actor_context_ceiling`)
 For native **Ollama** endpoints (where `num_ctx` is enforced locally), `assemble_four_zone_messages` prevents Ollama from silently front-truncating **Zone 1** when a prompt + `max_tokens` exceeds the configured `context_size` (plus a framing safety margin):
 1. **Zone 2 Share Cap & LOD Cascade:** Zone 2 is capped at `zone2_budget_share_pct` (default **`45%`**) of the remaining history budget so historical summaries never starve recent conversation. When needed, `render_zone2_lod_episodic_summary` cascades oldest `"summary"` chunks down to 1-line `"synopsis"` entries, and only drops oldest synopses if still over cap.

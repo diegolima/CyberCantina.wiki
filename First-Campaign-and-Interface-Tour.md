@@ -37,9 +37,10 @@ Clicking **New Campaign** opens the 3-step **New Campaign Wizard** (`NewCampaign
 
 1. **Step 1 — World, Persona & Name:** Select a World, pick an optional Player Persona, and customize the auto-generated campaign title.
 2. **Step 2 — Cast & Initial Placement:** Pick one or more participant characters for the campaign (multi-character ensembles or characters stationed at specific starting locations). Any selected character card exposes an optional **Start in Party** checkbox (unticked by default) if you want them to begin Turn 0 already allied in your party at the starting location.
-3. **Step 3 — Opening Focus:**
+3. **Step 3 — Opening Focus & Narrative Voice:**
    * **Character Focus:** Opens with the focused character's greeting (`initial_message`).
    * **World Focus:** Opens with the starting location's scene intro (`starting_message`), automatically staging co-present characters (and distinguishing party companions) via the Clerk (`__narrator__` Turn 0).
+   * **Narrative Voice (Locked on Launch):** Choose **1st-Person In-Character** (the character speaks and narrates as `"I"` while addressing you as `"you"`, selected by default only for 1-character **Character Focus** campaigns) or **3rd-Person Storyteller** (narrates all present NPCs in 3rd person while addressing you as `"you"`, selected by default for multi-character or **World Focus** campaigns). Once launched, the campaign's Narrative Voice stays fixed across all turns and can be viewed read-only under **World Settings → Narrative Voice (Locked)**.
 
 ---
 

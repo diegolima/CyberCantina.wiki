@@ -24,10 +24,13 @@ I lean against the bar and glance toward the rear door.
 @Yulia Halim: "Check the back latch." Notice the red laser dot trembling on her collar.
 ```
 
-### Empty / Solo Rooms
-* When you enter a location with no co-present characters, the stage header displays **Alone in &lt;Location&gt;**, the **Choices** button disables (since no NPC is present to guide), and your turns run as **Solo Scene** turns:
+### Empty / Solo Rooms & Narrative Voice Modes
+* **Empty / Solo Rooms:** When you enter a location with no co-present characters, the stage header displays **Alone in &lt;Location&gt;**, the **Choices** button disables (since no NPC is present to guide), and your turns run as **Solo Scene** turns:
   * World/location lore recall, secret room discovery rolls, d20 checks (`auto` / `forced`), World Clock advances, and **Exits** travel all work normally without pulling or inventing absent characters.
   * Off-site characters remain in their respective rooms and can still be reached via remote `@Name:` comms whispers.
+* **1st-Person In-Character vs. 3rd-Person Storyteller:** Chosen at campaign launch and locked for the run (distinct from the neutral **Unblinking Lens** Narrator commands below and out-of-character **Neuromancer** `/gm`):
+  * **1st-Person In-Character:** Keeps turns anchored in the campaign's original focus character's `"I"` perspective while addressing you as `"you"`. If additional characters are added or share the room with the focus character, co-present NPCs' speech and visible actions are rendered externally without telepathy; if you travel to another room where the focus character is absent and speak with another NPC, that room temporarily renders in **3rd-Person Storyteller** so `"I"` stays reserved exclusively for your original character.
+  * **3rd-Person Storyteller:** Narrates both single-NPC and multi-NPC rooms consistently in 3rd person (addressing you as `"you"`), applying your active preset's Storyteller template and all core affective/combat directives across any cast size.
 
 ---
 
