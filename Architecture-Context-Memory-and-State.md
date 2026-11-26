@@ -29,7 +29,7 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 │ Zone 4: Ephemeral Tail Frame                                            │
 │   World Clock, active room & 1-hop exits, hierarchical container        │
 │   breadcrumbs (<spatial_hierarchy>), L1 ambiance & LCA transition cues, │
-│   scene flags, budget-packed two-form RAG recalls (full + short) &      │
+│   scene flags, visible room props (<location_props>), budget-packed      │
 │   elevated episode turns, CARE lexical affect & relational stances,     │
 │   Starting Physical State (speaker, co-present NPCs, & Player           │
 │   <player_physical_state> when non-unspecified), d20 outcome, Phase 3   │
@@ -73,7 +73,7 @@ CyberCantina combines three complementary memory layers:
 Campaign history is stored as an **acyclic tree of `TurnNodeRecord`s** (`turn_nodes.parent_turn_id`), not a linear list.
 
 Every branch-mutable artifact carries turn lineage:
-* **`world_state_snapshots`, `character_states`, & `persona_turn_states`:** Keyed directly to `turn_id`. `character_states` and `persona_turn_states` persist per-turn `physical_stance` (`unspecified` + 9 active postures) and `physical_context` (`<= 120` chars) with smart staleness resets on relocation or `>= 30`-minute time skips (`location_changed` / `time_skip`, preserving `restrained` / `incapacitated`). Note that Player physical state works uniformly even when `campaign.persona_id` is unset.
+* **`world_state_snapshots`, `character_states`, & `persona_turn_states`:** Keyed directly to `turn_id`. `world_state_snapshots` also persist branch-scoped tracked-prop and `/search` metadata (`revealed_prop_ids`, `claimed_prop_ids`, `spawned_props`, `location_search_last_turn_depth`, `auto_spawned_prop_location_ids`). `character_states` and `persona_turn_states` persist per-turn `physical_stance` (`unspecified` + 9 active postures) and `physical_context` (`<= 120` chars) with smart staleness resets on relocation or `>= 30`-minute time skips (`location_changed` / `time_skip`, preserving `restrained` / `incapacitated`). Note that Player physical state works uniformly even when `campaign.persona_id` is unset.
 * **`location_nodes` & `location_edges`:** Improvised rooms and newly opened links carry `created_at_turn_id` and `superseded_at_turn_id`.
 * **`vector_entries` & `episodic_chunks` & `MemoryShard`s:** Branch-created memories carry `anchor_turn_id` and optional `superseded_at_turn_id`.
 
@@ -84,7 +84,7 @@ When you swipe, edit an earlier message, or check out any turn node (`POST /api/
 ## 4. Epistemic Isolation
 
 * **Room Presence Filtering:** Only characters sharing `active_location.id` participate in Phase 3 cognition, witness public actions, or receive Zone 3 records of those turns.
-* **Lore Scoping:** World lore (`location_id IS NULL`) is searchable globally; active room lore is injected deterministically in `<active_location>` (and `secret` location lore is excluded from Phase 1 entity hints); remote room lore is surfaced only when brought up in conversation. Campaign-scoped Copy-on-Write lore edits (`campaign_location_lore_overrides`) override base world location lore cleanly per campaign.
+* **Lore Scoping & Props Isolation:** World lore (`location_id IS NULL`) is searchable globally; active room lore is injected deterministically in `<active_location>` (and `secret` location lore is excluded from Phase 1 entity hints); remote room lore is surfaced only when brought up in conversation. Campaign-scoped Copy-on-Write lore edits (`campaign_location_lore_overrides`) override base world location lore cleanly per campaign. Tracked Level 0 `location_props` stay excluded from World Codex and RAG `vector_entries`, and unrevealed `is_hidden` props stay redacted from non-GM state bundles, prompts, and GM Talk until discovered in play.
 * **Whisper & Persona Isolation:** Private `@Character:` sensory lines are invisible to co-present peers during cognition, working memory, and episodic compression; player Persona secrets track explicit per-NPC unlock provenance (`PersonaKnowledgeProvenance`).
 
 ---
@@ -93,7 +93,7 @@ When you swipe, edit an earlier message, or check out any turn node (`POST /api/
 
 CyberCantina uses SQLite in **WAL mode** (`PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;`) across tables organized around:
 * **Identity & Config:** `users`, `user_passkeys`, `user_sessions`, `webauthn_challenges`, `providers`, `user_model_settings`, `prompt_presets`, `user_notes`, `app_meta`.
-* **Catalog Entities:** `worlds`, `location_containers`, `location_nodes`, `location_edges`, `lore_nodes`, `characters`, `character_versions`, `personas`.
+* **Catalog Entities:** `worlds`, `location_containers`, `location_nodes`, `location_props`, `location_edges`, `lore_nodes`, `characters`, `character_versions`, `personas`.
 * **Campaign State & Tree:** `campaigns`, `campaign_characters`, `campaign_character_memories`, `campaign_location_lore_overrides`, `campaign_container_lore_overrides`, `turn_nodes`, `world_state_snapshots`, `character_states`, `persona_turn_states`, `episodic_chunks`, `vector_entries`.
 
 ---

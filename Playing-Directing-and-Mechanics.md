@@ -47,14 +47,21 @@ When you want pure environmental narration, time passage, or external events wit
 
 | Slash Command | Narrative Mode | Effect |
 | :--- | :--- | :--- |
-| `/look`, `/scene`, `/describe` | `describe` | Describes the current room, exits, sensory markers, and ambient state neutrally. |
+| `/look`, `/scene`, `/describe` | `describe` | Describes the current room, exits, sensory markers, visible tracked props, and ambient state neutrally (dice-free). |
 | `/wait 30m`, `/pass 2h` | `advance` | Advances the World Clock by the requested duration (supports `m`/`min`/`minutes`, `h`/`hr`/`hours`, or a free-form pause) and decays character CARE states over elapsed time. |
 | `/event <detail>`, `/complication <detail>` | `complication` | Introduces an external hazard or unexpected inciting event into the scene. |
 | `/narrate <directive>`, `/direct`, `/custom` | `custom` | Issues a custom directorial instruction to the Narrator (or opens the custom directive input if no argument is supplied). |
 
-> Narrator turns never trigger d20 dice rolls and run with a neutral narrator system prefix (`narrator_zone1_system`).
+> Narrator turns never trigger d20 dice rolls and run with a neutral narrator system prefix (`narrator_zone1_system`). Use `/search` below when you want an active inspection roll.
 
 * **`/gm [question]` (`gm`, alias `/neuromancer`):** Opens **GM Talk (Neuromancer)** out of character—or, when followed by text (e.g., `/gm What happened in @Turn 2?`), sends the question immediately without spending a turn.
+
+### Searching Rooms & Tracked Location Props (`/search`)
+Tracked **Location Props** are portable key items placed in Level 0 rooms (separate from World Codex lore). While neutral `/look` only hints at visible props without rolling dice, **`/search [focus]`** (or clicking the **Search** button beside **Narrator**) performs an active character inspection:
+* **Zero-Leak Fixed DC 12 Check:** `/search` always rolls a `DC 12` Perception/Investigation check even in empty rooms (promoting `Disabled` dice mode to `Forced` automatically) so whether hidden items exist cannot be inferred. Freeform search actions in normal prose also unlock hidden props on Clean or Critical Success.
+* **5-Turn Per-Room Cooldown:** Searching a room starts a **5-turn branch-scoped cooldown** (`5` turns on that room; does not reset when leaving/re-entering, resets cleanly if you branch prior to the search, and is bypassed completely in **GM Mode**). When on cooldown, both the **Search** button and `/search` command disable with the remaining turns tooltip.
+* **Optional Crit Auto-Spawn:** If **Auto-spawn situational props on `/search` Critical Success** is enabled in World Settings, an unpinned Critical Success (`d20 = 20` or `margin >= +5`) from `/search` in a room with `0` uncollected props materializes **1 bounded utility prop** (clue, mundane tool, minor consumable, or improvised aid—never weapons, currencies, or master keys) once per room.
+* **Inventory Transfer:** `/search` reveals items in the room rather than auto-looting; when the Player or a co-present NPC picks up a visible prop in play, it transfers into their inventory and leaves the room on that timeline branch.
 
 ---
 
