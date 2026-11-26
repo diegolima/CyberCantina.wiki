@@ -13,7 +13,8 @@ After completing initial setup, you land on the **Home Deck** (`HomeScreen`):
 * **Worlds** — Browse, inspect, edit, or create interconnected worlds and maps (and upload scene images; the card loops through each world's primary image when available).
 * **Characters** — Browse, edit, version, or create AI character agents (and upload emotional portraits or galleries).
 * **Personas** — Manage your player identities, quick-reference taglines, portraits/photo albums, personal equipment, and secret lore entries (the card cycles through persona portraits when available).
-* **Campaigns** — Resume any active story or launch a new campaign from the wizard.
+* **Campaigns** — Resume any active story or launch a new campaign from the wizard. Launching or opening a campaign updates the browser URL to `/campaigns/<campaign-id>`, so you can bookmark campaigns, refresh directly into a campaign, or run different campaigns in separate tabs without overwriting one another. Opening `/` always lands on the Home Deck.
+* **Browser Back / Forward & Mobile Gestures** — Browser Back (including mobile swipe-back gestures) dismisses open modals, pickers, confirmation dialogs, and mobile overlay drawers one layer at a time before returning from `/campaigns/<campaign-id>` to `/` (Home). Closing modals or switching tabs never resurrects closed dialogs when pressing Forward. If an editor/wizard has unsaved edits—or if you press Back from a campaign while a turn is actively streaming—CyberCantina prompts you to stay or discard/leave before navigating.
 * **Import / Export Row** — Import SillyTavern cards (`.png` / `.json`) or CyberCantina bundles (`.zcc` / `.zip`), or export your creations. (You can also drag and drop files directly onto the Home window.)
 
 ---
