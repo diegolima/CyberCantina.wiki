@@ -25,6 +25,7 @@ I lean against the bar and glance toward the rear door.
 ```
 
 ### Empty / Solo Rooms & Narrative Voice Modes
+* **Action Composer & Magic Wand:** Click the composer's **Magic Wand** button to draft a short grounded turn or refine your draft in `*action*` / `"dialogue"` format—automatically scoping to the NPCs actually present in the active or overridden room (or solo observations when alone) without altering your intent or inventing NPC replies.
 * **Empty / Solo Rooms:** When you enter a location with no co-present characters, the stage header displays **Alone in &lt;Location&gt;**, the **Choices** button disables (since no NPC is present to guide), and your turns run as **Solo Scene** turns:
   * World/location lore recall, secret room discovery rolls, d20 checks (`auto` / `forced`), World Clock advances, and **Exits** travel all work normally without pulling or inventing absent characters.
   * Off-site characters remain in their respective rooms and can still be reached via remote `@Name:` comms whispers.
