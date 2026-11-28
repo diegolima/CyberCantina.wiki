@@ -125,7 +125,7 @@ Under the **Semantic Vectors & Memory** card in **Admin Settings → Models**:
 
 ### 3-Tier Memory, LOD & Recall Budget Thresholds
 
-All 6 LOD and recall budget controls below (plus `Max Scene Flags`, `Working Turns`, and **GM Talk** settings) can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory**, and tuned per user (auto-saved on change, with per-field reset icons) across the **Recent Dialogue**, **Story Recaps**, **Long-Term Recall**, **Scene State & Turn Engine**, and **GM Talk** cards in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
+All 6 LOD and recall budget controls below (plus `Max Scene Flags`, `Working Turns`, **GM Talk**, and **Chapter Novelization** settings) can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory** (and **Chapter Novelization Defaults**), and tuned per user (auto-saved on change, with per-field reset icons) across the **Recent Dialogue**, **Story Recaps**, **Long-Term Recall**, **Scene State & Turn Engine**, **GM Talk**, and **Chapter Novelization** cards in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
 
 | Setting | Default | Range | Effect |
 | :--- | :---: | :---: | :--- |
@@ -143,6 +143,9 @@ All 6 LOD and recall budget controls below (plus `Max Scene Flags`, `Working Tur
 | **GM Model Role** (`gm_model_role`) | `primary` | `primary` \| `clerk` | Selects whether **Neuromancer** (GM Talk) runs on your **Primary (Actor)** or **Clerk** profile (preserving `context_size` to avoid Ollama reloads; supports **Browser Ollama** and **WebGPU**). |
 | **GM Temperature** (`gm_temperature`) | `0.5` | `0.0–2.0` | Sampling temperature used specifically for out-of-character GM Talk responses. |
 | **GM Max Tokens** (`gm_max_tokens`) | `1024` | `128–4096` | Maximum output tokens per GM Talk reply. |
+| **Chapter Max Output Tokens** (`chapter_max_tokens`) | `4096` | `512–16384` | Dedicated maximum output tokens per **Prose LLM** novel chapter generation pass (`Story → Chapters`). |
+| **Chapter Context Window Override** (`chapter_context_size`) | *Inherit Actor* (`null`) | `4096–131072` | Optional context window override exclusive to chapter novelization. Leaving it blank inherits your Actor `context_size` so local Ollama does not reload VRAM; oversized transcripts automatically fall back to sequential multi-chunk drafting & stitching. |
+| **Chapter Temperature** (`chapter_temperature`) | `0.7` | `0.0–2.0` | Sampling temperature used exclusively for novel chapter prose streaming. |
 
 For guidance on matching `N`, `K`, prompt presets, and `max_tokens` to your Ollama `num_ctx`, see [Context Sizing & Performance](Context-Sizing-and-Performance).
 

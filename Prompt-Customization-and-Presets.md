@@ -30,7 +30,7 @@ Administrators manage system-wide presets under **Admin Settings → Prompts & P
 
 ---
 
-## 3. The 4 Prompt Role Categories (20 Prompt Keys)
+## 3. The 4 Prompt Role Categories (22 Prompt Keys)
 
 Inside the Prompt Presets Manager, prompts are organized into four roles (`promptRoleDefinitions.ts`):
 
@@ -52,6 +52,8 @@ Inside the Prompt Presets Manager, prompts are organized into four roles (`promp
 * `clerk_arbitration_system` — Two-tier inventory dispute referee when multiple characters claim the same item.
 * `clerk_world_start_placement_system` — Generates brief physical staging text when launching a `world`-focused campaign.
 * `gm_codex_draft` — Structured extraction prompt used by **GM Talk** when drafting a candidate World Codex entry (`Title`, `Category`, `entity_tags`, and in-universe prose) for deterministic user confirmation; supports `{world_name}` and `{spoiler_policy}`.
+* `chapter_novelizer_system` — Instructs the Actor (**Prose**) LLM when transforming a closed campaign chapter's clean transcript into literary Markdown novel prose; supports `{world_name}`, `{pov_directive}`, `{length_directive}`, and `{steering_directive}`.
+* `chapter_metadata_system` — Clerk structured extraction prompt (`ChapterMetadataLLMOutput`) that generates a concise evocative chapter title and one-line collapsed-card summary after chapter novel prose finishes.
 
 ### Wizard
 * `wizard_world_system` — 1.2 World & Spatial Graph Wizard.
