@@ -49,7 +49,7 @@ You can host CyberCantina on a minimal-cost CPU-only VPS and let visitors use th
 * **Serve over `https://`:** Both WebGPU (`navigator.gpu`) and Chrome/Firefox Local Network Access permission prompts for `http://localhost:11434` require a secure HTTPS origin.
 * **WebSocket upgrade support:** Ensure your reverse proxy (Nginx, Caddy, Cloudflare) forwards `Upgrade`/`Connection` headers on `/api/local-relay/ws` and sets `CYBERCANTINA_ALLOWED_ORIGINS` to your public HTTPS origin.
 * **Single backend worker:** The browser relay hub (`LocalRelayHub`) holds WebSocket sessions in-memory alongside SQLite, so run `uvicorn` with a single worker (`--workers 1`).
-* **Keep `local_hash` embeddings:** Leave embeddings on the default `local_hash` mode so the host needs zero neural embedding RAM or GPU.
+* **Low-RAM embedding option:** Docker images pre-bundle `fastembed` (`BAAI/bge-small-en-v1.5`, ~67 MB ONNX) and enable it by default; on ultra-constrained hosts you can switch **Embedding Engine** to `local_hash` in **Admin Settings → Models** for zero neural embedding RAM.
 
 ---
 
@@ -81,7 +81,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-If you plan to use local ONNX embeddings (`fastembed` mode in Admin Settings → Models), install the optional `embeddings` extra as well:
+Docker images pre-install the `embeddings` extra and pre-bake the `BAAI/bge-small-en-v1.5` ONNX weights into the image for instant offline startup. For bare-metal installs, include the optional `embeddings` extra to enable default `fastembed` semantic embeddings (otherwise bare-metal stays on zero-dependency `local_hash` fallback):
 
 ```bash
 pip install -e ".[dev,embeddings]"

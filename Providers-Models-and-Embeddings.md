@@ -117,11 +117,11 @@ Under the **Semantic Vectors & Memory** card in **Admin Settings → Models**:
 
 | Mode | Dependencies | How It Works |
 | :--- | :--- | :--- |
-| **`local_hash`** (default) | Zero external dependencies | Deterministic n-gram + word feature-hashing (`384` dimensions by default). Instant, offline, and requires no downloaded embedding model. |
-| **`openai_compat`** | Configured system provider | Calls Ollama `/api/embed` or `/v1/embeddings` (default model `nomic-embed-text`) for true neural embeddings; falls back to `local_hash` if the embedding model is not pulled yet. |
-| **`fastembed`** | Optional `embeddings` extra (`fastembed`) | Runs local ONNX text embeddings in-process inside the backend. |
+| **`fastembed`** *(default when installed)* | Pre-bundled in Docker; `.[embeddings]` extra on bare metal | Runs asymmetric local ONNX neural embeddings in-process using **`BAAI/bge-small-en-v1.5`** (`384` dims, `query_embed` / `passage_embed`, weights pre-baked into the Docker image). Existing `local_hash` installs automatically migrate in the background on startup with zero RAG downtime; falls back safely to `local_hash` (stamping `local_hash\|384`) if unavailable. |
+| **`local_hash`** *(bare-metal fallback)* | Zero external dependencies | Deterministic n-gram + word feature-hashing (`384` dimensions by default). Instant, offline, and requires no ONNX weights. |
+| **`openai_compat`** | Configured system provider | Calls Ollama `/api/embed` or `/v1/embeddings` (default model `nomic-embed-text`) in batches for neural embeddings; falls back honestly to `local_hash` if the embedding model is unreachable. |
 
-> **Reindexing:** Vector entries store an `embedding_fingerprint` identifying which embedding space generated them. Whenever you switch embedding modes or models, previously indexed memories are flagged as stale and skipped in vector comparisons until you click **Reindex** in **Admin Settings → Models** (which runs `POST /api/admin/embeddings/reindex`).
+> **Reindexing & Zero-Downtime Upgrades:** Vector entries store an `embedding_fingerprint` (such as `fastembed|BAAI/bge-small-en-v1.5` or `local_hash|384`) identifying the exact embedding space that generated them—never poisoned on runtime fallback. Upgrading from `local_hash` keeps `local_hash` serving live searches while background re-embedding completes, then swaps atomically (leaving `openai_compat` and explicit admin choices untouched). Whenever you manually switch embedding modes or models later, stale rows are flagged until you click **Reindex** in **Admin Settings → Models** (`POST /api/admin/embeddings/reindex`).
 
 ### 3-Tier Memory, LOD & Recall Budget Thresholds
 
