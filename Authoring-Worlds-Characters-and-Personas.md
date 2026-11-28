@@ -78,4 +78,18 @@ Throughout the **Map Details Drawer**, **World Codex**, **Bookmark Notes**, and 
 
 ---
 
+## 5. Updating Built-In Starter Worlds & Characters
+
+When CyberCantina ships a newer seed version of a built-in starter asset (**The Green Lie** or **Yulia Halim**, including legacy *Kira Vance* snapshots), players with an older version in their library see an **Update available** badge on the **Worlds** / **Characters** Home cards, an **Update** button in the Home entity picker, and an update banner inside the World/Character Inspector modals:
+
+* **Library-Only & Campaign Snapshot Safety:** Built-in seed updates are strictly library-only and never appear inside active campaigns. If existing campaigns already use that world or character, updating from the library uses Copy-on-Write so running campaigns remain untouched on their original snapshot while your library (and future campaigns) receive the new seed.
+* **Unmodified Starter Assets:** Clicking **Update** opens a compact confirmation modal showing the version bump and changelog summary; confirming updates the asset cleanly and remaps any linked characters' artifact lore references automatically.
+* **Modified Starter Assets (`Save Copy & Update`, `Replace & Discard Edits`, or `Skip`):** If you have edited the starter world or character (including adding custom media), the update modal offers three choices:
+  * **Save Copy & Update (Recommended):** Saves your edited version as an independent copy (`<Name> (Custom Copy)`, editable in the modal) with all edits, custom uploaded media, and character version history preserved, while installing the fresh built-in seed alongside it. When updating a modified starter world, custom or edited linked characters stay on your saved copy while unmodified built-in characters move to the updated world with artifact lore links remapped.
+  * **Replace & Discard Edits:** Replaces the asset with the fresh built-in seed (warning beforehand if custom uploaded media will be dropped).
+  * **Skip vN:** Dismisses the Home card and picker update badges until an even newer seed version ships, while leaving a quiet **Review Update** option inside the Inspector modal in case you change your mind.
+* *(Note: **Profile → Account → Restore Default World & Character** only restores deleted starter assets; use the library **Update** button to upgrade existing ones.)*
+
+---
+
 **Next:** [Importing & Exporting](Importing-and-Exporting)
