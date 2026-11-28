@@ -138,7 +138,7 @@ All 6 LOD and recall budget controls below (plus `Max Scene Flags`, `Working Tur
 | **Zone 2 Salience Bonus** | `2` | `0–10` | Effective-age bonus granted to pivotal high-salience episodes (`salience_score >= 8`) so they remain in full summary form longer. |
 | **Zone 2 History Budget Share (%)** | `45%` | `10–80%` | Maximum share of remaining history budget allocated to Zone 2 episodic LOD summaries under context pressure. |
 | **Zone 4 Prose Recall Budget (tok)** | `450` | `100–2000` | Token budget for mixed `full`/`short` recalled memories in Zone 4 Actor prompts (Rank 0 always `full`). |
-| **Phase 3 Cognition Recall Budget (tok)** | `220` | `60–1000` | Token budget for mixed `full`/`short` recalled memories in Phase 3 Character Cognition (with up to 2 personal `character_shard` slots reserved). |
+| **Phase 3 Cognition Recall Budget (tok)** | `450` | `60–1000` | Token budget for short-first mixed `full`/`short` recalled memories in Phase 3 Character Cognition (with up to 2 personal `character_shard` slots reserved). |
 | **RAG Top-K** (`memory_config.rag_top_k`) | `4` | `1–15` | Base retrieval count (dynamically adjusted by RRF lexical/embedding consensus) for hybrid vector + BM25/IDF recall. |
 | **GM Model Role** (`gm_model_role`) | `primary` | `primary` \| `clerk` | Selects whether **Neuromancer** (GM Talk) runs on your **Primary (Actor)** or **Clerk** profile (preserving `context_size` to avoid Ollama reloads; supports **Browser Ollama** and **WebGPU**). |
 | **GM Temperature** (`gm_temperature`) | `0.5` | `0.0–2.0` | Sampling temperature used specifically for out-of-character GM Talk responses. |

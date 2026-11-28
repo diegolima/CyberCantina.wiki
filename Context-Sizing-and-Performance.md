@@ -78,8 +78,8 @@ CyberCantina defaults to **`12k` (`12,288` tokens)** for the **Primary Actor** a
 * **Zone 2 Episodic History & LOD Cascade (long campaigns):**
   * Instead of keeping every historical episode at full paragraph length, Zone 2 keeps the newest `lod_summary_chunks` (`6` default, plus `+2` `lod_importance_bonus` for pivotal `salience_score >= 8` episodes) at full summary detail (~60–120 tokens each) and compresses older episodes into 1-line synopses (~20–30 tokens each).
   * Over **200–500 turns**, Zone 2 stays compact (~1,200–2,500 tokens typical) and is additionally bounded by `zone2_budget_share_pct` (`45%` default) when running near an Ollama `num_ctx` ceiling—allowing **`12k`–`16k`** Actor contexts to sustain long multi-hundred-turn campaigns cleanly.
-* **Two-Form Recall Token Budgets (`450` Actor Zone 4 / `220` Phase 3 Cognition):**
-  * Caps `<recalled_memories_and_lore>` in Zone 4 (`recall_budget_prose_tokens`, default `450`) and Phase 3 Cognition (`recall_budget_cognition_tokens`, default `220`) by packing Rank 0 in `full` form and subsequent hits as 1-line `short` synopses (upgrading to `full` if spare budget permits). This prevents verbose lore injections or large `rag_top_k` values from inflating every prompt unexpectedly.
+* **Two-Form Recall Token Budgets (`450` Actor Zone 4 / `450` Phase 3 Cognition):**
+  * Caps `<recalled_memories_and_lore>` in Zone 4 (`recall_budget_prose_tokens`, default `450`, full-Rank-0 first) and Phase 3 Cognition (`recall_budget_cognition_tokens`, default `450`, **short-first** packing so multiple compact synopses and up to 2 personal shards survive alongside top episode hits instead of being crowded out by a single verbose chunk). Phase 3 Cognition also receives a compact **Cognition Context Bridge**: a witnessed Zone 2 1-line synopsis strip (`~350` tok max) plus up to 3 witnessed recent unsummarized turns (`~300` tok max, whisper-filtered).
 
 ---
 

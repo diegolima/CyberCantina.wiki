@@ -198,4 +198,15 @@ To prevent characters (or your protagonist) from teleporting between poses acros
 
 ---
 
+## 9. Multi-Scene Arc Objectives & Deal Continuity
+
+While **`Core Drive`** captures a character's lifelong motivation and **`Active Scene Want / Plan`** tracks moment-to-moment scene tactics, **Arc Objectives** bridge the multi-scene gap in between (hours or days—such as escaping through the Sluice before patrol lockdowns):
+
+* **Quiet Always-On Compass:** Active Arc Objectives (plus any **Deadline Cue** and current in-world time) appear as a concise background line inside **Phase 3 Character Cognition** and **Phase 4 Zone 4**, framed so characters keep agreements and deadlines in view without obsessively derailing unrelated beats.
+* **Automatic Lifecycle & Anti-Churn Guardrails:** The Phase 5 Clerk maintains each NPC's Arc Objective via structured actions (`keep`, `set`, `refine`, `complete`, `abandon`). Deterministic anti-churn rules prevent routine conversation from overwriting an undisturbed goal—pivoting an active objective requires either completing/abandoning it or an acute **Disruption** (`Major Event`, `trauma`/`betrayal` memory, `grave_wrong`, or severe threat + negative goal shock, which also wakes up passive co-present bystanders).
+* **Secondary Commitments (`commitment` Memories):** Agreements, debts, payments, and rendezvous promises alongside or outside the primary Arc Objective are indexed as high-salience **`commitment`** memory shards so characters recall deals reliably across long campaigns.
+* **GM Mode Manual Control:** When **Unlock Lore & Secrets (GM Mode)** is enabled, use **Set / Edit / Clear** on the **Arc Objective** card inside **Codex → Major Characters → Current (Live)** to adjust or clear an NPC's active objective directly on the current timeline branch.
+
+---
+
 **Next:** [Live Inspector, Map & Timeline](Live-Inspector-Map-and-Timeline)

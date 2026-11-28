@@ -158,7 +158,7 @@ You can tune these settings globally in **Admin Settings → Models → Semantic
 | **Episodic Chunk Size (`K`)**<br>`episodic_chunk_size` | `6` turns *(max `8` on CPU)* | **`10` – `14` turns** | Summaries compress larger narrative arcs into richer, more cohesive "chapter" chronicles rather than fragmented 6-turn snippets. |
 | **Actor Max Tokens**<br>`actor_profile.max_tokens` | `1024` tokens | **`2048` – `3072` tokens** | Allows long-form, descriptive prose, multi-character dialogue exchanges, and atmospheric room transitions without cutting off mid-sentence. |
 | **Prose Recall Budget**<br>`recall_budget_prose_tokens` | `450` tokens | **`800` – `1,200` tokens** | Injects complete, detailed lorebook entries and multiple character memory shards simultaneously into Zone 4 without degrading them into 1-line synopses. |
-| **Cognition Recall Budget**<br>`recall_budget_cognition_tokens` | `220` tokens | **`400` – `600` tokens** | NPCs can evaluate up to 4–6 personal memory shards during private Phase 3 thoughts, creating deeper psychological continuity. |
+| **Cognition Recall Budget**<br>`recall_budget_cognition_tokens` | `450` tokens | **`600` – `900` tokens** | NPCs can evaluate full-text personal memory shards and episode hits simultaneously during private Phase 3 thoughts, creating deeper psychological continuity. |
 | **Prompt Preset**<br>*Admin Settings → Prompts* | `Balanced` / `Concise` | **`Novelistic & Descriptive`** | Activates CyberCantina's richest narrative prompt template, expanding evocative sensory descriptions and interior NPC monologue. |
 
 > [!TIP]
