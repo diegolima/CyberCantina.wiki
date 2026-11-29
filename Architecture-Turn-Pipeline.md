@@ -86,7 +86,7 @@ Runs inside an `asyncio.shield`-protected worker so client disconnects never cor
 
 *Error Recovery:* If a non-cancellation Phase 5 failure occurs after `turn_saved`, `restore_turn_canonical_states` reverts provisional CARE previews back to canonical non-provisional states (preserving `arc_objective` and marking `telemetry.phase5_pending=True`), and `POST /api/campaigns/{campaign_id}/turns/{turn_id}/retry-phase5` provides idempotent recovery via the UI's **Retry State Sync** button.
 
-*Emitted SSE events:* `phase4_start` / `phase4_agent_start` / `phase4_agent_complete` (with `phase5_*` compatibility aliases) and `phase5_complete` (`phase4_complete` alias) carrying the updated `CampaignStateBundle`.
+*Emitted SSE events:* `phase4_start` / `phase4_agent_start` / `phase4_agent_complete` / `phase4_agent_error` / `phase4_arbitration_start` (progress events handled without double-firing on legacy listeners) and a single `phase5_complete` event carrying `{"turn": ..., "state_delta": CampaignTurnDelta}`—omitting duplicate `phase4_complete` full bundles and quadratic $O(N)$ turn arrays while patching `CampaignStateBundle` incrementally in the client (the synchronous `POST /api/campaigns/{id}/turns` endpoint still returns a full `CampaignStateBundle`).
 
 ---
 

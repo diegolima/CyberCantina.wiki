@@ -1,6 +1,6 @@
 # Context Sizing & Performance
 
-CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native **Ollama** (`ollama` and `browser_ollama`) `/api/chat` requests, applies per-model `context_window_size` ceilings on **In-Browser WebGPU** (`webgpu`), and reads probed/catalog `context_length` metadata (OpenRouter catalog → live probe → persisted provider cache) on **OpenAI-compatible / cloud providers** for both overflow protection and automatic Zone 4 recall scaling.
+CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native **Ollama** (`ollama` and `browser_ollama`) `/api/chat` requests, applies per-model `context_window_size` ceilings on **In-Browser WebGPU** (`webgpu`), and reads probed/catalog `context_length` metadata (OpenRouter catalog → live probe → persisted provider cache, falling back to a **`65,536`-token safety ceiling** when unprobed) on **OpenAI-compatible / cloud providers** for both overflow protection and automatic Zone 4 recall scaling.
 
 > **Provider Scope:** `context_size` applies to native **Ollama** (`ollama`, `browser_ollama`) and **WebGPU** (`webgpu`) endpoints. Cloud APIs and OpenAI-compatible servers (**OpenRouter**, **AI Horde**, `vLLM`, `LM Studio`, `llama.cpp` server) manage context limits server-side, so the Context size slider is hidden for those providers.
 >
