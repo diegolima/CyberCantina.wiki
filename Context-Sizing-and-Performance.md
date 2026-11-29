@@ -1,6 +1,6 @@
 # Context Sizing & Performance
 
-CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native **Ollama** (`ollama` and `browser_ollama`) `/api/chat` requests and applies a per-model `context_window_size` ceiling on **In-Browser WebGPU** (`webgpu`) for both the **Main (Actor)** and **Auxiliary Clerk** roles.
+CyberCantina sends **`num_ctx`** (`Context size (num_ctx)`) directly on native **Ollama** (`ollama` and `browser_ollama`) `/api/chat` requests, applies per-model `context_window_size` ceilings on **In-Browser WebGPU** (`webgpu`), and reads probed/catalog `context_length` metadata (OpenRouter catalog → live probe → persisted provider cache) on **OpenAI-compatible / cloud providers** for both overflow protection and automatic Zone 4 recall scaling.
 
 > **Provider Scope:** `context_size` applies to native **Ollama** (`ollama`, `browser_ollama`) and **WebGPU** (`webgpu`) endpoints. Cloud APIs and OpenAI-compatible servers (**OpenRouter**, **AI Horde**, `vLLM`, `LM Studio`, `llama.cpp` server) manage context limits server-side, so the Context size slider is hidden for those providers.
 >
@@ -79,8 +79,9 @@ CyberCantina defaults to **`12k` (`12,288` tokens)** for the **Primary Actor** a
 * **Zone 2 Episodic History & LOD Cascade (long campaigns):**
   * Instead of keeping every historical episode at full paragraph length, Zone 2 keeps the newest `lod_summary_chunks` (`6` default, plus `+2` `lod_importance_bonus` for pivotal `salience_score >= 8` episodes) at full summary detail (~60–120 tokens each) and compresses older episodes into 1-line synopses (~20–30 tokens each).
   * Over **200–500 turns**, Zone 2 stays compact (~1,200–2,500 tokens typical) and is additionally bounded by `zone2_budget_share_pct` (`45%` default) when running near an Ollama `num_ctx` ceiling—allowing **`12k`–`16k`** Actor contexts to sustain long multi-hundred-turn campaigns cleanly.
-* **Two-Form Recall Token Budgets (`450` Actor Zone 4 / `450` Phase 3 Cognition):**
-  * Caps `<recalled_memories_and_lore>` in Zone 4 (`recall_budget_prose_tokens`, default `450`, full-Rank-0 first) and Phase 3 Cognition (`recall_budget_cognition_tokens`, default `450`, **short-first** packing so multiple compact synopses and up to 2 personal shards survive alongside top episode hits instead of being crowded out by a single verbose chunk). Phase 3 Cognition also receives a compact **Cognition Context Bridge**: a witnessed Zone 2 1-line synopsis strip (`~350` tok max) plus up to 3 witnessed recent unsummarized turns (`~300` tok max, whisper-filtered).
+* **Two-Form Recall Token Budgets (Auto-Scaled Zone 4 / `450` Phase 3 Cognition):**
+  * When you leave **Zone 4 Prose Recall Budget (`recall_budget_prose_tokens`)** at its default without a personal override, CyberCantina automatically scales Zone 4 recall headroom from your Actor model's context ceiling (**`450`** tok below `32k` or unknown → **`900`** tok at `32k–63k` → **`1,200`** tok at `>=64k`), unlocking larger dynamic verbatim turn excerpts (`300` user / `800` prose chars instead of `160` / `340`) while capping Rank 0 at **`<= 55%`** of the budget (`120`-tok floor) so Rank 1+ lore and shards always keep room.
+  * Phase 3 Cognition (`recall_budget_cognition_tokens`, default `450`) clamps elevated verbatim turn excerpts to `<= 300` chars and packs **short-first** alongside up to 2 personal shard slots, a witnessed Zone 2 1-line synopsis strip (`~350` tok max), and up to 3 witnessed recent unsummarized turns (`~300` tok max, whisper-filtered).
 * **CPU ONNX Embeddings & Incremental Shard Writes:**
   * Default `fastembed` (`BAAI/bge-small-en-v1.5`) runs in-process on CPU off the async event loop, batching Phase 2 queries (`1–4` short strings) in a single pass and incrementally diffing character memory shards so only new, edited, or stale-fingerprint shards are embedded on write.
 
