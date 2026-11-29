@@ -47,7 +47,7 @@ You can export an in-progress campaign either from the **Export Campaign** butto
 * **Importing a campaign:**
   * Campaign imports always use **`copy` semantics** (creating a new campaign instance without overwriting existing campaigns).
   * By default, **"Import base world, characters & persona as standalone library items"** is **unchecked**: the campaign's base world and characters remain private to that campaign (not cluttering your galleries, automatically cleaned up if you later delete the campaign, while still allowing you to re-export the campaign), and the persona runs from its campaign snapshot. Check the box if you also want the base world, characters, and persona added to your standalone libraries.
-  * Vector memories automatically reuse embeddings when both servers share the same embedding model, or re-embed transparently when moving between different embedding providers.
+  * Vector memories automatically reuse embeddings (and preserve `emotional_weight` salience scores on `character_shard` rows) when both servers share the same embedding model, or re-embed transparently when moving between different embedding providers while preserving `emotional_weight`.
 
 ### Inspecting, Unlocking & Importing a `.zcc` Bundle
 When you upload or drop a `.zcc` archive:
