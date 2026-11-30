@@ -81,9 +81,24 @@ CyberCantina divides turn work across two LLM roles:
 * **GM Talk Role & Agentic Tools (`Profile → Preferences → Behavior → GM Talk`)**:
   * Point **GM Model Role** at **Clerk** and enable **GM Agentic Tools** to keep a prose-tuned **Primary** model writing narrative turns while a tool-capable **Clerk** (such as `qwen3`, `gemma4`, or an OpenRouter/OpenAI-compatible model) handles live Codex/turn lookups, single-round `lookup_game_rules` queries when `@mechanics` is referenced, and conversational World Codex proposals in **Neuromancer**. Providers without native tool calling (**WebGPU**, **AI Horde**) and non-tool chat templates automatically fall back to standard single-shot GM Talk mode with an inline notice (including deterministic `@mechanics` rule-snippet matching).
 
+### Situational Model Routing (Content-Aware Switching)
+
+Found below the primary role cards in **Admin Settings → Models** (and **Profile → Preferences → Models** when per-user model overrides are allowed), **Situational Model Routing** automatically delegates matching turns and chapters to specialized secondary models without packing static "jailbreak" instructions into Zone 1 on ordinary turns.
+
+* **Ordered Priority Rules & Starter Templates:** Add up to `16` priority-ordered rules (or instantiate any of the 4 curated opt-in presets via **Add Starter Template**: *Mature / Intimate*, *Gritty Violence & Horror*, *Dark Themes / Moral Dilemmas*, and *High-Stakes Climax / Strategy*). When multiple rules cross their confidence thresholds on a turn, the highest-priority rule wins. Each rule supports:
+  * **Natural-Language Condition & Confidence Threshold** (`0.10–0.99`, default `0.70`), evaluated semantically against the scene.
+  * **Deterministic Fast-Triggers** *(optional)*: Case-insensitive literal word-boundary keywords and/or **Narrator** modes (`describe`, `advance`, `complication`, `custom`) that match immediately without waiting on LLM classification.
+  * **Routing Scope (`actor_only` vs. `actor_and_clerk`)**: Keep Phase 1/3/5 structured tasks on your Primary **Clerk** (`actor_only`), or also swap Phase 3 cognition and Phase 5 post-turn state updates to either a rule-specific Clerk or the routed Actor model with Clerk sampling (`actor_and_clerk`). If **Clerk Mirrors Actor** is enabled, CyberCantina warns on `actor_only` rules so a stricter primary model isn't left digesting secondary prose in Phase 5.
+  * **Strict Mode (`strict_no_primary_fallback`)**: When enabled, refuses to fail open onto the Primary model if the rule's configured Actor (or rule Clerk under `actor_and_clerk`) is unavailable—returning a clear error instead of leaking a sensitive scene onto a strict model.
+  * **Scene Cooldown (`0–12` turns)** and optional **Zone 4 Prompt Addendum** (appended strictly as ephemeral turn guidance without mutating Zone 1).
+* **Zero-Extra-Call Piggyback vs. Dedicated Classifier:** By default, active rules piggyback on Phase 1 Clerk analysis with **zero extra LLM calls**; **Narrator** turns classify automatically because Phase 1 is skipped. Optionally check **Use dedicated Classifier model** to run a lightweight specialized model pre-Phase-1 instead.
+* **Reactive Hard-Block Fallback Rule:** Pick any configured rule as a safety net when a provider rejects a prompt or blocks generation mid-request (`400`/`403` moderation error or zero-token `content_filter` stop)—retrying automatically once onto the fallback model before prose begins streaming. *(Note: **Allow heuristic offline simulation fallback** never swallows explicit provider safety blocks.)*
+* **Test Rules Sandbox:** Open **Test Rules Sandbox** inside settings to run a dry-run check with a sample player message, recent-turn excerpt, and narrative mode against your unsaved draft rules—viewing per-rule confidence bars, winning rule, match source, and latency before saving.
+* **User Overrides & Privacy:** When per-user model overrides are allowed, users can customize routing in **Profile → Preferences → Models** (with a one-click **Reset Routing to System Defaults** action). Endpoint URLs (`base_url`) are never exposed to non-admin users, and exported `.zcc` archives strip private rule/provider IDs while keeping safe display metadata.
+
 ### Crucial Tip for Local Ollama Setups
 
-If you use two distinct Ollama models (for example, an 8B–24B Actor + a 3B Clerk), launch Ollama with:
+If you use two distinct Ollama models (for example, an 8B–24B Actor + a 3B Clerk)—or add a secondary routed Ollama Actor—launch Ollama with sufficient loaded model slots (e.g. `OLLAMA_MAX_LOADED_MODELS=2` or `3`):
 
 ```bash
 OLLAMA_MAX_LOADED_MODELS=2 ollama serve
