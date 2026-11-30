@@ -46,10 +46,10 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
   * *Exemptions:* Shared system providers (`scope = 'system'`) and local compute providers (`browser_ollama`, `webgpu`) are never affected by `provider_credential_store` or credential purges.
 
 ### Server Configuration & Media Governance (**Admin Settings → Server Config**)
-* **Per-User Media Storage Quota (`user_media_quota_mb`)**: Optional cap counting private uploaded/imported images and linked videos once per shared asset (administrators and built-in starter media are exempt). Replacing a larger linked video with a smaller one is allowed even at `100%` quota because net usage decreases.
-* **Fine-Grained Upload Toggles (`allow_image_uploads`, `allow_video_uploads`)**: Independently disable image or video uploads (and `.zcc` media imports) for standard accounts while keeping administrator accounts unrestricted. Standard accounts importing `.zcc` archives while a category is disabled receive a warning and import the remaining allowed entities/resources cleanly.
+* **Per-User Media Storage Quota (`user_media_quota_mb`)**: Optional cap counting private uploaded/imported images, linked videos, and **UI theme background images** once per shared asset (administrators and built-in starter media are exempt; duplicating a theme shares the underlying asset without double-charging quota). Replacing a larger asset with a smaller unshared one is allowed even at `100%` quota because net usage decreases.
+* **Fine-Grained Upload Toggles (`allow_image_uploads`, `allow_video_uploads`)**: Independently disable image or video uploads (and `.zcc` media imports, including theme background images) for standard accounts while keeping administrator accounts unrestricted. Standard accounts importing `.zcc` archives while image uploads are disabled receive a warning and import themes cleanly using their **`fallback_color`** instead.
 * **Max Video Upload Size (`max_video_upload_mb`)**: File-size cap per uploaded video (`15 MB` by default; no separate duration limit), enforced mid-stream with automatic cleanup of incomplete uploads. Accepted formats are strictly `MP4` (`h264`, `hevc`, `av1`) and `WebM` (`vp8`, `vp9`, `av1`).
-* **Purge Non-Built-In Media**: Dry-run preview (`GET /api/admin/media/purge-preview`) and confirmed purge (`POST /api/admin/media/purge`) of uploaded/imported user media separated by **Images** and **Videos**. Selecting **Images** automatically selects and locks **Videos** (cascade deletion) because linked user videos cannot exist detached. Built-in starter assets (`is_public = 1`) are never purged.
+* **Purge Non-Built-In Media**: Dry-run preview (`GET /api/admin/media/purge-preview`) and confirmed purge (`POST /api/admin/media/purge`) of uploaded/imported user media separated by **Images** and **Videos**. Selecting **Images** automatically selects and locks **Videos** (cascade deletion) because linked user videos cannot exist detached, and clears custom UI theme background image links back to each slot's **`fallback_color`**. Built-in starter assets (`is_public = 1`) are never purged.
 
 ### Communication Tab (**Admin Settings → Communication**)
 *Available only in Multi-User Mode (disabled/greyed out in Single-User Local Mode).*
@@ -60,14 +60,15 @@ Administrators have access to **Admin Settings** (via the top-right user menu):
 
 ---
 
-## 4. Profile & Data Management (**Profile → Preferences / Account**)
+## 4. Profile & Data Management (**Profile → Preferences / Appearance / Account**)
 
-* **Preferences** *(opened first by default)*: All 4 sub-tabs (**Providers → Models → Prompts & Presets → Behavior**) persist automatically on change—no manual Save button required—and display a compact inline `Saving…` / `Saved` status indicator:
+* **Appearance** *(always unlocked, even when `allow_user_model_overrides` is disabled)*: Switch between built-in **Sci-Fi**, **Fantasy**, and **Anime** presets or customize colors, typography, corner radius, Home hero labels, and optional background image slots (`fallback_color`, dim, blur). Theme background uploads are gated by `allow_image_uploads` and count toward `user_media_quota_mb`.
+* **Preferences** *(opened first by default when model overrides are enabled)*: All 4 sub-tabs (**Providers → Models → Prompts & Presets → Behavior**) persist automatically on change—no manual Save button required—and display a compact inline `Saving…` / `Saved` status indicator:
   * **Providers:** Register and check personal BYOP endpoints (when permitted by the administrator; opens first when personal providers are enabled).
   * **Models:** Configure personal Actor and Clerk model overrides, sampling sliders, and per-role Ollama `context_size` / `num_ctx` (see [Context Sizing & Performance](Context-Sizing-and-Performance); opens first when personal providers are disabled).
   * **Prompts & Presets:** Select, clone, or customize personal Prompt Presets.
   * **Behavior:** Organized into four zone and engine cards—**Recent Dialogue** (*Working Memory · Zone 3*: `Verbatim Turns (N)`, `Min Protected Turns`), **Story Recaps** (*Episodic Summaries · Zone 2*: `Full Summary Chunks`, `High-Salience Bonus`, `History Budget Share (%)`), **Long-Term Recall** (*Vector Memory & Lore*: `Story Prose Recall Budget`, `Character Cognition Recall Budget`), and **Scene State & Turn Engine** (*Simulation & Pipeline · Zone 4*: `Max Active Scene Flags`, `Character Agent Dispatch Mode`, `Persona Disclosure Detection Strategy`, and `Delegate Cognition to Clerk`). Modified fields show a per-field **Reset to system default** icon (with the default shown on hover), alongside a **Reset All** action when overrides exist.
-* **Account:** Manage **Account Identity** (display name and role badge), media storage usage, password (or set a password to exit Single-User Local Mode), WebAuthn passkeys, **Starter Assets**, **Reset Data** (`POST /api/profile/reset-data` wipes your personal entities/campaigns while leaving your account intact), or **Delete Account**.
+* **Account:** Manage **Account Identity** (display name and role badge), media storage usage, password (or set a password to exit Single-User Local Mode), WebAuthn passkeys, **Starter Assets**, **Reset Data** (`POST /api/profile/reset-data` wipes your personal entities, campaigns, and custom UI themes + theme media and restores the default `builtin_scifi` theme while leaving your account intact), or **Delete Account**.
 
 ---
 

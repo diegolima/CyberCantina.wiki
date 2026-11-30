@@ -17,7 +17,7 @@
 | **Configure passkeys, user accounts, and BYOP permissions** | [Authentication, Multi-User & Security](Authentication-Multi-User-and-Security) |
 | **Launch the built-in campaign and learn the UI** | [First Campaign & Interface Tour](First-Campaign-and-Interface-Tour) |
 | **Build characters, worlds, and player personas** | [Authoring Worlds, Characters & Personas](Authoring-Worlds-Characters-and-Personas) |
-| **Import SillyTavern cards or share `.zcc` archives** | [Importing & Exporting](Importing-and-Exporting) |
+| **Import SillyTavern cards or share `.zcc` archives (worlds, characters, campaigns, UI themes)** | [Importing & Exporting](Importing-and-Exporting) |
 | **Use `@mentions`, whispers, Narrator commands, Director Choices, and d20 rolls** | [Playing, Directing & Mechanics](Playing-Directing-and-Mechanics) |
 | **Navigate the map, inspect character moods, and branch timelines** | [Live Inspector, Map & Timeline](Live-Inspector-Map-and-Timeline) |
 | **Customize system prompts and preset suites** | [Prompt Customization & Presets](Prompt-Customization-and-Presets) |

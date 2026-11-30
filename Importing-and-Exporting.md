@@ -29,12 +29,12 @@ Native `.zcc` files are portable ZIP archives containing a manifest, JSON defini
 
 ### Exporting a `.zcc` Bundle
 Click **Export** on the Home screen to open the **Export Bundle** modal:
-* Search and multi-select any combination of **Worlds**, **Characters**, and **Personas**.
+* Search and multi-select any combination of **Worlds**, **Characters**, **Personas**, and custom **UI Themes** (`ExportBundleModal`).
 * Dependency helpers detect linked worlds or resident characters so you do not accidentally leave required context behind.
-* Toggle **Include world media** (enabled by default when worlds are selected) to bundle or omit world images and cleanly strip location/container image links when omitted.
+* Toggle **Include world media** (enabled by default when worlds are selected) to bundle or omit world images and cleanly strip location/container image links when omitted, and **Include theme background images** (enabled by default when custom themes carrying backgrounds are selected) to bundle custom theme `.webp` backdrops alongside their fallback colors.
 * Toggle **Include videos** (disabled by default) to opt in to packaging image-linked videos across your selected entities. When enabled, all linked videos on selected entities are auto-selected in an **Included Videos** checklist (with sizes and links to their parent photo) so you can uncheck individual videos you want to omit.
 * Toggle **Password-protect `.zcc` archive** (optional) to encrypt the entire archive with **Argon2id + chunked AES-256-GCM** so inner filenames, manifests, stories, and media remain confidential at rest and in transit.
-* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly from their inspector sheets (`/api/export/character/{id}` and `/api/export/world/{id}` with `include_characters`, `include_media`, `include_videos`, and optional `password` via `POST`).
+* Gives an auto-suggested bundle filename (editable) and downloads the `.zcc` archive (`POST /api/export/bundle`). Single characters and worlds can also be exported directly from their inspector sheets (`/api/export/character/{id}` and `/api/export/world/{id}` with `include_characters`, `include_media`, `include_videos`, and optional `password` via `POST`), and custom UI themes can be exported standalone directly from **Profile → Appearance** (`GET` / `POST /api/export/theme/{id}`).
 
 ### Exporting & Importing Running Campaigns (`.zcc` v2)
 You can export an in-progress campaign either from the **Export Campaign** button in the active campaign sidebar or from the **Export** icon on any campaign row in the Home **Campaigns** picker (`POST /api/export/campaign/{campaign_id}`):
@@ -55,15 +55,15 @@ When you upload or drop a `.zcc` archive:
    * Encrypted archives display a **Password-Protected Archive** prompt before revealing any inner entity names or counts. Enter the password to unlock (`POST /api/import/unlock`); a mistyped password lets you retry without re-uploading the file (subject to rate limiting).
 2. **Staged Inspection (`POST /api/import/inspect`):**
    * Validates archive safety (ZIP entry cap of `500`, uncompressed size cap of `1 GB`, default upload cap of `100 MB`, and path traversal protection).
-   * Previews all Campaigns, Worlds, Characters, Personas, image/video counts & total sizes, and any ID/name conflicts with your existing library.
+   * Previews all Campaigns, Worlds, Characters, Personas, and UI Themes (displaying theme color swatches, font/radius summary, and bundled theme image size), plus image/video counts & total sizes and any ID/name conflicts with your existing library.
    * Use the **Import media** control with nested **Images** and **Videos** checkboxes to control what media is imported (checking **Videos** automatically checks **Images** because linked videos require their parent photo; unchecking **Images** unchecks **Videos**).
-   * If server administrators have disabled image or video uploads for standard users, importing `.zcc` archives surfaces a warning and skips disallowed media binaries while still importing allowed entities cleanly (administrator accounts are exempt).
+   * If server administrators have disabled image or video uploads for standard users, importing `.zcc` archives surfaces a warning and skips disallowed media binaries while still importing allowed entities cleanly (administrator accounts are exempt). For **UI Themes**, whenever image uploads are disabled or remaining user quota headroom is insufficient, the theme still imports cleanly using each slot's **`fallback_color`** instead of failing the import, and reports a non-fatal warning.
 2. **Conflict Resolution (`POST /api/import/commit`):**
-   * Choose a default or per-entity strategy for conflicts:
+   * Choose a default or per-entity strategy for conflicts (including custom UI themes; built-in presets are never overwritten):
      * **`copy`** (default) — Import as a fresh copy with new IDs.
-     * **`overwrite`** — Replace the matching existing entity.
+     * **`overwrite`** — Replace the matching existing entity (preserving active status if an overwritten theme is currently active).
      * **`skip`** — Leave your existing entity untouched.
-   * Re-embeds imported lore and memory shards into your active vector index automatically.
+   * Optionally toggle **Activate imported theme** to switch your active UI theme immediately upon commit, and re-embed imported lore and memory shards into your active vector index automatically.
 
 ---
 

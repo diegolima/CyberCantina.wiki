@@ -66,4 +66,16 @@ Inside a campaign, the interface splits into three panels plus floating tools:
 
 ---
 
+## 5. Customizing the UI (`Profile → Appearance`)
+
+Click your top-right **Profile** chip and open the **Appearance** tab (`Profile → Appearance`) to switch themes or build your own visual style without editing CSS or JSON:
+
+* **Built-In Presets:** Choose between **CyberCantina (Sci-Fi)** *(default)*, **Candlelit Grimoire (Fantasy)** (warm obsidian, antique gold, and serif headings), and **Sakura Twilight (Anime)** (twilight indigo, soft rounded cards, and lavender/sakura accents). Built-in presets cannot be overwritten, but you can click **Duplicate & Customize** on any preset to fork it into your custom theme library (up to **25** custom themes per user).
+* **Interactive Schematic Preview:** Switch between the **Home** and **Campaign** miniature views and click any surface, border, accent, label, or background slot directly to jump to its controls.
+* **Colors & Contrast Guardrails:** Pick from curated dark-calibrated swatches or open the native color picker for **Main Canvas**, **Panels & Sidebars**, **Cards & Turn Bubbles**, **Subtle Borders**, **Primary Accent**, and **Secondary Accent**. Error/destructive accents stay visually reserved for safety, and live **WCAG contrast warnings** alert you whenever surfaces fall below `4.5:1` against text or accents fall below `3.0:1` against cards.
+* **Background Image Slots (Optional):** Upload or clear WebP images (auto-resized up to `2560px`) for four high-impact areas—**Home Deck**, **Campaign Main Window (behind turn cards)**, **Campaign Left Sidebar**, and **Campaign Right Live Inspector**—each paired with a mandatory solid **Fallback Color** (also used cleanly in rail mode, load errors, or servers with image uploads disabled), **Dim Overlay** slider (`0–95%`), and **Backdrop Blur** slider (`0–16px`). Uploading or clearing a background slot updates that saved theme immediately; use **Save** / **Save & Apply** / **Discard** for color, atmosphere, and label edits, with an optional **Live Preview** toggle to test changes across the full app before saving.
+* **Atmosphere & Home Hero Labels:** Tune **Card Opacity**, **Typography** (`Tech Sans`, `Fantasy Serif`, `Soft Sans`), **Corner Radius** (`Sharp`, `Balanced`, `Soft`), and customize your Home Deck's **Hero Title** (default `Control Deck`), **Hero Subtitle**, and **Hero Icon** from 10 curated icons. You can also **Export .zcc** or **Import .zcc** themes directly from the theme shelf.
+
+---
+
 **Next:** [Authoring Worlds, Characters & Personas](Authoring-Worlds-Characters-and-Personas)
