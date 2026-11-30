@@ -40,7 +40,7 @@ cybercantina/
         ├── types.ts            # Frontend TypeScript contracts
         ├── components/         # HomeScreen, ChatStage, LiveInspector, SpatialTopologyView, Modals
         ├── hooks/              # useMagicWand.ts
-        ├── local/              # ollamaDriver, webgpuDriver, webgpu.worker, webgpuCatalog
+        ├── local/              # ollamaDriver, webgpuDriver, webgpu.worker, webgpuCatalog, webgpuCapabilities
         ├── providers/          # LocalRelayContext (WebSocket browser inference relay)
         └── utils/              # choiceCommand, entityImages, mentions, noteSearch, unit tests
 ```
