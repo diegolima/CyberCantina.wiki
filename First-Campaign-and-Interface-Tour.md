@@ -34,14 +34,18 @@ Out of the box, each new user account receives private copies of:
 
 ## 3. Starting a New Campaign
 
-Clicking **New Campaign** opens the 3-step **New Campaign Wizard** (`NewCampaignModal`):
+Clicking **New Campaign** opens the 4-step **New Campaign Wizard** (`NewCampaignModal`):
 
-1. **Step 1 — World, Persona & Name:** Select a World, pick an optional Player Persona, and customize the auto-generated campaign title.
-2. **Step 2 — Cast & Initial Placement:** Pick one or more participant characters for the campaign (multi-character ensembles or characters stationed at specific starting locations). Any selected character card exposes an optional **Start in Party** checkbox (unticked by default) if you want them to begin Turn 0 already allied in your party at the starting location.
-3. **Step 3 — Opening Focus & Narrative Voice:**
-   * **Character Focus:** Opens with the focused character's greeting (`initial_message`).
-   * **World Focus:** Opens with the starting location's scene intro (`starting_message`), automatically staging co-present characters (and distinguishing party companions) via the Clerk (`__narrator__` Turn 0).
-   * **Narrative Voice (Locked on Launch):** Choose **1st-Person In-Character** (the character speaks and narrates as `"I"` while addressing you as `"you"`, selected by default only for 1-character **Character Focus** campaigns) or **3rd-Person Storyteller** (narrates all present NPCs in 3rd person while addressing you as `"you"`, selected by default for multi-character or **World Focus** campaigns). Once launched, the campaign's Narrative Voice stays fixed across all turns and can be viewed read-only under **World Settings → Narrative Voice (Locked)**.
+1. **Step 1 — Setup:** Select a World, pick an optional Player Persona, and customize the auto-generated campaign title.
+2. **Step 2 — Characters:** Pick one or more participant characters for the campaign (`selectedIds`). Removing a character later in setup automatically removes them from any drafted parties or placements.
+3. **Step 3 — Locations & Parties:**
+   * **Your Party:** Choose which characters start already allied in your party at the world's starting hub.
+   * **NPC Parties:** Optionally group 2 or more non-player characters into pre-formed **NPC Parties** (`+ Create NPC Party`), assigning a shared starting location, a **Leader**, and an optional party **Name** and **Shared Goal**.
+   * **Solo Characters:** Remaining characters operate independently; when the selected world defines **Character Starting Locations** (for example, 7 public starting points in *The Green Lie* v4), assign any solo character or NPC party to start either with you at the main starting hub or off-screen at an alternative spawn point.
+4. **Step 4 — Opening Scene:**
+   * **World Atmosphere (Always Available):** Opens with the starting hub's `starting_message` (falling back to the location's ambient `description` if blank), with the Clerk automatically staging any co-located NPCs or starting NPC parties (`__narrator__` Turn 0). Characters stationed off-screen remain out of the room and out of Turn 0 cognitions.
+   * **Character Greeting (Co-Location Required):** Enabled only when at least one selected character starts in the same location as the player, opening directly on that focused character's greeting (`initial_message`).
+   * **Narrative Voice (Locked on Launch):** Choose **1st-Person In-Character** (the character speaks and narrates as `"I"` while addressing you as `"you"`, selected by default only when exactly 1 character starts co-located in **Character Greeting** mode) or **3rd-Person Storyteller** (selected by default for multi-character or **World Atmosphere** campaigns). Once launched, Narrative Voice stays fixed across all turns and can be viewed read-only under **World Settings → Narrative Voice (Locked)**.
 
 ---
 
