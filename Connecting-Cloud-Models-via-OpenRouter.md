@@ -126,7 +126,7 @@ The table below reflects current frontier models available on OpenRouter:
 | Role | Provider | Model | Cost per Turn |
 | :--- | :--- | :--- | :---: |
 | **Actor** | **OpenRouter** | `anthropic/claude-3.7-sonnet`, `openai/gpt-4o`, or `google/gemini-2.5-pro` | Pay-per-turn prose only (~$0.015) |
-| **Clerk** | **Local Ollama** or **Browser WebGPU** | `qwen2.5:3b` / `llama3.2:3b` | **$0.00 (Completely Free)** |
+| **Clerk** | **Ollama (Browser Relay)** or **WebGPU** | `qwen2.5:3b` / `llama3.2:3b` | **$0.00 (Completely Free)** |
 
 * **Why it shines:** The Clerk executes multiple background calls per turn (intent analysis, multiple character private thoughts in Phase 3, post-turn inventory checks, and periodic summary updates). Offloading all background chores to your local machine leaves 100% of your OpenRouter budget dedicated to character prose.
 

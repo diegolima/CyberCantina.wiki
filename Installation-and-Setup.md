@@ -44,7 +44,7 @@ See [Crucial Tip for Local Ollama Setups](Providers-Models-and-Embeddings#crucia
 
 ### Public Hosting with Browser Inference (Zero Server GPU)
 
-You can host CyberCantina on a minimal-cost CPU-only VPS and let visitors use their own GPUs via **In-Browser WebGPU** or **Local Ollama (Browser)**:
+You can host CyberCantina on a minimal-cost CPU-only VPS and let visitors use their own GPUs via **WebGPU** or **Ollama (Browser Relay)**:
 
 * **Serve over `https://`:** Both WebGPU (`navigator.gpu`) and Chrome/Firefox Local Network Access permission prompts for `http://localhost:11434` require a secure HTTPS origin.
 * **WebSocket upgrade support:** Ensure your reverse proxy (Nginx, Caddy, Cloudflare) forwards `Upgrade`/`Connection` headers on `/api/local-relay/ws` and sets `CYBERCANTINA_ALLOWED_ORIGINS` to your public HTTPS origin.
@@ -125,7 +125,7 @@ cp .env.example .env
 | `CYBERCANTINA_SECRET_KEY` | Auto-generated `.cantina_secret.key` beside DB | Optional base64 Fernet key encrypting stored provider bearer tokens at rest. |
 | `CYBERCANTINA_ALLOWED_ORIGINS` | Localhost ports `5173`, `3000`, `8000` | Comma-separated list of allowed CORS and WebSocket relay origins when hosting behind a custom domain. |
 | `CYBERCANTINA_ALLOW_USER_PROVIDERS` | `false` | Set to `true` to enable BYOP (personal providers and model overrides) from startup. |
-| `CYBERCANTINA_NO_DEFAULT_PROVIDER` | `false` | Set to `true` on zero-inference public hosts to skip seeding a global Ollama provider (paired with `CYBERCANTINA_ALLOW_USER_PROVIDERS=true`, new accounts auto-provision Browser WebGPU). |
+| `CYBERCANTINA_NO_DEFAULT_PROVIDER` | `false` | Set to `true` on zero-inference public hosts to skip seeding a global Ollama provider (paired with `CYBERCANTINA_ALLOW_USER_PROVIDERS=true`, new accounts auto-provision WebGPU). |
 | `CYBERCANTINA_COOKIE_SECURE` | `auto` | Controls the `Secure` session cookie attribute (`auto` enables `Secure` on direct HTTPS or trusted proxy HTTPS forwarding headers; `true`/`false` force the setting). |
 | `CYBERCANTINA_ENABLE_API_DOCS` | `false` | Set to `true` to enable `/docs`, `/redoc`, and `/openapi.json` Swagger/OpenAPI endpoints (disabled by default for public deployments). |
 | `CYBERCANTINA_ENABLE_HSTS` | `false` | Set to `true` when CyberCantina itself terminates or strictly fronts HTTPS to emit `Strict-Transport-Security` on trusted HTTPS requests. |

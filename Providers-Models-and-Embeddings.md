@@ -6,26 +6,28 @@ CyberCantina separates **Providers** (where models live and how to authenticate)
 
 ## 1. Managing Providers
 
-Navigate to **Admin Settings → Providers** (admins manage system-wide providers shared by all users; when BYOP is enabled, regular users can also add private providers in **Profile → Preferences → Providers**).
+Navigate to **Admin Settings → Providers** (admins manage system-wide providers shared by all users; when BYOP is enabled, regular users can also add private providers in **Profile → Preferences → Providers**). Click **+ Add provider** in the section header to create a provider (categorized into **Server & Cloud** / **Remote & Cloud** and **Browser**), use the quick enable/disable switch directly on any editable provider row, or click **Check all** (or **Check mine** in Profile) below the list to verify connectivity.
 
 ### Supported Provider Types
 
-| Provider Type | Intended Backends | Notes |
-| :--- | :--- | :--- |
-| **`ollama`** | Host-reachable **Ollama** server | Backend server connects directly. Probes native `/api/tags` first (supporting `num_ctx`, `keep_alive`, and CPU offload); falls back to `/v1/models` if `/api/tags` returns `404`. |
-| **`openai_compat`** | Any **OpenAI-Compatible API** (**OpenAI**, **Groq**, **Together**, **Mistral**, **DeepSeek**, **Fireworks**, **Gemini OpenAI endpoint**, **LiteLLM**, **vLLM**, **LM Studio**, **`llama.cpp` server**, **TabbyAPI**, etc.) | Connects directly to `{base_url}/models`, `/chat/completions`, and `/embeddings` without probing Ollama endpoints. Appends `/v1` automatically when no path is supplied, while preserving custom paths (e.g. `/openai/v1` or `/v1beta/openai`). API key / bearer token is optional (leave blank for unauthenticated local/LAN servers). |
-| **`browser_ollama`** | **Local Ollama on the user's own PC** (`http://localhost:11434` / `127.0.0.1`) via Browser Relay | The user's browser connects to their local Ollama and streams tokens back to the backend over `/api/local-relay/ws`. Requires `OLLAMA_ORIGINS` and allowing the browser's Local Network Access prompt. |
-| **`webgpu`** | **In-Browser WebGPU** (`@mlc-ai/web-llm` in a Web Worker) | Zero-install local inference directly on the visitor's GPU. Runs curated 1.7B–8B `q4f16_1-MLC` models (~1.8–5.7 GB browser cache download) with automatic `4k`/`8k` context clamping. |
-| **`openrouter`** | **OpenRouter** (`https://openrouter.ai/api/v1`) | Extends the OpenAI-compatible driver. Requires an OpenRouter API key. Grants instant access to **Anthropic Claude**, **OpenAI**, and **Google Gemini** models. Syncs model catalog metadata and supports disabling reasoning overhead (`reasoning: {"effort": "none"}`) on Clerk/prose calls. See [Connecting Cloud Models via OpenRouter](Connecting-Cloud-Models-via-OpenRouter) for the dedicated setup and model pairing guide. |
-| **`nanogpt`** | **NanoGPT** (`https://nano-gpt.com/api/v1` or `https://api.nano-gpt.com/api/v1`) | Extends the OpenAI-compatible driver. Requires a NanoGPT API key. Provides OpenAI-compatible access to multi-vendor chat models (including routing suffixes like `:fast`, `:cheap`, `:caching`) and dedicated embedding models (`/embedding-models`). Supports disabling reasoning overhead (`reasoning: {"effort": "none"}`). **Note:** **Test / Probe** verifies endpoint reachability and downloads the public model catalog only—it does **not** validate your API key (authentication errors appear on your first turn or embedding call). |
-| **`aihorde`** | **AI Horde** OpenAI gateway (`https://oai.stablehorde.net/v1`) | Extends the OpenAI-compatible driver. Optional API key (defaults to anonymous key `0000000000`, serialized via an internal request semaphore). Probes active workers/queue depth and automatically falls back if a selected worker goes offline. |
+| Category | Provider Type | Intended Backends | Notes |
+| :--- | :--- | :--- | :--- |
+| **Server & Cloud** *(**Remote & Cloud** in Profile)* | **`ollama`** (`Ollama`) | Host-reachable **Ollama** server | Backend server connects directly. Pre-fills `http://localhost:11434` in Admin for one-click setup (keep blank/remote in Profile BYOP). Probes native `/api/tags` first (supporting `num_ctx`, `keep_alive`, and CPU offload); falls back to `/v1/models` if `/api/tags` returns `404`. |
+| **Server & Cloud** *(**Remote & Cloud** in Profile)* | **`openai_compat`** (`OpenAI-Compatible`) | Any **OpenAI-Compatible** API (**OpenAI**, **Groq**, **Together**, **Mistral**, **DeepSeek**, **Fireworks**, **Gemini OpenAI endpoint**, **LiteLLM**, **vLLM**, **LM Studio**, **`llama.cpp` server**, **TabbyAPI**, etc.) | Connects directly to `{base_url}/models`, `/chat/completions`, and `/embeddings` without probing Ollama endpoints. Appends `/v1` automatically when no path is supplied, while preserving custom paths (e.g. `/openai/v1` or `/v1beta/openai`). API key / bearer token is optional (leave blank for unauthenticated local/LAN servers). |
+| **Server & Cloud** *(**Remote & Cloud** in Profile)* | **`openrouter`** (`OpenRouter`) | **OpenRouter** (`https://openrouter.ai/api/v1`) | Extends the OpenAI-compatible driver. Requires an OpenRouter API key. Grants instant access to **Anthropic Claude**, **OpenAI**, and **Google Gemini** models. Syncs model catalog metadata and supports disabling reasoning overhead (`reasoning: {"effort": "none"}`) on Clerk/prose calls. See [Connecting Cloud Models via OpenRouter](Connecting-Cloud-Models-via-OpenRouter) for the dedicated setup and model pairing guide. |
+| **Server & Cloud** *(**Remote & Cloud** in Profile)* | **`nanogpt`** (`NanoGPT`) | **NanoGPT** (`https://nano-gpt.com/api/v1` or `https://api.nano-gpt.com/api/v1`) | Extends the OpenAI-compatible driver. Requires a NanoGPT API key. Provides OpenAI-compatible access to multi-vendor chat models (including routing suffixes like `:fast`, `:cheap`, `:caching`) and dedicated embedding models (`/embedding-models`). Supports disabling reasoning overhead (`reasoning: {"effort": "none"}`). **Note:** **Test / Probe** verifies endpoint reachability and downloads the public model catalog only—it does **not** validate your API key (authentication errors appear on your first turn or embedding call). |
+| **Server & Cloud** *(**Remote & Cloud** in Profile)* | **`aihorde`** (`AI Horde`) | **AI Horde** OpenAI gateway (`https://oai.stablehorde.net/v1`) | Extends the OpenAI-compatible driver. Optional API key (defaults to anonymous key `0000000000`, serialized via an internal request semaphore). Probes active workers/queue depth and automatically falls back if a selected worker goes offline. |
+| **Browser** | **`webgpu`** (`WebGPU`) | **WebGPU** (`@mlc-ai/web-llm` in a Web Worker) | Zero-install local inference directly on the visitor's GPU. Runs curated 1.7B–8B `q4f16_1-MLC` models (~1.8–5.7 GB browser cache download) with automatic `4k`/`8k` context clamping. |
+| **Browser** | **`browser_ollama`** (`Ollama (Browser Relay)`) | **Local Ollama on the user's own PC** (`http://localhost:11434` / `127.0.0.1`) via Browser Relay | The user's browser connects to their local Ollama and streams tokens back to the backend over `/api/local-relay/ws`. Requires `OLLAMA_ORIGINS` and allowing the browser's Local Network Access prompt. |
 
-### Probing, First-Boot Defaults & Auto-Provisioning
+### Probing, Colours, Quick Toggle & First-Boot Defaults
 
-* Click **Test / Probe** on any draft or saved provider to verify connectivity, protocol (`ollama_native` vs. `openai_compat`), and available chat/embedding models.
+* New providers default to enabled and automatically suggest the first unused accent colour (`Cyan`, `Purple`, `Indigo`, `Bronze`, falling back to `None` once all four are in use).
+* Use the quick enable/disable toggle on each editable provider card header to toggle availability without expanding the editor (disabling a system provider currently assigned to Actor, Clerk, Embedding, or a routing rule is blocked with an inline conflict notice listing the active roles).
+* Click **Test connection** inside the editor—or **Check all** / **Check mine** below the provider list—to verify connectivity, protocol (`ollama_native` vs. `openai_compat`), and available chat/embedding models.
 * A background task re-probes server-reachable system providers every **5 minutes** (skipping `browser_ollama` and `webgpu`, which are probed directly in each user's browser).
-* On **first boot** of a fresh database (when no `ACTOR_BASE_URL` / `CLERK_BASE_URL` env override is set), CyberCantina checks `http://localhost:11434/api/tags`. If no server Ollama is running, it automatically pre-configures **Browser WebGPU** (`Qwen2.5-3B-Instruct-q4f16_1-MLC`, `4k` context, `clerk_mirrors_actor = true`, `allow_user_providers = true`) so CyberCantina works out of the box.
-* Whenever BYOP is enabled and **no enabled global/system providers** exist, newly registered accounts automatically receive a personal **Browser WebGPU** provider and mirrored model profile.
+* On **first boot** of a fresh database (when no `ACTOR_BASE_URL` / `CLERK_BASE_URL` env override is set), CyberCantina checks `http://localhost:11434/api/tags`. If no server Ollama is running, it automatically pre-configures **WebGPU** (`Qwen2.5-3B-Instruct-q4f16_1-MLC`, `4k` context, `clerk_mirrors_actor = true`, `allow_user_providers = true`) so CyberCantina works out of the box.
+* Whenever BYOP is enabled and **no enabled global/system providers** exist, newly registered accounts automatically receive a personal **WebGPU** provider and mirrored model profile.
 * On backend startup, `auto_configure_ollama_models()` checks configured `ollama` endpoints and switches missing default Actor/Clerk model names to an installed chat model if available (without touching per-user overrides).
 
 ### Browser-Stored Credentials ("Store in Browser only")
@@ -59,7 +61,7 @@ Both browser providers keep CyberCantina's full 5-phase turn pipeline, KV-cache 
 
 ## 2. Assigning Models: Actor vs. Clerk
 
-Open **Admin Settings → Models** (or **Profile → Preferences → Models** when per-user overrides are permitted). Each provider's configured color tag (`Neutral`, `Cyan`, `Purple`, `Indigo`, or `Bronze`) carries through into turn card **Prose Model Pills** so you can tell at a glance which provider generated each response.
+Open **Admin Settings → Models** (or **Profile → Preferences → Models** when per-user overrides are permitted). In Admin Settings, sections flow from **Model Cards (Actor / Clerk / Semantic Vectors)** → **Situational Model Routing** → **User policies** → a collapsed **Advanced Settings** card (showing a live summary of dispatch mode, offline fallback, and chapter limits, with detailed explanations surfaced via inline info tooltips). When no providers exist yet, a prompt lets you jump straight to the **Providers** tab. Each provider's configured color tag (`None`, `Cyan`, `Purple`, `Indigo`, or `Bronze`) carries through into turn card **Prose Model Pills** so you can tell at a glance which provider generated each response.
 
 CyberCantina divides turn work across two LLM roles:
 
@@ -73,11 +75,11 @@ CyberCantina divides turn work across two LLM roles:
 
 ### Role Configuration Options
 
-* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders (and automatically shares Actor's `num_ctx`—as does selecting the same Ollama model on the same host—to avoid runner reloads). Ideal when using a cloud API, a single shared GPU model, or **Browser WebGPU** (so only one model loads into browser VRAM).
-* **Context size (`num_ctx`, Ollama / Local Ollama / WebGPU)**: Configures the context window passed in Ollama `options` (defaults: **`12k`** Actor / **`8k`** Clerk) or WebGPU `context_window_size` (automatically clamped to `4k` or `8k` per model). When Clerk mirrors or shares the same Ollama model as Actor, Clerk inherits Actor's `num_ctx`. Native Ollama, `browser_ollama`, and `webgpu` Actor calls enforce this ceiling by trimming oldest Zone 3 turns before Zone 1 can clip. See [Context Sizing & Performance](Context-Sizing-and-Performance) for detailed VRAM and preset recommendations.
-* **Run Clerk on CPU (`run_on_cpu`, Ollama / Local Ollama)**: Injects `num_gpu=0` on Ollama calls so a lightweight Clerk model runs on system RAM/CPU instead of evicting your Actor model from GPU VRAM.
-* **Keep Alive (`keep_alive_minutes`, Ollama / Local Ollama)**: Controls Ollama's model retention (`-1` indefinite, `0` unload immediately, default `30` minutes).
-* **Character Agent Dispatch Mode (`agent_dispatch_mode`)**:
+* **Clerk Mirrors Actor (`clerk_mirrors_actor`)**: Links Clerk's provider and model selection to Actor while keeping separate temperature/token/keep-alive sampling sliders (and automatically shares Actor's `num_ctx`—as does selecting the same Ollama model on the same host—to avoid runner reloads). Ideal when using a cloud API, a single shared GPU model, or **WebGPU** (so only one model loads into browser VRAM).
+* **Context size (`num_ctx`, Ollama / Ollama (Browser Relay) / WebGPU)**: Configures the context window passed in Ollama `options` (defaults: **`12k`** Actor / **`8k`** Clerk) or WebGPU `context_window_size` (automatically clamped to `4k` or `8k` per model). When Clerk mirrors or shares the same Ollama model as Actor, Clerk inherits Actor's `num_ctx`. Native Ollama, `browser_ollama`, and `webgpu` Actor calls enforce this ceiling by trimming oldest Zone 3 turns before Zone 1 can clip. See [Context Sizing & Performance](Context-Sizing-and-Performance) for detailed VRAM and preset recommendations.
+* **Run Clerk on CPU (`run_on_cpu`, Ollama / Ollama (Browser Relay))**: Injects `num_gpu=0` on Ollama calls so a lightweight Clerk model runs on system RAM/CPU instead of evicting your Actor model from GPU VRAM.
+* **Keep Alive (`keep_alive_minutes`, Ollama / Ollama (Browser Relay))**: Controls Ollama's model retention (`-1` indefinite, `0` unload immediately, default `30` minutes).
+* **Character Agent Dispatch Mode (`agent_dispatch_mode`, under Admin Settings → Models → Advanced Settings)**:
   * **`sequential`** (default): Runs multi-character cognition and post-turn state agents one by one. Best for single-GPU local servers (like Ollama) to avoid queue timeouts.
   * **`parallel`**: Dispatches character agents concurrently via `asyncio.gather`. Best for cloud APIs or multi-slot vLLM/llama.cpp servers.
 * **GM Talk Role & Agentic Tools (`Profile → Preferences → Behavior → GM Talk`)**:
@@ -118,7 +120,7 @@ Because the Clerk handles all background structured work—intent analysis, char
 
 ## 3. Offline Heuristic Simulation Fallback
 
-Under **Admin Settings → Models → LLM Resilience & Fallback**:
+Under **Admin Settings → Models → Advanced Settings → LLM Resilience & Fallback**:
 
 * **Allow heuristic offline simulation if a provider is unreachable (`allow_offline_fallback`, default `False`)**:
   * When **Off**, any unreachable or failing provider surfaces an error clearly in the UI.
@@ -142,7 +144,7 @@ Under the **Semantic Vectors & Memory** card in **Admin Settings → Models**:
 
 ### 3-Tier Memory, LOD & Recall Budget Thresholds
 
-All 6 LOD and recall budget controls below (plus `Max Scene Flags`, `Working Turns`, **GM Talk**, and **Chapter Novelization** settings) can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory** (and **Chapter Novelization Defaults**), and tuned per user (auto-saved on change, with per-field reset icons) across the **Recent Dialogue**, **Story Recaps**, **Long-Term Recall**, **Scene State & Turn Engine**, **GM Talk**, and **Chapter Novelization** cards in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
+All 6 LOD and recall budget controls below (plus `Max Scene Flags`, `Working Turns`, **GM Talk**, and **Chapter Novelization** settings) can be configured globally by administrators in **Admin Settings → Models → Semantic Vectors & Memory** (and **Advanced Settings → Chapter Novelization Defaults**), and tuned per user (auto-saved on change, with per-field reset icons) across the **Recent Dialogue**, **Story Recaps**, **Long-Term Recall**, **Scene State & Turn Engine**, **GM Talk**, and **Chapter Novelization** cards in **Profile → Preferences → Behavior** when **Allow per-user model overrides** is enabled:
 
 | Setting | Default | Range | Effect |
 | :--- | :---: | :---: | :--- |
