@@ -32,7 +32,7 @@ Administrators manage system-wide presets under **Admin Settings → Prompts & P
 
 ## 3. The 4 Prompt Role Categories (22 Prompt Keys)
 
-Inside the Prompt Presets Manager, prompts are organized into four roles (`promptRoleDefinitions.ts`):
+Inside **Prompt Presets Store** (whose header includes a compact `ⓘ` info tooltip), prompts are organized into four roles (`promptRoleDefinitions.ts`). Each collapsed prompt card surfaces its detailed purpose inside a `ⓘ` info tooltip right next to its title in the accordion header:
 
 ### Storytelling
 * `actor_zone1_system` — Static system prefix for **1st-Person In-Character** narrative generation (Phase 2/4), addressing the player in 2nd person (`"you"`). Requires `<cognition>` / `</cognition>` structural guidance when legacy single-pass format is used.

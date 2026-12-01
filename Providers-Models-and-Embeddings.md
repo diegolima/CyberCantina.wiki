@@ -6,7 +6,7 @@ CyberCantina separates **Providers** (where models live and how to authenticate)
 
 ## 1. Managing Providers
 
-Navigate to **Admin Settings → Providers** (admins manage system-wide providers shared by all users; when BYOP is enabled, regular users can also add private providers in **Profile → Preferences → Providers**). Click **+ Add provider** in the section header to create a provider (categorized into **Server & Cloud** / **Remote & Cloud** and **Browser**), use the quick enable/disable switch directly on any editable provider row, or click **Check all** (or **Check mine** in Profile) below the list to verify connectivity.
+Navigate to **Admin Settings → Providers** (in Multi-User Mode with BYOP enabled, regular users can also manage private providers in **Profile → Preferences → Providers**; in Single-User Local Mode, providers and role assignments are managed exclusively in **Admin Settings**). Click **+ Add provider** in the section header to create a provider (categorized into **Server & Cloud** / **Remote & Cloud** and **Browser**), use the quick enable/disable switch directly on any editable provider row, or click **Check all** (or **Check mine** in Profile) below the list to verify connectivity.
 
 ### Supported Provider Types
 
@@ -61,14 +61,14 @@ Both browser providers keep CyberCantina's full 5-phase turn pipeline, KV-cache 
 
 ## 2. Assigning Models: Actor vs. Clerk
 
-Open **Admin Settings → Models** (or **Profile → Preferences → Models** when per-user overrides are permitted). In Admin Settings, sections flow from **Model Cards (Actor / Clerk / Semantic Vectors)** → **Situational Model Routing** → **User policies** → a collapsed **Advanced Settings** card (showing a live summary of dispatch mode, offline fallback, and chapter limits, with detailed explanations surfaced via inline info tooltips). When no providers exist yet, a prompt lets you jump straight to the **Providers** tab. Each provider's configured color tag (`None`, `Cyan`, `Purple`, `Indigo`, or `Bronze`) carries through into turn card **Prose Model Pills** so you can tell at a glance which provider generated each response.
+Open **Admin Settings → Models** (or **Profile → Preferences → Models** in Multi-User Mode when per-user overrides are permitted; in Single-User Local Mode, **User policies** is disabled and model configuration lives solely in **Admin Settings**). In Admin Settings, sections flow from **Model Cards (Primary · Main Prose / Auxiliary · Cognition & Clerk / Vectors · Semantic Memory & Recall)** → **Situational Model Routing** → **User policies** → a collapsed **Advanced Settings** card (showing a live summary of dispatch mode, offline fallback, and chapter limits, with detailed explanations surfaced via inline info tooltips). When no providers exist yet, a prompt lets you jump straight to the **Providers** tab. Each provider's configured color tag (`None`, `Cyan`, `Purple`, `Indigo`, or `Bronze`) carries through into turn card **Prose Model Pills** so you can tell at a glance which provider generated each response.
 
 CyberCantina divides turn work across two LLM roles:
 
-1. **Actor** *(Feather icon)*
+1. **Primary (`Actor`) — *Main Prose*** *(Feather icon)*
    * Generates in-character narrative prose (Phase 4) and Narrator responses, plus character/world wizards, SillyTavern distillation, and bio/persona trait extraction. *(The Brain icon is reserved across the interface for character Cognition.)*
    * Typically uses a creative 7B–70B+ prose model with moderate-to-high temperature (default `0.8`, `max_tokens: 1024`, Ollama `num_ctx: 12k`).
-2. **Clerk** *(CPU icon)*
+2. **Auxiliary (`Clerk`) — *Cognition & Clerk*** *(CPU icon)*
    * Handles Phase 1 pre-turn analysis (intent, spatial checks, entity queries, dice triggers, speaker selection), Phase 3 character `<cognition>`, Phase 5 post-turn world clock/state updates, inventory arbitration, episodic summarization, and Magic Wand enrichment.
    * Uses low temperature (default `0.2`, `max_tokens: 768`, Ollama `num_ctx: 8k`) and structured JSON Schema output (`format` on Ollama, `response_format` on OpenAI-compatible endpoints).
    * Can run on a fast small language model (e.g., `qwen2.5:3b` or `llama3.2:3b`), optionally **offloaded entirely to CPU** so your GPU VRAM stays dedicated to the Actor!
