@@ -121,14 +121,17 @@ The table below reflects current frontier models available on OpenRouter:
 ---
 
 ### Tier 4: The Hybrid Cloud/Local Setup (The Savvy Architect)
-*Best for: Users with a modest local GPU who want frontier narrative prose without paying for background tokens.*
+*Best for: Users with a local GPU running Ollama who want frontier narrative prose while saving cloud token costs on background turns.*
 
-| Role | Provider | Model | Cost per Turn |
+> [!TIP]
+> **Guided Setup Available:** Click **Help me choose** in **Admin Settings → Providers** or **Profile → Preferences → Providers** and select **both** *I have a local AI server* and *I want to use a cloud AI service* (or configure Cloud when a healthy Ollama provider already exists) to wire this Hybrid pairing automatically with sequential local-GPU dispatch.
+
+| Role | Provider | Model | Cloud Token Usage |
 | :--- | :--- | :--- | :---: |
-| **Actor** | **OpenRouter** | `anthropic/claude-3.7-sonnet`, `openai/gpt-4o`, or `google/gemini-2.5-pro` | Pay-per-turn prose only (~$0.015) |
-| **Clerk** | **Ollama (Browser Relay)** or **WebGPU** | `qwen2.5:3b` / `llama3.2:3b` | **$0.00 (Completely Free)** |
+| **Actor** | **OpenRouter** | `anthropic/claude-3.7-sonnet`, `openai/gpt-4o`, or `google/gemini-2.5-pro` | Prose turns only |
+| **Clerk** | **Ollama** or **Ollama (Browser Relay)** | `qwen3:8b`, `qwen2.5:3b`, or `llama3.2:3b` | Local (no cloud cost) |
 
-* **Why it shines:** The Clerk executes multiple background calls per turn (intent analysis, multiple character private thoughts in Phase 3, post-turn inventory checks, and periodic summary updates). Offloading all background chores to your local machine leaves 100% of your OpenRouter budget dedicated to character prose.
+* **Why it shines:** The Clerk executes multiple background calls per turn (intent analysis, multiple character private thoughts in Phase 3, post-turn inventory checks, and periodic summary updates). Offloading those structured background chores to a dedicated **Local Ollama** instance saves cloud token spend while keeping high-parameter local models responsive—and keeps your **Turn Dispatch Mode** on `sequential` so your local GPU never hits concurrent slot contention. *(Note: **WebGPU** is intended as a standalone zero-install option rather than a Cloud Clerk pairing, since its `4k`/`8k` single-slot browser execution can bottleneck longer Cloud Actor contexts.)*
 
 ---
 

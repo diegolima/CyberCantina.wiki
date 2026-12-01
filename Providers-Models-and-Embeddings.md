@@ -6,7 +6,22 @@ CyberCantina separates **Providers** (where models live and how to authenticate)
 
 ## 1. Managing Providers
 
-Navigate to **Admin Settings → Providers** (in Multi-User Mode with BYOP enabled, regular users can also manage private providers in **Profile → Preferences → Providers**; in Single-User Local Mode, providers and role assignments are managed exclusively in **Admin Settings**). Click **+ Add provider** in the section header to create a provider (categorized into **Server & Cloud** / **Remote & Cloud** and **Browser**), use the quick enable/disable switch directly on any editable provider row, or click **Check all** (or **Check mine** in Profile) below the list to verify connectivity.
+Navigate to **Admin Settings → Providers** (in Multi-User Mode with BYOP enabled, regular users can also manage private providers in **Profile → Preferences → Providers**; in Single-User Local Mode, providers and role assignments are managed exclusively in **Admin Settings**).
+
+### Guided Model Setup Wizard ("Help me choose")
+
+If you are unsure which provider or model pairing fits your hardware or cloud budget, click **Help me choose** in **Admin Settings → Providers** or **Profile → Preferences → Providers** (also linked from the zero-provider notice in **Models** and **Guided Setup** on the Home Deck WebGPU banner):
+
+1. **Hosting Path (`Step 1`):** Choose **"I don't have anything set up"** (runs a live **WebGPU** browser-GPU check with immediate fallback cards for **AI Horde (Free)**, **Cloud AI Service**, or installing **Ollama**), or select **"I have a local AI server"** and/or **"I want to use a cloud AI service"** (check both together to configure a hybrid local + cloud setup in one pass: Local → Cloud).
+2. **Connect & Verify (`Step 2`):**
+   * **Local servers:** Pick **Ollama**, **LM Studio**, **KoboldCpp**, **`llama.cpp` server**, or **vLLM / TabbyAPI / Custom**. In **Admin Settings**, choose whether the daemon runs on the CyberCantina server/LAN (auto-checking `localhost` and `host.docker.internal` for Docker setups) or via **Browser Relay**; in **Profile (BYOP)**, local loopback servers always connect through your browser. **Browser Relay currently supports Ollama only** (requires a secure `https://` or `localhost` page origin), and failing CORS/browser probes surface a 3-tab OS guide (**Windows**, **macOS**, **Linux**) for configuring `OLLAMA_ORIGINS`.
+   * **Cloud services:** Pick **OpenRouter**, **NanoGPT**, **AI Horde (Free)**, or direct OpenAI-compatible presets (**OpenAI**, **DeepSeek**, **Groq**, **Google Gemini**, **Custom**), optionally keeping personal BYOP keys strictly in your browser according to the instance's credential storage policy, and click **Test Connection**.
+3. **Curated Model Selection (`Step 3`):** Pick **Storyteller (Primary)** and **Assistant (Auxiliary)** models from live-filtered curated recommendations alongside the full searchable model list. When configuring Ollama with zero chat models installed, copyable VRAM-tiered `ollama pull` commands and **Re-check models** appear inline. If you pick a Cloud service and already have a healthy **Ollama** provider configured in scope, the wizard automatically offers **`Local Ollama (save costs)`** as a hybrid Assistant option; splitting one Ollama server across two distinct local models surfaces an OS-tabbed `OLLAMA_MAX_LOADED_MODELS=2` guide alongside the CPU offload toggle.
+4. **Review & Apply (`Step 4`):** Confirm role assignments, turn dispatch mode (automatically `parallel` for pure non-Horde Cloud, `sequential` for local/WebGPU/AI Horde/Hybrid setups), optional recommended memory/output budgets, and an opt-in pause toggle if **Situational Model Routing** is active.
+
+### Manual Provider Management
+
+Click **+ Add provider** in the section header to create a provider manually (categorized into **Server & Cloud** / **Remote & Cloud** and **Browser**), use the quick enable/disable switch directly on any editable provider row, or click **Check all** (or **Check mine** in Profile) below the list to verify connectivity.
 
 ### Supported Provider Types
 
