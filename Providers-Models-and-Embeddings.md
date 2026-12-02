@@ -10,7 +10,7 @@ Navigate to **Admin Settings → Providers** (in Multi-User Mode with BYOP enabl
 
 ### Guided Model Setup Wizard ("Help me choose")
 
-If you are unsure which provider or model pairing fits your hardware or cloud budget, click **Help me choose** in **Admin Settings → Providers** or **Profile → Preferences → Providers** (also linked from the zero-provider notice in **Models** and **Guided Setup** on the Home Deck WebGPU banner):
+If you are unsure which provider or model pairing fits your hardware or cloud budget, click **Help me choose** in **Admin Settings → Providers** or **Profile → Preferences → Providers** (also linked from the zero-provider notice in **Models** and the **`Guided Setup`** split button on the Home Deck WebGPU banner, with **`Manual Setup`** in its dropdown and a **`Configure manually`** link on Step 1):
 
 1. **Hosting Path (`Step 1`):** Choose **"I don't have anything set up"** (runs a live **WebGPU** browser-GPU check with immediate fallback cards for **AI Horde (Free)**, **Cloud AI Service**, or installing **Ollama**), or select **"I have a local AI server"** and/or **"I want to use a cloud AI service"** (check both together to configure a hybrid local + cloud setup in one pass: Local → Cloud).
 2. **Connect & Verify (`Step 2`):**
