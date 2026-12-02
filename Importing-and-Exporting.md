@@ -29,7 +29,7 @@ Native `.zcc` files are portable ZIP archives containing a manifest, JSON defini
 
 ### Exporting a `.zcc` Bundle
 Click **Export** on the Home screen to open the **Export Bundle** modal:
-* Search and multi-select any combination of **Worlds**, **Characters**, **Personas**, and custom **UI Themes** (`ExportBundleModal`).
+* Search and multi-select any combination of **Worlds**, **Characters**, **Personas**, and custom **UI Themes** (`ExportBundleModal`). In the **Characters** section, you can also filter by associated world (or `Standalone`), search by world name, or click a character's cyan world badge before using **All** / **None** to batch-select or clear matching characters.
 * Dependency helpers detect linked worlds or resident characters so you do not accidentally leave required context behind.
 * Toggle **Include world media** (enabled by default when worlds are selected) to bundle or omit world images and cleanly strip location/container image links when omitted, and **Include theme background images** (enabled by default when custom themes carrying backgrounds are selected) to bundle custom theme `.webp` backdrops alongside their fallback colors.
 * Toggle **Include videos** (disabled by default) to opt in to packaging image-linked videos across your selected entities. When enabled, all linked videos on selected entities are auto-selected in an **Included Videos** checklist (with sizes and links to their parent photo) so you can uncheck individual videos you want to omit.
