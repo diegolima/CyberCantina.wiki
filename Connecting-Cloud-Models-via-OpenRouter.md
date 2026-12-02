@@ -17,11 +17,14 @@ If you want to run frontier commercial models in CyberCantina, OpenRouter is sub
    * CyberCantina has a native `openrouter` driver built into both its backend engine and frontend settings.
    * Automatic catalog caching syncs model IDs, context windows, and pricing directly into the Model Picker.
    * Full SSE token streaming, automated retries, and reasoning-effort suppression (`reasoning: {"effort": "none"}`) are handled automatically so structured background tasks don't waste tokens on unwanted chain-of-thought blocks.
-3. **Prompt Caching Support (Massive Cost Reductions)**
-   * CyberCantina's **4-Zone KV-Cache architecture** keeps static world definitions, character sheets, and lorebook entries in Zone 1.
-   * OpenRouter supports automatic prompt caching for Anthropic Claude, Google Gemini, and compatible models, yielding **up to 75–90% discounts** on input context tokens after turn 1 in active campaigns!
-4. **Zero Protocol Drift**
-   * Direct Anthropic APIs require non-standard `/v1/messages` payloads, custom headers (`x-api-key`), and distinct streaming events. OpenRouter normalizes everything into standard OpenAI-compatible endpoints, ensuring 100% compatibility with CyberCantina's turn pipeline.
+3. **Opt-In Claude Prompt Caching (Massive Cost Reductions)**
+   * CyberCantina's **4-Zone KV-Cache architecture** keeps static world definitions, character sheets, and lorebook entries in Zone 1, sealed episodic history in Zone 2, and verbatim recent dialogue in Zone 3, while isolating per-turn RAG recall and CARE state at ephemeral Zone 4.
+   * Because Anthropic Claude does not apply explicit prefix breakpoints on OpenAI-compatible gateways automatically, CyberCantina lets you opt into **Prompt Cache (Claude)** (`Off` / `5m` / `1h`) on your OpenRouter provider—defaulting to **`Off`** so slow-paced RP sessions never pay unexpected cache-write surcharges—and places up to 3 explicit `cache_control` breakpoints at Zone 1, Zone 2, and the Zone 3 tail (never ephemeral Zone 4) on Phase 4 Storyteller prose turns (`~90%` off cached input reads!).
+   * **Picking a TTL:** Use **`Off`** (default) if you play casually with frequent pauses, **`5m TTL`** (`1.25×` write surcharge, refreshes free on hit within 5 minutes) for steady turn-by-turn sessions, or **`1h TTL`** (`2.0×` write surcharge) if you read slowly or pause >5 minutes between turns.
+   * **Where to enable & inspect it:** Toggle **Prompt Cache (Claude)** directly beneath your Claude Storyteller picker in the **Guided Model Setup Wizard**, or anytime inside **Provider Editor** (`Off` by default). After a turn, click the turn's **Prose Model Pill** (for a compact `% hit · read · written` summary) or the top-bar **Context Health** pill to verify cache hits and writes per call.
+   * Automatic server-side prompt caching (e.g., OpenAI, DeepSeek, Gemini) is also captured passively in the same **Prompt Cache** telemetry row even when set to `Off`.
+4. **Zero Protocol Drift & Structured Fallback**
+   * Direct Anthropic APIs require non-standard `/v1/messages` payloads, custom headers (`x-api-key`), and distinct streaming events. OpenRouter normalizes everything into standard OpenAI-compatible endpoints, while CyberCantina automatically omits incompatible `response_format: json_object` flags on Claude structured Clerk calls (and retries cleanly if any gateway rejects `cache_control` blocks).
 
 ---
 
@@ -49,6 +52,7 @@ If you want to run frontier commercial models in CyberCantina, OpenRouter is sub
    * **Name:** Leave as `OpenRouter` (or give it a custom label like `OpenRouter Cloud`).
    * **Server URL:** Pre-fills automatically to `https://openrouter.ai/api/v1`.
    * **OpenRouter API Key:** Paste your `sk-or-v1-...` key.
+   * **Prompt Cache (Claude):** Defaults to **`Off`** (no write surcharges). Optionally switch to **`5m TTL`** (steady-pace RP) or **`1h TTL`** (long reading pauses) if using a Claude model for primary prose.
    * **Store in Browser only** *(personal providers)*: When available, keeps your API key strictly in this browser's `localStorage` and sends OpenRouter requests directly from your browser instead of storing or proxying the key on the CyberCantina server. (This checkbox may be pre-checked, optional, or locked depending on the administrator's **Provider Credential Store** policy.)
 5. Click **Test connection**:
    * CyberCantina verifies your key with OpenRouter, discovers available models, and returns a green checkmark indicating successful connection (running directly in your browser when **Store in Browser only** is checked).
@@ -148,8 +152,7 @@ Cloud frontier models (Claude 3.7/3.5, GPT-4o, Gemini 2.5/3.8) have native conte
 2. **Larger Working Memory Windows:**
    * You can dramatically expand the number of recent verbatim turns (`working_memory_turns` / `N`) without risking prompt clipping or memory exhaustion.
 3. **Prompt Caching Economics:**
-   * Because Zone 1 (character sheets, world lore, rules) is static, Anthropic and OpenRouter cache it turn-over-turn at a **75–90% discount**.
-   * Expanding your history or lore recall budgets adds minimal cost while dramatically improving narrative continuity!
+   * With **Prompt Cache (Claude)** set to `5m` or `1h` (and automatically on Gemini/OpenAI/DeepSeek), Zone 1 static context, Zone 2 episodic summaries, and prior Zone 3 dialogue are read back turn-over-turn at up to a **75–90% discount** (`0.1×` rate for Claude reads). Keep ephemeral Zone 4 edits isolated from the prefix, and check **Prose Model Pill** / **Context Health** to confirm high cache read rates before expanding `working_memory_turns` (`N`).
 
 ### Recommended Setting Adjustments: Local vs. Relaxed Frontier
 

@@ -38,7 +38,7 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-Because **Zone 1** and **Zone 2** remain byte-identical across consecutive turns until an episodic summary appends (and Zone 2 remains a shared campaign storyline recap across characters), local engines avoid recomputing early prompt layers.
+Because **Zone 1** and **Zone 2** remain byte-identical across consecutive turns until an episodic summary appends (and Zone 2 remains a shared campaign storyline recap across characters), local engines avoid recomputing early prompt layers. On cloud Claude models configured with opt-in `prompt_cache_ttl` (`5m` or `1h` on `openrouter` or `openai_compat`, defaulting to `off`), Phase 4 prose streaming (`stream_phase4_prose` + `compute_four_zone_cache_breakpoints`) places up to three explicit `cache_control` breakpoints at **Zone 1** (`messages[0]`), **Zone 2** (`messages[1]` when `system`), and the last non-empty **Zone 3** turn (`<= len(messages) - 2`), leaving volatile **Zone 4** (`messages[-1]`) and one-shot Clerk calls uncached.
 
 ### Dual Narrative Voice Routing (`narrative_voice`)
 Each campaign locks `world_settings.narrative_voice` (`"first_person"` or `"storyteller"`) at launch (with legacy campaigns inferring `"storyteller"` when `len(participants) > 1` or Turn 0 `actor_id == "__narrator__"`):
