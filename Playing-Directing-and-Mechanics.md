@@ -24,6 +24,20 @@ I lean against the bar and glance toward the rear door.
 @Yulia Halim: "Check the back latch." Notice the red laser dot trembling on her collar.
 ```
 
+### Ephemeral Prose Guidance (`@narrator: <guidance>`)
+Want to steer the prose writer for **a single turn**—for example, to stop a repetitive verbal tick, adjust pacing, or fix a scene detail—without polluting future conversation memory or switching out of character turns? Add one or more line-starting `@narrator:` lines anywhere in your message (or pick **`@narrator`** from the top of the `@` autocomplete menu, including in empty solo rooms or on subsequent lines after a `/command`):
+
+* **Phase 4 Only & Context-Ephemeral:** `@narrator:` lines are stripped from your saved turn message before Phase 1, Phase 2 RAG recall, Phase 3 character cognition, Phase 5 CARE/episodic summaries, and `turn_verbatim` vector indexing—so future turns never accumulate OOC clutter.
+* **Combinable with Action, Whispers & Commands:** Pair `@narrator:` with normal dialogue/action, `@Character:` whispers, staged `/choice` options, or slash commands (`/search`, `/party`, `/wait`, `/event`, `/narrate`).
+* **Requires Turn Content:** Submitting `@narrator:` by itself with no action, dialogue, whisper, command, or staged choice is blocked—use `/narrate <directive>` when you want a pure Narrator-only turn.
+* **UI-Remembered for Edit & Swipe:** Committed turns show a collapsed **`@narrator guidance`** pill beneath your message bubble (click to expand). **Swipe** and **Retry with…** automatically preserve the turn's guidance, and clicking **Edit** rehydrates `@narrator: ...` lines back into the composer so you can tweak or remove them.
+
+**Example:**
+```text
+I inspect the rusted breaker panel.
+@narrator: Keep the reply brief and tense; avoid repeating neon metaphors.
+```
+
 ### Empty / Solo Rooms & Narrative Voice Modes
 * **Action Composer & Magic Wand:** Click the composer's **Magic Wand** button to draft a short grounded turn or refine your draft in `*action*` / `"dialogue"` format—automatically scoping to the NPCs actually present in the active or overridden room (or solo observations when alone) without altering your intent or inventing NPC replies.
 * **Empty / Solo Rooms:** When you enter a location with no co-present characters, the stage header displays **Alone in &lt;Location&gt;**, the **Choices** button disables (since no NPC is present to guide), and your turns run as **Solo Scene** turns:

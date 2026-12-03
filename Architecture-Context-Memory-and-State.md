@@ -33,7 +33,8 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 │   elevated episode turns, CARE lexical affect & relational stances,     │
 │   Starting Physical State (speaker, co-present NPCs, & Player           │
 │   <player_physical_state> when non-unspecified), d20 outcome, Phase 3   │
-│   cognition directives, and the current User Message                    │
+│   cognition directives, optional ephemeral <prose_guidance> (@narrator),│
+│   and the current User Message                                          │
 │   -> Volatile per-turn payload kept strictly at the tail                │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -92,6 +93,7 @@ When you swipe, edit an earlier message, or check out any turn node (`POST /api/
 * **Room Presence Filtering:** Only characters sharing `active_location.id` participate in Phase 3 cognition, witness public actions, or receive Zone 3 records of those turns.
 * **Lore Scoping & Props Isolation:** World lore (`location_id IS NULL`) is searchable globally; active room lore is injected deterministically in `<active_location>` (and `secret` location lore is excluded from Phase 1 entity hints); remote room lore is surfaced only when brought up in conversation. Campaign-scoped Copy-on-Write lore edits (`campaign_location_lore_overrides`) override base world location lore cleanly per campaign. Tracked Level 0 `location_props` stay excluded from World Codex and RAG `vector_entries`, and unrevealed `is_hidden` props stay redacted from non-GM state bundles, prompts, and GM Talk until discovered in play.
 * **Whisper & Persona Isolation:** Private `@Character:` sensory lines are invisible to co-present peers during cognition, working memory, and episodic compression; player Persona secrets track explicit per-NPC unlock provenance (`PersonaKnowledgeProvenance`).
+* **Ephemeral Prose Guidance Isolation (`@narrator:`):** Line-starting `@narrator:` guidance is stripped before Phase 1, DB persistence (`turn_nodes.user_message`), Phase 2 RAG, Phase 3 cognition, Phase 5 clerk/CARE/episodic summaries, and `turn_verbatim` vector indexing (saved only in non-context `PreTurnAnalysis.prose_guidance` metadata for Edit/Swipe UI rehydration) and injected solely into Zone 4's `<prose_guidance>` tail block for Phase 4 without invalidating Zones 1–3 prompt caches.
 
 ---
 
