@@ -44,8 +44,12 @@ I inspect the rusted breaker panel.
   * World/location lore recall, secret room discovery rolls, d20 checks (`auto` / `forced`), World Clock advances, and **Exits** travel all work normally without pulling or inventing absent characters.
   * Off-site characters remain in their respective rooms and can still be reached via remote `@Name:` comms whispers.
 * **1st-Person In-Character vs. 3rd-Person Storyteller:** Chosen at campaign launch and locked for the run (distinct from the neutral **Unblinking Lens** Narrator commands below and out-of-character **Neuromancer** `/gm`):
-  * **1st-Person In-Character:** Keeps turns anchored in the campaign's original focus character's `"I"` perspective while addressing you as `"you"`. If additional characters are added or share the room with the focus character, co-present NPCs' speech and visible actions are rendered externally without telepathy; if you travel to another room where the focus character is absent and speak with another NPC, that room temporarily renders in **3rd-Person Storyteller** so `"I"` stays reserved exclusively for your original character.
+  * **1st-Person In-Character:** Keeps turns anchored in the campaign's original focus character's `"I"` perspective while addressing you as `"you"`. If additional characters are added mid-campaign or share the room with the focus character, co-present NPCs' speech and visible actions are rendered externally without telepathy; if you travel to another room where the focus character is absent and speak with another NPC—including a character added mid-campaign—scenes meeting that character alone temporarily render in **3rd-Person Storyteller** so `"I"` stays reserved exclusively for your original character.
   * **3rd-Person Storyteller:** Narrates both single-NPC and multi-NPC rooms consistently in 3rd person (addressing you as `"you"`), applying your active preset's Storyteller template and all core affective/combat directives across any cast size.
+* **Mid-Campaign Character Arrivals & Epistemic Scoping:** Pre-existing characters introduced mid-campaign never inherit knowledge from turns before they joined:
+  * **Just arrived (same room):** Sees zero prior turns and enters via a branch-scoped narrator arrival cue.
+  * **Already present in this scene (same room):** Sees only turns from your most recent continuous stay in that location (any turns before you left and later returned remain invisible to them), while mixed rooms include per-character `<epistemic_boundaries>` so newcomers cannot leak off-limits lore or prior history.
+  * **Placed elsewhere:** Always starts with zero prior campaign memory and stays isolated until they travel to meet you (including via an optional off-screen movement plan).
 
 ---
 
