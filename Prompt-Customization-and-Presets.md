@@ -30,7 +30,7 @@ Administrators manage system-wide presets under **Admin Settings → Prompts & P
 
 ---
 
-## 3. The 4 Prompt Role Categories (22 Prompt Keys)
+## 3. The 4 Prompt Role Categories (24 Prompt Keys)
 
 Inside **Prompt Presets Store** (whose header includes a compact `ⓘ` info tooltip), prompts are organized into four roles (`promptRoleDefinitions.ts`). Each collapsed prompt card surfaces its detailed purpose inside a `ⓘ` info tooltip right next to its title in the accordion header:
 
@@ -45,8 +45,9 @@ Inside **Prompt Presets Store** (whose header includes a compact `ⓘ` info tool
 * `character_post_turn_system` — Phase 5 per-character state agent (mood, stances/relational events, inventory changes, independent room transitions, personal memories).
 
 ### Auxiliary
-* `clerk_pre_turn_system` — Phase 1 pre-turn analyzer (sentiment, subtext, entity mentions, RAG queries, spatial intent, d20 check detection, speaker ordering).
-* `clerk_post_turn_system` — Phase 5 global World Clerk (elapsed minutes, world timestamp, scene flags, room transitions, improvised locations, prose-grounded secret lore reveal detection, and permanent world/location Major Event logging).
+* `clerk_pre_turn_system` — Phase 1 pre-turn analyzer (sentiment, subtext, entity mentions, RAG queries, spatial intent distinguishing corridors/routes from distinct unlisted rooms, d20 check detection, speaker ordering).
+* `clerk_post_turn_system` — Phase 5 global World Clerk (elapsed minutes, world timestamp, scene flags, prose-entered location naming and spatial classification, prose-grounded secret lore reveal detection, and permanent world/location Major Event logging).
+* `clerk_improvise_location_system` — Phase 5 secondary spatial Clerk that authors full 11-field improvised location nodes (`ImprovisedLocationSpec`) and disambiguates aliases vs. distinct unlisted rooms (`LocationDisambiguationResult`) when triggered.
 * `clerk_episodic_summary_system` — Zone 2 episodic chunk compressor (`clerk_episodic_summary_system`).
 * `clerk_turn_bookmark_summary_system` — Single-turn bookmark note summarizer triggered by the note Magic Wand (`clerk_turn_bookmark_summary_system`, receives the immediate parent turn as read-only context).
 * `clerk_arbitration_system` — Two-tier inventory dispute referee when multiple characters claim the same item.
