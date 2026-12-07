@@ -92,4 +92,18 @@ When CyberCantina ships a newer seed version of a built-in starter asset (**The 
 
 ---
 
+## 6. Saving an Evolved World from a Running Campaign
+
+As a campaign progresses, Clerk improvisations, manual map edits, location/container lore overrides, and GM-placed props evolve on your active timeline branch. Click **Save World** in the expanded Campaign Sidebar or in the expanded **Campaign Map** toolbar (after saving any pending local map edits) to materialize that active branch back into your **World Library** without exporting a `.zcc` file manually.
+
+* **Save as New World *(Default)*:** Available for any campaign (including built-in showcase worlds such as **The Green Lie**). Creates a clean, independent user-owned copy (pre-filled as `<World Name> (Campaign Copy)`, editable) with showcase seed metadata cleared so future starter updates do not conflict, leaving the original library world and its linked characters untouched.
+* **Update Existing World *(Optional Copy-on-Write)*:** Enabled only when the campaign references a live, un-frozen, non-seeded world that you own (`pending_deletion = 0`, `seed_key = NULL`). Disabled automatically for built-in showcase worlds (`Built-in worlds always save as a new user-owned copy`), campaigns already pinned to an older Copy-on-Write snapshot, or non-owned worlds. When selected, an inline warning previews how many linked library characters will repoint to the updated world, how many other running campaigns remain safely pinned to the older snapshot, and any removed artifact lore entries that would unlink character items.
+* **What Is Saved & Materialized:** Captures your **active branch's** containers (`Levels 1–4`), locations, passages, world lore, location lore, Level 1 container lore, tombstones, Location-scoped Major Event description/tag updates, and base + GM-authored props (restoring picked-up base props and dropping temporary `/search` critical-hit junk), plus refcounted scene media links and unrevealed secrets (even when **GM Mode** is off).
+* **Sequel World Options *(Optional, Off by Default)*:**
+  * **Include Major Events as World History:** Bakes surviving World Major Events from the active branch into standard `history` Codex entries instead of leaving them out of the clean template.
+  * **Advance starting clock to current campaign time:** Sets the saved world's `starting_timestamp` to the campaign branch's current clock instead of resetting to the original starting time.
+* **What Stays Excluded:** Turn trees, timelines, chapters, episodic summaries, GM Talk messages, character rosters, character memories/CARE states, parties, campaign behavior overrides (`unlock_lore`, per-campaign toggles), and exploration/fog-of-war discovery flags are reset and excluded so new campaigns begin cleanly.
+
+---
+
 **Next:** [Importing & Exporting](Importing-and-Exporting)
