@@ -33,7 +33,8 @@ Local inference engines (`Ollama`, `llama.cpp`, `vLLM`) reuse prompt token compu
 │   elevated episode turns, CARE lexical affect & relational stances,     │
 │   Starting Physical State (speaker, co-present NPCs, & Player           │
 │   <player_physical_state> when non-unspecified), d20 outcome, Phase 3   │
-│   cognition directives, optional ephemeral <prose_guidance> (@narrator),│
+│   cognition directives, scoped <character_schedule_context> (redacted), │
+│   optional ephemeral <prose_guidance> (@narrator),                      │
 │   and the current User Message                                          │
 │   -> Volatile per-turn payload kept strictly at the tail                │
 └─────────────────────────────────────────────────────────────────────────┘
