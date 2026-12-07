@@ -70,11 +70,13 @@ When you want pure environmental narration, time passage, or external events wit
 | Slash Command | Narrative Mode | Effect |
 | :--- | :--- | :--- |
 | `/look`, `/scene`, `/describe` | `describe` | Describes the current room, exits, sensory markers, visible tracked props, and ambient state neutrally (dice-free). |
-| `/wait 30m`, `/pass 2h` | `advance` | Advances the World Clock by the requested duration (supports `m`/`min`/`minutes`, `h`/`hr`/`hours`, or a free-form pause) and decays character CARE states over elapsed time. |
+| `/wait 30m`, `/pass 2h` | `advance` | Deterministically advances the World Clock for explicit intervals (`30m`, `1h 30m`, `1.5h`, `2d`, `half an hour`) or canonical targets (`until 05:30`, `until 5pm`, `until dawn`, `tomorrow 08:00`) between `1` minute and `30` days (`43,200` min), while falling back to the Phase 5 Clerk for narrative/ambiguous cues (`until Yulia arrives`, `a few minutes`). |
 | `/event <detail>`, `/complication <detail>` | `complication` | Introduces an external hazard or unexpected inciting event into the scene. |
 | `/narrate <directive>`, `/direct`, `/custom` | `custom` | Issues a custom directorial instruction to the Narrator (or opens the custom directive input if no argument is supplied). |
 
 > Narrator turns never trigger d20 dice rolls and run with a neutral narrator system prefix (`narrator_zone1_system`). Use `/search` below when you want an active inspection roll.
+>
+> **Deterministic `/wait` & Pass Time Custom Picker:** Explicit intervals (`30m`, `1h 30m`, `1.5h`, `1d 4h`, `half an hour`) and canonical `YYYY-MM-DD HH:MM` targets (`until 18:00`, `until 5pm`, `until dawn`, `tomorrow 08:00`) compute and hard-lock `elapsed_minutes` and `new_world_timestamp` before Phase 4 streams so both the Narrator and Phase 5 CARE/schedule settlement match the exact target clock (custom non-ISO clocks fold trailing `(+Nm)` offsets cleanly, e.g., `Cycle 42 (+30m)` -> `Cycle 42 (+45m)`). Zero, negative, past, equal-clock, or `> 30`-day requests are rejected with an inline error, whereas narrative/ambiguous cues (`until Yulia arrives`, `a few minutes`, `2h or until someone knocks`) leave clock duration to the Phase 5 Clerk. In the composer's **Narrator → Pass Time** drawer, quick presets (`5 min`–`4 hours`, deterministic `Until Morning`) sit beside **`Custom…`** with **`Until time`** (Today/Tomorrow/`+2d` chips plus date/time inputs) and **`Duration`** (`Days`/`Hours`/`Minutes`) tabs; Phase 4 prose depicts the arrival window while off-screen NPC movement and arrival ticks commit in Phase 5.
 
 * **`/gm [question]` (`gm`, alias `/neuromancer`):** Opens **GM Talk (Neuromancer)** out of character—or, when followed by text (e.g., `/gm What happened in @Turn 2?`), sends the question immediately without spending a turn.
 
