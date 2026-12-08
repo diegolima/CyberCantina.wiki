@@ -17,15 +17,16 @@ cybercantina/
 │   ├── AGENTS.md               # CARE, Zone 4, Phase 3 & serialization invariants
 │   ├── pyproject.toml          # Python >= 3.14 dependencies & extras
 │   ├── app/
-│   │   ├── main.py             # FastAPI app, startup seeding, background tasks
+│   │   ├── main.py             # FastAPI app, AppDomainError handler, startup seeding
 │   │   ├── config.py           # AppSettings, ModelProfile, EmbeddingProfile, MemoryTierConfig
+│   │   ├── errors.py           # Shared leaf AppDomainError HTTP exception hierarchy
 │   │   ├── auth.py             # Argon2id, sessions, WebAuthn
-│   │   ├── dependencies.py     # Effective user settings, image processing, pruning
+│   │   ├── dependencies.py     # Effective user settings, curated media helpers, pruning
 │   │   ├── db/                 # schema.sql, repository.py, vector_store.py, provider_store.py, seed.py
 │   │   ├── engine/             # phases 1-5, affective_engine.py, choices.py, mentions.py, world_clock.py, llm_client.py
 │   │   ├── prompts/            # defaults.py, renderer.py
 │   │   ├── providers/          # probe.py, resolver.py, seeder.py, settings_service.py, openrouter_catalog.py, local_relay.py, webgpu_catalog.py
-│   │   ├── routers/            # Modular FastAPI endpoints
+│   │   ├── routers/            # Modular FastAPI endpoints, error_boundary.py, campaign_routes/guards.py
 │   │   ├── schemas/            # Pydantic v2 models & validators
 │   │   ├── security/           # secret_box.py, url_policy.py
 │   │   ├── services/           # import_export_service.py (.zcc)
@@ -52,10 +53,10 @@ cybercantina/
 All required test suites should pass before opening a PR:
 
 ### Backend Tests & CI Checks
-Always run via the backend virtualenv (`asyncio_mode = "auto"` in `pyproject.toml`):
+Always run via the backend virtualenv (`asyncio_mode = "auto"` in `pyproject.toml`), including expanded `ruff` (`B`, `UP`, `SIM`, `ASYNC`, `RUF`, selective `S`), staged `pyright` (`--pythonpath .venv/bin/python` for unactivated shells), `tach` layer checks, code-budget clean caps, and architecture doc verification:
 
 ```bash
-cd backend && .venv/bin/ruff check app tests ../scripts/generate_arch_docs.py ../scripts/check_code_budgets.py && .venv/bin/tach check
+cd backend && .venv/bin/ruff check app tests ../scripts/generate_arch_docs.py ../scripts/check_code_budgets.py && .venv/bin/pyright --pythonpath .venv/bin/python && .venv/bin/tach check
 backend/.venv/bin/python scripts/check_code_budgets.py --check-clean-caps
 backend/.venv/bin/python scripts/generate_arch_docs.py --check
 backend/.venv/bin/pytest backend/tests
