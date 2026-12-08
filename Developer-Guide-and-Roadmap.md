@@ -51,10 +51,13 @@ cybercantina/
 
 All required test suites should pass before opening a PR:
 
-### Backend Tests
+### Backend Tests & CI Checks
 Always run via the backend virtualenv (`asyncio_mode = "auto"` in `pyproject.toml`):
 
 ```bash
+cd backend && .venv/bin/ruff check app tests ../scripts/generate_arch_docs.py ../scripts/check_code_budgets.py && .venv/bin/tach check
+backend/.venv/bin/python scripts/check_code_budgets.py --check-clean-caps
+backend/.venv/bin/python scripts/generate_arch_docs.py --check
 backend/.venv/bin/pytest backend/tests
 ```
 
