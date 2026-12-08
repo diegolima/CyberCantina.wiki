@@ -63,8 +63,10 @@ backend/.venv/bin/pytest backend/tests
 
 ### Frontend Build & Unit Tests
 
+Includes correctness-only ESLint v9 checks (`frontend/eslint.config.mjs`, enforcing `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps` across `frontend/src` with `--max-warnings=0`), clean-room TypeScript, dependency boundary checks, mechanics catalog sync, CSS audit, production build, and Vitest unit tests:
+
 ```bash
-npm --prefix frontend run build && npm --prefix frontend test
+npm --prefix frontend run lint && (cd frontend && npx tsc --typeRoots ./node_modules/@types --noEmit) && npm --prefix frontend run mechanics:check && npm --prefix frontend run arch:check && npm --prefix frontend run css:audit && npm --prefix frontend run build && npm --prefix frontend test
 ```
 
 ### Contributor Guidelines
