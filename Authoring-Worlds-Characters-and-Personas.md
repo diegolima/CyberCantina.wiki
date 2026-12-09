@@ -107,4 +107,16 @@ As a campaign progresses, Clerk improvisations, manual map edits, location/conta
 
 ---
 
+## 7. Authoring & Refining Assets with Workspace Neuromancer
+
+Open **Workspace Neuromancer** from the top-right header button inside the **World**, **Character**, **Persona**, or **Notes** sheets (or press `Alt+Shift+N`) to audit your library and draft targeted multi-field improvements without leaving the editor:
+
+* **Supported Authoring Scope & Guardrails:**
+  * **Worlds:** Name, `global_rules`, world `lore_nodes` (`entity_tags` required; world `secret` category stays disallowed), location descriptions/environmental tags/`location.lore_nodes`, and Level-1 (`depth = 1`) container descriptions/tags/lore. Spatial map topology (`locations`, `containers`, `edges`), `depth >= 2` container lore, props, and world media stay strictly read-only.
+  * **Characters & Personas:** Scalar profiles, personality/CARE psyche fields, traits, `equipped`/`inventory`, `voice_anchors`, and `memory_shards` (`age_is_secret` and gear/lore for custom Personas). Portraits, galleries, linked `world_id` changes, and the read-only default `'User'` persona are excluded from mutations.
+  * **User Notes:** Create new notes or update existing personal scratchpad notes (`char_note_*` campaign character notes stay read-only here; refine them via Character proposals instead).
+* **Batched Checklist Approval, Inline Edits & CoW Safety:** Instead of editing data silently, Neuromancer stages up to **3** **Batched Checklist Proposal Cards** per turn showing **Before → After** diffs, per-item checkboxes, inline text/chip editing, and an explicit **Copy-on-Write** notice whenever updating a World or Character active in existing campaigns will safely fork a library copy (repointing linked characters/items and preserving portraits automatically). Clicking **Apply Selected** commits checked changes in one atomic write, blocks cleanly if you have unsaved edits open in the target modal (or active Character version history), and refreshes clean open modals in place.
+
+---
+
 **Next:** [Importing & Exporting](Importing-and-Exporting)
