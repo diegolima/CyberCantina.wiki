@@ -22,7 +22,7 @@ cybercantina/
 │   │   ├── errors.py           # Shared leaf AppDomainError HTTP exception hierarchy
 │   │   ├── auth.py             # Argon2id, sessions, WebAuthn
 │   │   ├── dependencies.py     # Effective user settings, curated media helpers, pruning
-│   │   ├── db/                 # schema.sql, repository.py, vector_store.py, provider_store.py, seed.py
+│   │   ├── db/                 # schema.sql, connection.py, repository.py, subrepos/, repos/, vector_store.py, provider_store.py, seed.py
 │   │   ├── engine/             # phases 1-5, affective_engine.py, choices.py, mentions.py, world_clock.py, llm_client.py
 │   │   ├── prompts/            # defaults.py, renderer.py
 │   │   ├── providers/          # probe.py, resolver.py, seeder.py, settings_service.py, openrouter_catalog.py, local_relay.py, webgpu_catalog.py
