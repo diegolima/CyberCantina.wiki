@@ -13,9 +13,9 @@ CyberCantina ships with three immutable built-in presets:
 
 | Preset | Focus |
 | :--- | :--- |
-| **`Default (Balanced)`** (`builtin-default`) | Calibrated for grounded roleplay, CARE psychological masking, physical action hierarchy, and stable Clerk extraction. |
-| **`Novelistic & Descriptive`** (`builtin-novelistic`) | Literary actor/summary prompts emphasizing multi-sensory prose and deeper psychological interiority. |
-| **`Fast & Concise (Low-Latency)`** (`builtin-fast-concise`) | Token-efficient Actor prefix tuned for smaller models (7B/8B/12B) and faster streaming turns. |
+| **`Default (Balanced)`** (`builtin-default`) | Calibrated for grounded roleplay, CARE psychological masking, Turn-1 prose variety & open-ended beats, physical action hierarchy, and stable Clerk extraction. |
+| **`Novelistic & Descriptive`** (`builtin-novelistic`) | Literary actor/summary prompts emphasizing multi-sensory prose, Turn-1 prose craft, and deeper psychological interiority. |
+| **`Fast & Concise (Low-Latency)`** (`builtin-fast-concise`) | Token-efficient Actor prefix tuned for smaller models (7B/8B/12B) and faster streaming turns (omits the extra prose-craft section to stay lean). |
 
 > **Sparse Overrides & Immutability:** Custom presets store only modified prompt keys (`prompts_json`), so untouched templates automatically track Factory Defaults as CyberCantina evolves (and saving an unchanged template prunes its override). Built-in presets cannot be edited or reset directly (`400` on `/api/prompts/presets/{id}/reset`) — clone a preset to create a custom bundle.
 
@@ -39,8 +39,8 @@ When any turn, wizard, or background task runs, `CantinaRepository.resolve_effec
 Inside **Prompt Presets Store**, prompts are organized into three categories (`Storytelling`, `Cognition`, `Wizards`). Each collapsed card displays its description inside a `ⓘ` tooltip next to the title, along with status pills (`Modified`, `Locked`, `Inactive by server policy`, or `Unsaved edits`) and per-prompt **Save changes** / **Discard** actions:
 
 ### Storytelling (8 Keys — enabled for standard users by default)
-* `actor_zone1_system` — Static system prefix for **1st-Person In-Character** narrative generation (Phase 2/4), addressing the player in 2nd person (`"you"`). Requires `<cognition>` / `</cognition>` structural guidance.
-* `actor_zone1_storyteller_system` — Static 3rd-person **Storyteller** system prefix (`{cast_section}`) used across single- and multi-character rooms in **3rd-Person Storyteller** mode (with tailored variants across `Default`, `Novelistic & Descriptive`, and `Fast & Concise`).
+* `actor_zone1_system` — Static system prefix for **1st-Person In-Character** narrative generation (Phase 2/4), addressing the player in 2nd person (`"you"`). Includes `=== PROSE CRAFT & VARIETY ===` and non-cliché composure guidance in `Default` and `Novelistic & Descriptive` (omitted in `Fast & Concise`), and requires `<cognition>` / `</cognition>` structural guidance.
+* `actor_zone1_storyteller_system` — Static 3rd-person **Storyteller** system prefix (`{cast_section}`) used across single- and multi-character rooms in **3rd-Person Storyteller** mode (with tailored variants across `Default`, `Novelistic & Descriptive`, and `Fast & Concise`, sharing the positive prose-craft & softened composure directives in `Default` and `Novelistic`).
 * `narrator_zone1_system` — Static system prefix for objective environmental Narrator turns.
 * `gm_talk_system` — System prompt for **Neuromancer**, CyberCantina's out-of-character GM assistant (`GM Talk` / `/gm`); supports `{world_name}` and `{spoiler_policy}`.
 * `chapter_novelizer_system` — Instructs the Actor (**Prose**) LLM when transforming a closed campaign chapter's clean transcript into literary Markdown novel prose; supports `{world_name}`, `{pov_directive}`, `{length_directive}`, and `{steering_directive}`.
