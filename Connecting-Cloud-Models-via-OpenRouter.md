@@ -80,6 +80,7 @@ To configure OpenRouter for these roles:
    * Use an ultra-fast, low-cost structured JSON model (such as `google/gemini-2.5-flash`, `google/gemini-3.8-flash`, or `openai/gpt-4o-mini`).
    * **Temperature:** `0.1` – `0.3` (low temperature ensures strict JSON schema obedience).
    * **Max Tokens:** `768` – `1024`.
+   * **Reasoning Effort:** Leave on **`Auto`** (suppresses reasoning on Phase 1 Pre-Turn while letting Phase 3 Cognition & Phase 5 Clerk use model defaults) or set explicitly (**`Off`**, **`Minimal`**, **`Low`**, **`Medium`**, **`High`**). Unsupported tiers for models reporting `reasoning_supported_efforts` are disabled automatically in the UI and clamped to the nearest supported tier on the wire.
 3. Click **Save Changes**.
 
 ---
@@ -174,8 +175,8 @@ You can tune these settings globally in **Admin Settings → Models → Semantic
 
 ## 5. Best Practices & Optimization Tips
 
-1. **Disable Reasoning Overhead on Clerk Calls:**
-   * CyberCantina automatically passes `reasoning: {"effort": "none"}` for OpenRouter Clerk requests when using reasoning-capable models. This prevents models from spending hundreds of invisible thinking tokens on straightforward JSON schema extractions.
+1. **Control Reasoning Overhead per Role & Phase:**
+   * With **Reasoning Effort** set to **`Auto`** (the default), CyberCantina suppresses reasoning (`reasoning: {"effort": "none", "exclude": true}` stepping down across supported modes on HTTP 400) on fast/prose phases (**Phase 1 Pre-Turn**, **Phase 4 Prose**, **Chapters**, **GM Talk**, tool calls) while allowing provider-default thinking on **Phase 3 Cognition**, **Phase 5 Clerk**, and **Wizards**. When setting an explicit tier (`Minimal`–`High`) on models with narrow `reasoning_supported_efforts`, CyberCantina clamps to the nearest supported tier and strips unsupported `exclude` flags cleanly on HTTP 400.
 2. **Context Window Sizing (`max_tokens` vs. `context_size`):**
    * Cloud models via OpenRouter handle huge context windows (often 128k–1M tokens). You do **not** need to manually configure Ollama `num_ctx` when using OpenRouter; context bounds are managed by CyberCantina's turn settings.
 3. **Prompt Presets for Cloud Models:**
