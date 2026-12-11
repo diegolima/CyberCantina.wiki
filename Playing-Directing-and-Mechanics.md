@@ -15,8 +15,13 @@ In single-character rooms, typing normally addresses that character. In **multi-
 * **Local Whisper (`@Name: ...` for someone in the room):**
   * Text inside `"double quotes"` is treated as **spoken dialogue** directed specifically to that character.
   * Text outside quotes is treated as **private perception / sensory cues / GM notes** known *only* to that character — other characters in the room never see it in their internal thoughts or shared conversation history, and private whispers are scrubbed before long-term story summaries are generated.
-* **Remote Comms (`@Name: ...` for an off-site character):**
-  * Addresses a campaign participant located elsewhere (e.g., over radio/comms) without breaking room isolation; updates that character's stance and mood toward you after the turn.
+* **Remote Comms (`@Name: ...` for an off-site character, `v0.124.0+`):**
+  * Calls a campaign character who is somewhere else (including someone traveling between locations) over the world's comms channel—radio, commlink, sending stone, or whatever **Comms Medium** label the world uses—without moving them into your room. Works from occupied rooms and from empty solo rooms.
+  * The called character thinks (their Phase 3 cognition appears in the cognition drawer with a cyan **Remote** badge), replies in the prose strictly through the channel, and afterwards updates their mood, trust toward you, memories, wants/plans, and multi-scene objective. Agreements like *"Meet me at the docks at 21:00"* can become real appointments when **Auto-extract appointments from dialogue** is enabled.
+  * **Social rolls only:** persuasion, deception, intimidation, negotiation, and similar verbal checks can be rolled against a remote character (shown with a **Remote** badge on the roll). Physical checks (stealth, lockpicking, combat, searching their room) are never rolled against someone who isn't there, and remote rolls never affect discoveries in your room.
+  * **Up to 3 remote targets per turn.** Extra `@Name:` calls in the same message are skipped and listed in a **Remote cap (3)** notice.
+  * **Privacy:** a remote character hears only their own `@Name:` lines—never your public room action, room props, people in the room, or other remote calls. Characters in your room overhear only the words you say aloud (the quoted part of the line), never unquoted sensory notes. On later turns, a remote character remembers a call made from an occupied room (or a turn where you called several people) as a short **Remote Comms Recap** rather than the full room scene.
+  * **Turning it off:** World / Campaign **Settings → Remote Comms** (on by default). When off, off-site characters disappear from the `@` picker and any typed `@Offsite Name:` line is treated as ordinary public room action.
 
 **Example:**
 ```text
