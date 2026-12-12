@@ -128,4 +128,15 @@ Click the **Context Health** pill to open the diagnostics modal (4 core tabs plu
 
 ---
 
+## 5. Long Campaigns & Mobile Memory (`v0.125.0+`)
+
+To keep long multi-chapter campaigns responsive—and prevent mobile browsers on Android/iOS from evicting backgrounded tabs due to JavaScript heap growth—CyberCantina automatically hydrates only the active surface you are reading:
+
+* **Windowed Unchaptered Turns:** Opening a campaign loads the newest **15** unchaptered turns on mobile viewports (`<= 820px`) or **25** on desktop, keeping full snapshots (`character_states` and recalled memory items) ready on the newest 2 turns. Whenever older unchaptered turns exist, a **`Load earlier turns (N hidden)`** button appears above the window to prepend earlier slices in batches without losing scroll position.
+* **On-Demand Closed Chapters (Evict on Collapse):** Collapsed **Chapter Cards** render zero turn cards and load neither their turn payloads nor their full literary `novel_prose` during initial campaign load. Clicking **Expand** fetches that chapter's turns on demand, and clicking **Collapse** releases those turns immediately from memory.
+* **On-Demand Inspection & Bond History:** Historical turns keep compact display metadata (`speaker_display`, precomputed `total_cost_usd`, recalled shard count) inline; expanding **Recalled Memories**, opening **Agent Changes** diffs, opening **Context Health** for a slim historical turn, or opening **Dyadic Relational Bonds** graphs inside the Codex fetches full turn snapshots or bond time series only for the inspected item.
+* **On-Demand Chapter Prose & Export:** Opening **Story → Chapters** fetches `novel_prose` when you select a chapter (gating **Edit** briefly while loading), while **Export Story (.md)** streams all branch chapters cleanly from the dedicated export endpoint.
+
+---
+
 **See also:** [Providers, Models & Embeddings](Providers-Models-and-Embeddings) · [Architecture: Context, Memory & State](Architecture-Context-Memory-and-State)
