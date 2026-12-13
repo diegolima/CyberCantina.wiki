@@ -12,6 +12,10 @@ In single-character rooms, typing normally addresses that character. In **multi-
 
 ### Syntax & Visibility Rules
 * **Shared Public Action:** Any lines outside `@Name:` blocks are observed by everyone physically in the active room.
+* **World-Bundled Locals (`v0.127.0+`):** Secondary characters bundled with a world stay **dormant** in shared scenes (rendered cleanly as lightweight room atmosphere without extra cognition latency) until addressed or engaged:
+  * **Zero-LLM Fast-Path Wake-Up:** Mentioning their `@Name:`, matching their name, or triggering one of their configured **`Address Aliases`** (`barkeep`, `warden`, etc.) in your message immediately wakes that local for full Phase 3 cognition and Phase 5 updates.
+  * **1-Turn Continuity & Auto-Promotion:** A local who acted on the immediately preceding turn stays awake on your next turn without needing to re-say their name. Inviting them into a party, scheduling an active party/player **Appointment** with them, or enabling **GM Mode** promotes them to normal visibility; clicking **Save to Library** on a met local promotes a copy into your reusable **Characters** library.
+  * **Discovery-Gated Remote `@mentions`:** Off-site bundled locals stay hidden from the `@` picker and remote comms until you have actually met them on the active branch (`met_character_ids`) or enabled **GM Mode**.
 * **Local Whisper (`@Name: ...` for someone in the room):**
   * Text inside `"double quotes"` is treated as **spoken dialogue** directed specifically to that character.
   * Text outside quotes is treated as **private perception / sensory cues / GM notes** known *only* to that character — other characters in the room never see it in their internal thoughts or shared conversation history, and private whispers are scrubbed before long-term story summaries are generated.
